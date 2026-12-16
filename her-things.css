@@ -52,7 +52,7 @@
 .her__grid{list-style:none;margin:0;padding:0}
 .her-card{position:absolute;width:18.0556cqw}
 .her-card--tank  {left:2.7778cqw; top:20.8333cqw;--h:26.8056cqw}
-.her-card--cuff  {left:23.6111cqw;top:20.8333cqw;--h:18.0556cqw}
+.her-card--blazer{left:23.6111cqw;top:20.8333cqw;--h:18.0556cqw}
 .her-card--jeans {left:52.7778cqw;top:20.8333cqw;--h:44.4444cqw;width:44.4444cqw}
 .her-card--shield{left:2.7778cqw; top:73.6111cqw;--h:18.0556cqw}
 .her-card--tote  {left:33.3333cqw;top:73.6111cqw;--h:27.0833cqw}
@@ -74,6 +74,7 @@
 /* Left half of the screen drifts →, right half (incl. Clear Tote) drifts ←.
    "right": starts showing the photo's right side, ends on its left side. */
 .her-card__frame[data-drift="right"] img{transform:translate3d(calc((var(--drift,0) - 1) * 16.6667%),0,0)}
+.her-card__frame:not([data-drift]) img{width:100%;transform:none}
 .her-card__row{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.3}
 .her-card__cat{color:var(--grey)}
 .her-card__name{
