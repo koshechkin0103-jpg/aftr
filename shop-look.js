@@ -15,7 +15,8 @@
 var IMG  = 'https://reel-ref-try-the-look.vercel.app/assets/';
 var LAST_TRAIN = 'assets/shop-look/last-train/';
 var NEON_LAUNDRY = 'assets/shop-look/neon-laundry/';
-var MODEL_DIRS = { 1:LAST_TRAIN, 5:NEON_LAUNDRY };
+var ROOFTOP = 'assets/shop-look/rooftop/';
+var MODEL_DIRS = { 1:LAST_TRAIN, 4:ROOFTOP, 5:NEON_LAUNDRY };
 var APP  = ['XS','S','M','L','XL'];
 var WAIST= ['W28','W30','W32','W34','W36'];
 var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
@@ -23,7 +24,6 @@ var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
 var PRODUCTS = {
   crew:    { name:'Heavy Knit Crew',   price:180, img:'source-sweatshirt.webp',          h:581, opt:'Size',      sizes:APP },
   tee:     { name:'Reign Tee',         price:90,  img:'source-tshirt.webp',              h:563, opt:'Size',      sizes:APP },
-  varsity: { name:'Varsity Hoodie',    price:210, img:'source-sweatshirt-plus.webp',     h:610, opt:'Size',      sizes:APP, tag:'New' },
   star:    { name:'Night Star Hoodie', price:210, img:'source-hoodie-black.webp',        h:536, opt:'Size',      sizes:APP, tag:'New' },
   loop:    { name:'Grey Loop Hoodie',  price:190, img:'source-hoodie.webp',              h:555, opt:'Size',      sizes:APP },
   r01:     { name:'Runner 01',         price:240, img:'source-tatum-5-orbit-copy.webp',  h:400, opt:'Shoe size', sizes:SHOE },
@@ -38,7 +38,14 @@ var LOOKS = [
     pieces:['tee', { key:'silk-02', name:'Silk Wide-Leg Trousers', price:210 }, 'c02', { key:'sage-cap', name:'Sage Five-Panel Cap' }],
     photos: { tee:NEON_LAUNDRY + 'reign-tee.webp', 'silk-02':NEON_LAUNDRY + 'silk-trousers.webp',
       c02:NEON_LAUNDRY + 'court-02.webp', 'sage-cap':NEON_LAUNDRY + 'sage-cap.webp' } },
-  { name:'Rooftop',        model:4, pieces:['varsity', { key:'trouser-3', name:'Wide Leg Trouser',  price:190 }, 'r01'] },
+  { name:'Rooftop', model:4,
+    pieces:[{ key:'rib-tank', name:'Contoured Rib Tank', price:210, opt:'Size', sizes:APP },
+      { key:'wrap-midi-skirt', name:'Wrap Midi Skirt', price:190 },
+      { key:'slate-runner', name:'Slate Runner', price:240, opt:'Shoe size', sizes:SHOE },
+      { key:'oxblood-bag', name:'Oxblood Curve Bag' }],
+    photos:{ 'rib-tank':ROOFTOP + 'rib-tank.webp', 'wrap-midi-skirt':ROOFTOP + 'wrap-midi-skirt.webp',
+      'slate-runner':ROOFTOP + 'slate-runner.webp', 'oxblood-bag':ROOFTOP + 'oxblood-bag.webp' },
+    pins:[[49,28],[43,53],[49,91],[70,67]] },
   { name:'Afterparty',     model:6, pieces:['star',    { key:'denim-4',   name:'Pale Wide Jeans',   price:210 }, 'c03'] },
   { name:'Blue Hour',      model:3, pieces:['crew',    { key:'denim-5',   name:'Grey Wide Jeans',   price:210 }, 'c02'] },
   { name:'Sunday Morning', model:2, pieces:['loop',    { key:'denim-6',   name:'Light Wash Denim',  price:210 }, 'c03'] }
@@ -65,7 +72,7 @@ function piece(look, j){
     var d = PRODUCTS[p];
     return { key:p, name:d.name, price:d.price, img:photo || IMG + d.img, h:photo ? 400 : d.h, opt:d.opt, sizes:d.sizes, tag:d.tag || '' };
   }
-  var item = { key:p.key, name:p.name, price:p.price, opt:'Waist', sizes:WAIST, tag:'' };
+  var item = { key:p.key, name:p.name, price:p.price, opt:p.opt || 'Waist', sizes:p.sizes || WAIST, tag:'' };
   if (photo) {
     item.img = photo;
     item.h = 400;
@@ -140,7 +147,7 @@ function build(){
   LOOKS.forEach(function(look, i){
     var pins = '<div class="rw__pins">';
     for (var j = 0; j < look.pieces.length; j++){
-      var p = piece(look, j), xy = PINS[j] || [50, 50];
+      var p = piece(look, j), xy = (look.pins || PINS)[j] || [50, 50];
       pins += '<button class="rw__pin" type="button" data-rw-pin="' + (j + 1) + '" data-tip="' + esc(p.name) + '" style="left:' + xy[0] + '%;top:' + xy[1] + '%;--pi:' + (j + 1) + '" aria-label="' + (j + 1) + ': ' + esc(p.name) + '" tabindex="-1"><span class="rw__pin-dot">' + (j + 1) + '</span></button>';
     }
     pins += '</div>';
