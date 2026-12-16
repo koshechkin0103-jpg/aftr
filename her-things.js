@@ -1,8 +1,7 @@
 /* AFTR — 04 HER THINGS
-   Photo drift: each [data-drift] frame gets --drift 0→1 while it crosses
-   the viewport (0 = frame top at the bottom edge, 1 = frame bottom at the
-   top edge). The photo inside is 120% wide, so it slides right→left by
-   the 20% surplus. One rAF per scroll frame; only visible frames write. */
+   Photo drift: --drift runs 0→1 as the frame's center moves through
+   the central part of the viewport. Each photo slides within its
+   surplus width. One rAF per scroll frame; only visible frames write. */
 (function(){
 'use strict';
 var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,7 +36,8 @@ function update(){
   var vh = innerHeight;
   visible.forEach(function(f){
     var r = f.getBoundingClientRect();
-    var t = (vh - r.top) / (vh + r.height);
+    var center = r.top + r.height / 2;
+    var t = 0.5 + (vh / 2 - center) / (vh * 0.72);
     t = t < 0 ? 0 : t > 1 ? 1 : t;
     t = Math.round(t * 1000) / 1000;
     if (last.get(f) === t) return;

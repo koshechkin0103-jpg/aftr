@@ -57,7 +57,7 @@
 .her-card--shield{left:2.7778cqw; top:73.6111cqw;--h:18.0556cqw}
 .her-card--tote  {left:33.3333cqw;top:73.6111cqw;--h:27.0833cqw}
 .her-card--hat   {left:54.1667cqw;top:73.6111cqw;--h:18.0556cqw}
-.her-card--shield,.her-card--hat{--photo-width:105%;--photo-travel:4.7619%}
+.her-card--shield{--photo-width:110%;--photo-travel:9.0909%}
 
 .her-card__link{display:flex;flex-direction:column;gap:12px;color:inherit}
 .her-card__frame{
@@ -75,7 +75,6 @@
 /* Left half of the screen drifts →, right half (incl. Clear Tote) drifts ←.
    "right": starts showing the photo's right side, ends on its left side. */
 .her-card__frame[data-drift="right"] img{transform:translate3d(calc((var(--drift,0) - 1) * var(--photo-travel,16.6667%)),0,0)}
-.her-card__frame:not([data-drift]) img{width:100%;transform:none}
 .her-card__row{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.3}
 .her-card__cat{color:var(--grey)}
 .her-card__name{
