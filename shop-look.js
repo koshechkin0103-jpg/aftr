@@ -6,13 +6,14 @@
    popup with numbered pins, an "In this look" panel with size pickers
    (bottom sheet on phones) and a local styling bag.
 
-   Models and product photos are the reference's placeholders; names,
-   prices and copy are AFTR's (Figma). Swap LOOKS / PRODUCTS later. */
+   Looks can supply their own product photos. The other looks use
+   the shared placeholder assets until their photos are ready. */
 (function(){
 'use strict';
 
 /* ── data ─────────────────────────────────────────────────────── */
 var IMG  = 'https://reel-ref-try-the-look.vercel.app/assets/';
+var LAST_TRAIN = 'assets/shop-look/last-train/';
 var APP  = ['XS','S','M','L','XL'];
 var WAIST= ['W28','W30','W32','W34','W36'];
 var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
@@ -27,9 +28,10 @@ var PRODUCTS = {
   c02:     { name:'Court 02',          price:240, img:'source-tatum-5-orbit.webp',       h:400, opt:'Shoe size', sizes:SHOE },
   c03:     { name:'Court 03',          price:220, img:'source-air-jordan-12-retro-copy.webp', h:400, opt:'Shoe size', sizes:SHOE }
 };
-/* bottoms have no product photo yet: the thumbnail is a crop of the model's legs */
+/* Bottoms without a product photo use a crop of the model's legs. */
 var LOOKS = [
-  { name:'Last Train',     model:1, pieces:['crew',    { key:'denim-1',   name:'Wide Leg Denim',    price:210 }, 'r01'] },
+  { name:'Last Train', model:1, pieces:['crew', { key:'denim-1', name:'Wide Leg Denim', price:210 }, 'r01'],
+    photos: { crew:LAST_TRAIN + 'heavy-knit-crew.webp', 'denim-1':LAST_TRAIN + 'wide-leg-denim.webp', r01:LAST_TRAIN + 'runner-01.webp' } },
   { name:'Neon Laundry',   model:5, pieces:['tee',     { key:'denim-2',   name:'Washed Wide Denim', price:210 }, 'c02'] },
   { name:'Rooftop',        model:4, pieces:['varsity', { key:'trouser-3', name:'Wide Leg Trouser',  price:190 }, 'r01'] },
   { name:'Afterparty',     model:6, pieces:['star',    { key:'denim-4',   name:'Pale Wide Jeans',   price:210 }, 'c03'] },
@@ -40,19 +42,31 @@ var PINS = [[47,28],[48,62],[46,93]];          // top · bottoms · shoes, % of 
 var CROP = { size:'250% auto', pos:'50% 80%' }; // legs crop for bottoms thumbnails
 var SAVE = 0.10;
 
-function m640(n){ return IMG + 'model-' + n + '-640.webp'; }
-function m1080(n){ return IMG + 'original-look-' + n + '.webp'; }
+function m640(n){ return n === 1 ? LAST_TRAIN + 'model-640.png' : IMG + 'model-' + n + '-640.webp'; }
+function modelSrcset(n){
+  var large = n === 1 ? LAST_TRAIN + 'model-900.png 900w' : IMG + 'original-look-' + n + '.webp 1080w';
+  return m640(n) + ' 640w, ' + large;
+}
 function money(n){ return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))); }
 function pad2(n){ return (n < 10 ? '0' : '') + n; }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
 
 function piece(look, j){
   var p = look.pieces[j];
+  var key = typeof p === 'string' ? p : p.key;
+  var photo = look.photos && look.photos[key];
   if (typeof p === 'string'){
     var d = PRODUCTS[p];
-    return { key:p, name:d.name, price:d.price, img:IMG + d.img, h:d.h, opt:d.opt, sizes:d.sizes, tag:d.tag || '' };
+    return { key:p, name:d.name, price:d.price, img:photo || IMG + d.img, h:photo ? 400 : d.h, opt:d.opt, sizes:d.sizes, tag:d.tag || '' };
   }
-  return { key:p.key, name:p.name, price:p.price, crop:m640(look.model), opt:'Waist', sizes:WAIST, tag:'' };
+  var item = { key:p.key, name:p.name, price:p.price, opt:'Waist', sizes:WAIST, tag:'' };
+  if (photo) {
+    item.img = photo;
+    item.h = 400;
+  } else {
+    item.crop = m640(look.model);
+  }
+  return item;
 }
 function bundle(look){
   var full = 0; for (var j = 0; j < look.pieces.length; j++) full += piece(look, j).price;
@@ -85,7 +99,7 @@ function figureHTML(look, extra, eager){
   var n = look.model;
   return '<span class="rw__shadow"></span>' +
     '<div class="rw__figure" style="--rw-ar:.5625"><div class="rw__art">' +
-      '<img src="' + m640(n) + '" srcset="' + m640(n) + ' 640w, ' + m1080(n) + ' 1080w" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px"' +
+      '<img src="' + m640(n) + '" srcset="' + modelSrcset(n) + '" sizes="(min-width: 1800px) 540px, (min-width: 750px) 420px, 320px"' +
       ' width="1100" height="1956" alt="' + esc(look.name) + '" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async" draggable="false" data-model-image>' +
       extra +
     '</div></div>';
