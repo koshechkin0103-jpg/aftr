@@ -6,8 +6,7 @@
    popup with numbered pins, an "In this look" panel with size pickers
    (bottom sheet on phones) and a local styling bag.
 
-   Looks can supply their own product photos. The other looks use
-   the shared placeholder assets until their photos are ready. */
+   Each look has its own figure and product photography. */
 (function(){
 'use strict';
 
@@ -18,7 +17,8 @@ var NEON_LAUNDRY = 'assets/shop-look/neon-laundry/';
 var ROOFTOP = 'assets/shop-look/rooftop/';
 var AFTERPARTY = 'assets/shop-look/afterparty/';
 var BLUE_HOUR = 'assets/shop-look/blue-hour/';
-var MODEL_DIRS = { 1:LAST_TRAIN, 3:BLUE_HOUR, 4:ROOFTOP, 5:NEON_LAUNDRY, 6:AFTERPARTY };
+var SUNDAY_MORNING = 'assets/shop-look/sunday-morning/';
+var MODEL_DIRS = { 1:LAST_TRAIN, 2:SUNDAY_MORNING, 3:BLUE_HOUR, 4:ROOFTOP, 5:NEON_LAUNDRY, 6:AFTERPARTY };
 var APP  = ['XS','S','M','L','XL'];
 var WAIST= ['W28','W30','W32','W34','W36'];
 var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
@@ -26,10 +26,8 @@ var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
 var PRODUCTS = {
   crew:    { name:'Heavy Knit Crew',   price:180, img:'source-sweatshirt.webp',          h:581, opt:'Size',      sizes:APP },
   tee:     { name:'Reign Tee',         price:90,  img:'source-tshirt.webp',              h:563, opt:'Size',      sizes:APP },
-  loop:    { name:'Grey Loop Hoodie',  price:190, img:'source-hoodie.webp',              h:555, opt:'Size',      sizes:APP },
   r01:     { name:'Runner 01',         price:240, img:'source-tatum-5-orbit-copy.webp',  h:400, opt:'Shoe size', sizes:SHOE },
-  c02:     { name:'Court 02',          price:240, img:'source-tatum-5-orbit.webp',       h:400, opt:'Shoe size', sizes:SHOE },
-  c03:     { name:'Court 03',          price:220, img:'source-air-jordan-12-retro-copy.webp', h:400, opt:'Shoe size', sizes:SHOE }
+  c02:     { name:'Court 02',          price:240, img:'source-tatum-5-orbit.webp',       h:400, opt:'Shoe size', sizes:SHOE }
 };
 /* Bottoms without a product photo use a crop of the model's legs. */
 var LOOKS = [
@@ -64,7 +62,14 @@ var LOOKS = [
       'espresso-loafers':BLUE_HOUR + 'espresso-loafers.webp', 'midnight-handle-bag':BLUE_HOUR + 'midnight-handle-bag.webp',
       'brushed-silver-cuff':BLUE_HOUR + 'brushed-silver-cuff.webp' },
     pins:[[48,28],[46,63],[52,93],[28,66],[59,40]] },
-  { name:'Sunday Morning', model:2, pieces:['loop',    { key:'denim-6',   name:'Light Wash Denim',  price:210 }, 'c03'] }
+  { name:'Sunday Morning', model:2,
+    pieces:[{ key:'fog-cotton-tee', name:'Fog Cotton Tee', price:190, opt:'Size', sizes:APP },
+      { key:'raisin-silk-trousers', name:'Raisin Silk Trousers', price:210 },
+      { key:'oat-canvas-sneakers', name:'Oat Canvas Sneakers', price:220, opt:'Shoe size', sizes:SHOE },
+      { key:'espresso-briefcase', name:'Espresso Leather Briefcase' }],
+    photos:{ 'fog-cotton-tee':SUNDAY_MORNING + 'fog-cotton-tee.webp', 'raisin-silk-trousers':SUNDAY_MORNING + 'raisin-silk-trousers.webp',
+      'oat-canvas-sneakers':SUNDAY_MORNING + 'oat-canvas-sneakers.webp', 'espresso-briefcase':SUNDAY_MORNING + 'espresso-briefcase.webp' },
+    pins:[[49,28],[46,60],[51,93],[71,64]] }
 ];
 var PINS = [[47,28],[48,62],[46,93],[49,6]];   // top · bottoms · shoes · cap, % of the figure box
 var PIECE_TYPES = ['Top', 'Bottoms', 'Shoes'];
