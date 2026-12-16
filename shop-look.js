@@ -14,6 +14,8 @@
 /* ── data ─────────────────────────────────────────────────────── */
 var IMG  = 'https://reel-ref-try-the-look.vercel.app/assets/';
 var LAST_TRAIN = 'assets/shop-look/last-train/';
+var NEON_LAUNDRY = 'assets/shop-look/neon-laundry/';
+var MODEL_DIRS = { 1:LAST_TRAIN, 5:NEON_LAUNDRY };
 var APP  = ['XS','S','M','L','XL'];
 var WAIST= ['W28','W30','W32','W34','W36'];
 var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
@@ -32,19 +34,23 @@ var PRODUCTS = {
 var LOOKS = [
   { name:'Last Train', model:1, pieces:['crew', { key:'denim-1', name:'Wide Leg Denim', price:210 }, 'r01'],
     photos: { crew:LAST_TRAIN + 'heavy-knit-crew.webp', 'denim-1':LAST_TRAIN + 'wide-leg-denim.webp', r01:LAST_TRAIN + 'runner-01.webp' } },
-  { name:'Neon Laundry',   model:5, pieces:['tee',     { key:'denim-2',   name:'Washed Wide Denim', price:210 }, 'c02'] },
+  { name:'Neon Laundry', model:5,
+    pieces:['tee', { key:'silk-02', name:'Silk Wide-Leg Trousers', price:210 }, 'c02', { key:'sage-cap', name:'Sage Five-Panel Cap' }],
+    photos: { tee:NEON_LAUNDRY + 'reign-tee.webp', 'silk-02':NEON_LAUNDRY + 'silk-trousers.webp',
+      c02:NEON_LAUNDRY + 'court-02.webp', 'sage-cap':NEON_LAUNDRY + 'sage-cap.webp' } },
   { name:'Rooftop',        model:4, pieces:['varsity', { key:'trouser-3', name:'Wide Leg Trouser',  price:190 }, 'r01'] },
   { name:'Afterparty',     model:6, pieces:['star',    { key:'denim-4',   name:'Pale Wide Jeans',   price:210 }, 'c03'] },
   { name:'Blue Hour',      model:3, pieces:['crew',    { key:'denim-5',   name:'Grey Wide Jeans',   price:210 }, 'c02'] },
   { name:'Sunday Morning', model:2, pieces:['loop',    { key:'denim-6',   name:'Light Wash Denim',  price:210 }, 'c03'] }
 ];
-var PINS = [[47,28],[48,62],[46,93]];          // top · bottoms · shoes, % of the figure box
+var PINS = [[47,28],[48,62],[46,93],[49,6]];   // top · bottoms · shoes · cap, % of the figure box
+var PIECE_TYPES = ['Top', 'Bottoms', 'Shoes', 'Accessory'];
 var CROP = { size:'250% auto', pos:'50% 80%' }; // legs crop for bottoms thumbnails
 var SAVE = 0.10;
 
-function m640(n){ return n === 1 ? LAST_TRAIN + 'model-640.png' : IMG + 'model-' + n + '-640.webp'; }
+function m640(n){ return MODEL_DIRS[n] ? MODEL_DIRS[n] + 'model-640.png' : IMG + 'model-' + n + '-640.webp'; }
 function modelSrcset(n){
-  var large = n === 1 ? LAST_TRAIN + 'model-900.png 900w' : IMG + 'original-look-' + n + '.webp 1080w';
+  var large = MODEL_DIRS[n] ? MODEL_DIRS[n] + 'model-900.png 900w' : IMG + 'original-look-' + n + '.webp 1080w';
   return m640(n) + ' 640w, ' + large;
 }
 function money(n){ return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))); }
@@ -69,8 +75,12 @@ function piece(look, j){
   return item;
 }
 function bundle(look){
-  var full = 0; for (var j = 0; j < look.pieces.length; j++) full += piece(look, j).price;
-  return { full:full, deal:Math.round(full * (1 - SAVE) * 100) / 100 };
+  var full = 0, count = 0;
+  for (var j = 0; j < look.pieces.length; j++){
+    var price = piece(look, j).price;
+    if (Number.isFinite(price)){ full += price; count++; }
+  }
+  return { full:full, deal:Math.round(full * (1 - SAVE) * 100) / 100, count:count };
 }
 /* panel heading: small mono kicker + the look's name in Anton */
 function ptitleHTML(i){
@@ -172,15 +182,20 @@ function build(){
   h += '<div class="rw__panel-head"><p class="rw__panel-title" data-rw-ptitle>' + ptitleHTML(0) + '</p><span class="rw__label rw__mono" data-rw-pieces>' + LOOKS[0].pieces.length + ' pieces</span></div>';
   LOOKS.forEach(function(look, i){
     var b = bundle(look);
+    var partial = b.count < look.pieces.length;
     h += '<div class="rw__look-panel' + (i === 0 ? ' is-in' : '') + '" data-rw-panel="' + i + '"' + (i ? ' hidden' : '') + '>';
     h += '<div class="rw__mhead"><span class="rw__mhead-title">' + pad2(i + 1) + '&nbsp;&nbsp;' + esc(look.name) + '</span><span class="rw__label rw__mono">' + look.pieces.length + ' pieces</span></div>';
     h += '<ul class="rw__items" role="list">';
     for (var j = 0; j < look.pieces.length; j++){
-      var p = piece(look, j), n = j + 1, pid = 'Picker-look' + i + '-' + n, mid = Math.floor(p.sizes.length / 2);
-      h += '<li class="rw__item" data-rw-card="' + n + '" style="--i:' + n + '" data-title="' + esc(p.name) + '" data-key="' + p.key + '" data-price="' + p.price + '">';
+      var p = piece(look, j), n = j + 1, pid = 'Picker-look' + i + '-' + n;
+      var priced = Number.isFinite(p.price);
+      h += '<li class="rw__item" data-rw-card="' + n + '" style="--i:' + n + '" data-title="' + esc(p.name) + '" data-key="' + p.key + '"' + (priced ? ' data-price="' + p.price + '"' : '') + '>';
       if (p.tag) h += '<span class="rw__tag"><span class="rw__tag-text">' + p.tag + '</span></span>';
       h += '<span class="rw__media" aria-hidden="true">' + thumbHTML(p) + '<span class="rw__num">' + n + '</span></span>';
-      h += '<div class="rw__info"><span class="rw__type rw__mono">' + pad2(n) + '&nbsp;&nbsp;—&nbsp;&nbsp;' + (['Top', 'Bottoms', 'Shoes'][j] || 'Piece') + '</span><span class="rw__name">' + esc(p.name) + '</span><span class="rw__price rw__mono">' + money(p.price) + '</span></div>';
+      h += '<div class="rw__info"><span class="rw__type rw__mono">' + pad2(n) + '&nbsp;&nbsp;—&nbsp;&nbsp;' + (PIECE_TYPES[j] || 'Piece') + '</span><span class="rw__name">' + esc(p.name) + '</span>' +
+           (priced ? '<span class="rw__price rw__mono">' + money(p.price) + '</span>' : '') + '</div>';
+      if (!priced){ h += '</li>'; continue; }
+      var mid = Math.floor(p.sizes.length / 2);
       h += '<button class="rw__add" type="button" data-rw-add aria-expanded="false" aria-controls="' + pid + '" aria-label="Add to bag: ' + esc(p.name) + '">' + SVG.plus + SVG.check + SVG.spin + '</button>';
       h += '<div class="rw__picker" id="' + pid + '" data-rw-picker hidden>' +
              '<div class="rw__picker-head">' + thumbHTML(p, 'rw__picker-thumb') + '<div><div class="rw__picker-title">' + esc(p.name) + '</div><div class="rw__picker-price">' + money(p.price) + '</div></div>' +
@@ -194,9 +209,9 @@ function build(){
     }
     h += '</ul>';
     h += '<div class="rw__bundle"><p class="rw__msg" data-rw-msg role="status" aria-live="polite"></p>' +
-         '<div class="rw__bundle-row"><div class="rw__bundle-copy"><span class="rw__bundle-title">Complete the look</span><span class="rw__label rw__mono">Bundle all ' + look.pieces.length + ' and save 10%</span></div>' +
+         '<div class="rw__bundle-row"><div class="rw__bundle-copy"><span class="rw__bundle-title">' + (partial ? 'Shop the bundle' : 'Complete the look') + '</span><span class="rw__label rw__mono">Bundle ' + (partial ? '' : 'all ') + b.count + ' and save 10%</span></div>' +
          '<div class="rw__bundle-price"><s>' + money(b.full) + '</s><strong>' + money(b.deal) + '</strong></div></div>' +
-         '<button class="rw__cta" type="button" data-rw-all><span class="rw__cta-add">Add full look to bag</span><span class="rw__cta-m">Add full look — ' + money(b.deal) + '</span><span class="rw__cta-done">Full look in your bag</span>' + SVG.arrow + SVG.spin + '</button>' +
+         '<button class="rw__cta" type="button" data-rw-all><span class="rw__cta-add">' + (partial ? 'Add bundle to bag' : 'Add full look to bag') + '</span><span class="rw__cta-m">' + (partial ? 'Add bundle' : 'Add full look') + ' — ' + money(b.deal) + '</span><span class="rw__cta-done">' + (partial ? 'Bundle in your bag' : 'Full look in your bag') + '</span>' + SVG.arrow + SVG.spin + '</button>' +
          '</div>';
     h += '</div>';
   });
@@ -852,7 +867,7 @@ class LookRunway extends HTMLElement {
     var cta = panel.querySelector('[data-rw-all]'), msg = panel.querySelector('[data-rw-msg]'), self = this;
     if (cta.classList.contains('is-loading')) return;
     msg.textContent = '';
-    var cards = [].slice.call(panel.querySelectorAll('[data-rw-card]')).filter(function(c){ return !c.classList.contains('is-added'); });
+    var cards = [].slice.call(panel.querySelectorAll('[data-rw-card][data-price]:not(.is-added)'));
     var ready = cards.filter(function(c){ return c.dataset.touched === '1' && self.sizeOf(c); });
     var pending = cards.filter(function(c){ return ready.indexOf(c) < 0; });
     if (ready.length){
@@ -871,7 +886,7 @@ class LookRunway extends HTMLElement {
     }
   }
   checkComplete(panel){
-    var cards = panel.querySelectorAll('[data-rw-card]'), added = panel.querySelectorAll('[data-rw-card].is-added');
+    var cards = panel.querySelectorAll('[data-rw-card][data-price]'), added = panel.querySelectorAll('[data-rw-card][data-price].is-added');
     if (cards.length >= 2 && added.length === cards.length){
       panel.classList.add('is-complete');
       panel.querySelector('[data-rw-msg]').textContent = '';
