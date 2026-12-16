@@ -16,7 +16,8 @@ var IMG  = 'https://reel-ref-try-the-look.vercel.app/assets/';
 var LAST_TRAIN = 'assets/shop-look/last-train/';
 var NEON_LAUNDRY = 'assets/shop-look/neon-laundry/';
 var ROOFTOP = 'assets/shop-look/rooftop/';
-var MODEL_DIRS = { 1:LAST_TRAIN, 4:ROOFTOP, 5:NEON_LAUNDRY };
+var AFTERPARTY = 'assets/shop-look/afterparty/';
+var MODEL_DIRS = { 1:LAST_TRAIN, 4:ROOFTOP, 5:NEON_LAUNDRY, 6:AFTERPARTY };
 var APP  = ['XS','S','M','L','XL'];
 var WAIST= ['W28','W30','W32','W34','W36'];
 var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
@@ -24,7 +25,6 @@ var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
 var PRODUCTS = {
   crew:    { name:'Heavy Knit Crew',   price:180, img:'source-sweatshirt.webp',          h:581, opt:'Size',      sizes:APP },
   tee:     { name:'Reign Tee',         price:90,  img:'source-tshirt.webp',              h:563, opt:'Size',      sizes:APP },
-  star:    { name:'Night Star Hoodie', price:210, img:'source-hoodie-black.webp',        h:536, opt:'Size',      sizes:APP, tag:'New' },
   loop:    { name:'Grey Loop Hoodie',  price:190, img:'source-hoodie.webp',              h:555, opt:'Size',      sizes:APP },
   r01:     { name:'Runner 01',         price:240, img:'source-tatum-5-orbit-copy.webp',  h:400, opt:'Shoe size', sizes:SHOE },
   c02:     { name:'Court 02',          price:240, img:'source-tatum-5-orbit.webp',       h:400, opt:'Shoe size', sizes:SHOE },
@@ -46,7 +46,13 @@ var LOOKS = [
     photos:{ 'rib-tank':ROOFTOP + 'rib-tank.webp', 'wrap-midi-skirt':ROOFTOP + 'wrap-midi-skirt.webp',
       'slate-runner':ROOFTOP + 'slate-runner.webp', 'oxblood-bag':ROOFTOP + 'oxblood-bag.webp' },
     pins:[[49,28],[43,53],[49,91],[70,67]] },
-  { name:'Afterparty',     model:6, pieces:['star',    { key:'denim-4',   name:'Pale Wide Jeans',   price:210 }, 'c03'] },
+  { name:'Afterparty', model:6,
+    pieces:[{ key:'midnight-merino', name:'Midnight Merino Crew', price:210, opt:'Size', sizes:APP },
+      { key:'pleated-wool-trousers', name:'Pleated Wool Trousers', price:210 },
+      { key:'black-lace-up-boots', name:'Black Lace-Up Boots', price:220, opt:'Shoe size', sizes:SHOE }],
+    photos:{ 'midnight-merino':AFTERPARTY + 'midnight-merino-crew.webp',
+      'pleated-wool-trousers':AFTERPARTY + 'pleated-wool-trousers.webp',
+      'black-lace-up-boots':AFTERPARTY + 'black-lace-up-boots.webp' } },
   { name:'Blue Hour',      model:3, pieces:['crew',    { key:'denim-5',   name:'Grey Wide Jeans',   price:210 }, 'c02'] },
   { name:'Sunday Morning', model:2, pieces:['loop',    { key:'denim-6',   name:'Light Wash Denim',  price:210 }, 'c03'] }
 ];
