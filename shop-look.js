@@ -17,7 +17,8 @@ var LAST_TRAIN = 'assets/shop-look/last-train/';
 var NEON_LAUNDRY = 'assets/shop-look/neon-laundry/';
 var ROOFTOP = 'assets/shop-look/rooftop/';
 var AFTERPARTY = 'assets/shop-look/afterparty/';
-var MODEL_DIRS = { 1:LAST_TRAIN, 4:ROOFTOP, 5:NEON_LAUNDRY, 6:AFTERPARTY };
+var BLUE_HOUR = 'assets/shop-look/blue-hour/';
+var MODEL_DIRS = { 1:LAST_TRAIN, 3:BLUE_HOUR, 4:ROOFTOP, 5:NEON_LAUNDRY, 6:AFTERPARTY };
 var APP  = ['XS','S','M','L','XL'];
 var WAIST= ['W28','W30','W32','W34','W36'];
 var SHOE = ['US 7','US 8','US 9','US 10','US 11','US 12'];
@@ -53,11 +54,20 @@ var LOOKS = [
     photos:{ 'midnight-merino':AFTERPARTY + 'midnight-merino-crew.webp',
       'pleated-wool-trousers':AFTERPARTY + 'pleated-wool-trousers.webp',
       'black-lace-up-boots':AFTERPARTY + 'black-lace-up-boots.webp' } },
-  { name:'Blue Hour',      model:3, pieces:['crew',    { key:'denim-5',   name:'Grey Wide Jeans',   price:210 }, 'c02'] },
+  { name:'Blue Hour', model:3,
+    pieces:[{ key:'slate-wool-jacket', name:'Slate Wool Jacket', price:180, opt:'Size', sizes:APP },
+      { key:'dove-wool-trousers', name:'Dove Wool Trousers', price:210 },
+      { key:'espresso-loafers', name:'Espresso Penny Loafers', price:240, opt:'Shoe size', sizes:SHOE },
+      { key:'midnight-handle-bag', name:'Midnight Handle Bag' },
+      { key:'brushed-silver-cuff', name:'Brushed Silver Cuff' }],
+    photos:{ 'slate-wool-jacket':BLUE_HOUR + 'slate-wool-jacket.webp', 'dove-wool-trousers':BLUE_HOUR + 'dove-wool-trousers.webp',
+      'espresso-loafers':BLUE_HOUR + 'espresso-loafers.webp', 'midnight-handle-bag':BLUE_HOUR + 'midnight-handle-bag.webp',
+      'brushed-silver-cuff':BLUE_HOUR + 'brushed-silver-cuff.webp' },
+    pins:[[48,28],[46,63],[52,93],[28,66],[59,40]] },
   { name:'Sunday Morning', model:2, pieces:['loop',    { key:'denim-6',   name:'Light Wash Denim',  price:210 }, 'c03'] }
 ];
 var PINS = [[47,28],[48,62],[46,93],[49,6]];   // top · bottoms · shoes · cap, % of the figure box
-var PIECE_TYPES = ['Top', 'Bottoms', 'Shoes', 'Accessory'];
+var PIECE_TYPES = ['Top', 'Bottoms', 'Shoes'];
 var CROP = { size:'250% auto', pos:'50% 80%' }; // legs crop for bottoms thumbnails
 var SAVE = 0.10;
 
@@ -198,14 +208,14 @@ function build(){
     var partial = b.count < look.pieces.length;
     h += '<div class="rw__look-panel' + (i === 0 ? ' is-in' : '') + '" data-rw-panel="' + i + '"' + (i ? ' hidden' : '') + '>';
     h += '<div class="rw__mhead"><span class="rw__mhead-title">' + pad2(i + 1) + '&nbsp;&nbsp;' + esc(look.name) + '</span><span class="rw__label rw__mono">' + look.pieces.length + ' pieces</span></div>';
-    h += '<ul class="rw__items" role="list">';
+    h += '<ul class="rw__items" role="list"' + (look.pieces.length > 4 ? ' tabindex="0" aria-label="Pieces in ' + esc(look.name) + '"' : '') + '>';
     for (var j = 0; j < look.pieces.length; j++){
       var p = piece(look, j), n = j + 1, pid = 'Picker-look' + i + '-' + n;
       var priced = Number.isFinite(p.price);
       h += '<li class="rw__item" data-rw-card="' + n + '" style="--i:' + n + '" data-title="' + esc(p.name) + '" data-key="' + p.key + '"' + (priced ? ' data-price="' + p.price + '"' : '') + '>';
       if (p.tag) h += '<span class="rw__tag"><span class="rw__tag-text">' + p.tag + '</span></span>';
       h += '<span class="rw__media" aria-hidden="true">' + thumbHTML(p) + '<span class="rw__num">' + n + '</span></span>';
-      h += '<div class="rw__info"><span class="rw__type rw__mono">' + pad2(n) + '&nbsp;&nbsp;—&nbsp;&nbsp;' + (PIECE_TYPES[j] || 'Piece') + '</span><span class="rw__name">' + esc(p.name) + '</span>' +
+      h += '<div class="rw__info"><span class="rw__type rw__mono">' + pad2(n) + '&nbsp;&nbsp;—&nbsp;&nbsp;' + (PIECE_TYPES[j] || 'Accessory') + '</span><span class="rw__name">' + esc(p.name) + '</span>' +
            (priced ? '<span class="rw__price rw__mono">' + money(p.price) + '</span>' : '') + '</div>';
       if (!priced){ h += '</li>'; continue; }
       var mid = Math.floor(p.sizes.length / 2);
