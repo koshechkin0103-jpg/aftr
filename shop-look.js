@@ -76,9 +76,10 @@ var PIECE_TYPES = ['Top', 'Bottoms', 'Shoes'];
 var CROP = { size:'250% auto', pos:'50% 80%' }; // legs crop for bottoms thumbnails
 var SAVE = 0.10;
 
-function m640(n){ return MODEL_DIRS[n] ? MODEL_DIRS[n] + 'model-640.png' : IMG + 'model-' + n + '-640.webp'; }
+function modelPng(n, width){ return MODEL_DIRS[n] + 'model-' + width + '.png' + (n === 1 ? '?v=2' : ''); }
+function m640(n){ return MODEL_DIRS[n] ? modelPng(n, 640) : IMG + 'model-' + n + '-640.webp'; }
 function modelSrcset(n){
-  var large = MODEL_DIRS[n] ? MODEL_DIRS[n] + 'model-900.png 900w' : IMG + 'original-look-' + n + '.webp 1080w';
+  var large = MODEL_DIRS[n] ? modelPng(n, 900) + ' 900w' : IMG + 'original-look-' + n + '.webp 1080w';
   return m640(n) + ' 640w, ' + large;
 }
 function money(n){ return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))); }
