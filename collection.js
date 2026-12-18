@@ -23,7 +23,7 @@
   grid.innerHTML = products.map(piece => `
     <li class="collection-product${piece.film ? ' collection-product--film' : ''}" data-category="${piece.category}">
       <a href="${escapeHtml(piece.href)}">
-        <span class="collection-product__photo"><img src="${escapeHtml(piece.img)}" alt="${escapeHtml(piece.name)}" loading="lazy" decoding="async"></span>
+        <span class="collection-product__photo"><img src="${escapeHtml(piece.editorialImg || piece.img)}" alt="${escapeHtml(piece.name)}" loading="lazy" decoding="async"></span>
         <span class="collection-product__meta"><span>${escapeHtml(piece.name)}</span>${Number.isFinite(piece.price) ? `<span class="collection-product__price">$${piece.price}</span>` : ''}</span>
         <span class="label collection-product__sub"><span>${escapeHtml(piece.look)}</span><span>View product &rarr;</span></span>
       </a>

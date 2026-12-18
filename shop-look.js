@@ -366,7 +366,8 @@ function catalogLook(look){
 function catalogFilm(){
   return FILM_PIECES.map(function(p){
     return Object.assign({},p,{
-      img:'assets/her/street/' + p.img, look:'Her Things', lookHref:'./#her-' + p.key,
+      img:'assets/products/' + p.key + '/front.webp', editorialImg:'assets/her/street/' + p.img,
+      look:'Her Things', lookHref:'./#her-' + p.key,
       model:'assets/collections/crosswalk.webp', modelThumb:'assets/collections/crosswalk.webp',
       href:productHref(p.key), film:true
     });
