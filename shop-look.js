@@ -75,8 +75,8 @@ var FILM_PIECES = [
   {key:'cutout-tank',name:'Cutout Tank',price:140,img:'cutout-tank-asphalt.webp',category:'Apparel',opt:'Size',sizes:APP},
   {key:'graphite-blazer',name:'Graphite Blazer',price:260,img:'graphite-blazer-wide.webp',category:'Apparel',opt:'Size',sizes:APP},
   {key:'wash-jeans',name:'Wash Jeans',price:220,img:'wash-jeans-wide.webp',category:'Apparel',opt:'Waist',sizes:WAIST},
-  {key:'clear-shield',name:'Clear Shield',price:90,img:'clear-shield.webp',category:'Accessories',sizes:[]},
-  {key:'clear-tote',name:'Clear Tote',price:180,img:'clear-tote.webp',category:'Accessories',sizes:[]},
+  {key:'clear-shield',name:'Clear Shield',price:90,img:'clear-shield-street-v2.webp',category:'Accessories',sizes:[]},
+  {key:'clear-tote',name:'Clear Tote',price:180,img:'clear-tote-asphalt-v2.webp',category:'Accessories',sizes:[]},
   {key:'bucket-hat',name:'Bucket Hat',price:110,img:'bucket-hat-asphalt.webp',category:'Accessories',sizes:[]}
 ];
 var PINS = [[47,28],[48,62],[46,93],[49,6]];   // top · bottoms · shoes · cap, % of the figure box
