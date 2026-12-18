@@ -4,6 +4,9 @@
 .product-page button:disabled{cursor:default}
 .product-page [hidden]{display:none!important}
 .product-page :focus-visible{outline-color:currentColor}
+.product-not-found{padding:clamp(48px,9vw,140px) var(--pad);min-height:60vh}
+.product-not-found h1{font:400 clamp(42px,7vw,100px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:24px}
+.product-not-found a{text-decoration:underline;text-underline-offset:4px}
 .product-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .product-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:68px;padding:0 var(--pad);border-bottom:1px solid #d9d7d1}
@@ -39,9 +42,10 @@
 .product-kicker{display:flex;justify-content:space-between;gap:12px;color:#c6c2b9}
 .product-kicker a{color:#ff6b60}
 .product-kicker a:hover{text-decoration:underline;text-underline-offset:4px}
-.product-info h1{margin:18px 0 12px;font:400 clamp(49px,6.1vw,104px)/.97 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.015em}
+.product-info h1{margin:18px 0 12px;font:400 clamp(49px,6.1vw,104px)/.97 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.015em;overflow-wrap:anywhere}
 .product-price{font:21px/1.25 'Geist Mono',monospace}
 .product-description{max-width:33ch;margin-top:15px;color:#d4d0c8;font-size:15px;line-height:1.5}
+.product-price-note{margin-top:24px;color:#d4d0c8;font-size:14px}
 .product-form{margin-top:24px}
 .product-form__label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;color:#d4d0c8}
 .product-form__label button{padding:3px 0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;text-transform:inherit;letter-spacing:inherit}

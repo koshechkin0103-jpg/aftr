@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=2026111619453">
   <link rel="stylesheet" href="shop-look.css?v=20261216-product">
-  <link rel="stylesheet" href="product.css?v=3">
-  <script src="shop-look.js?v=20261216-product" defer></script>
-  <script src="product.js?v=1" defer></script>
+  <link rel="stylesheet" href="product.css?v=4">
+  <script src="shop-look.js?v=20261218-catalog" defer></script>
+  <script src="product.js?v=2" defer></script>
 </head>
 <body class="product-page" id="top">
   <header class="product-header">
@@ -28,7 +28,7 @@
     <section class="product-grid" aria-labelledby="product-title">
       <section class="product-gallery" aria-label="Heavy Knit Crew photographs">
         <div class="product-gallery__bar label">
-          <a href="./?look=last-train#looks">&larr; Back to Last Train</a>
+          <a href="./?look=last-train#looks" data-product-back>&larr; Back to Last Train</a>
           <span data-gallery-count aria-hidden="true">01 / 04</span>
         </div>
         <div class="product-gallery__stage" data-gallery-stage>
@@ -57,10 +57,11 @@
       </section>
 
       <div class="product-info">
-        <p class="label product-kicker"><a href="./?look=last-train#looks">Last Train</a><span>Graphite</span></p>
+        <p class="label product-kicker"><a href="./?look=last-train#looks" data-product-look>Last Train</a><span data-product-color>Graphite</span></p>
         <h1 id="product-title">Heavy Knit<br>Crew</h1>
         <p class="product-price">$180</p>
         <p class="product-description">A heavy graphite crewneck with a boxy fit, dropped shoulders and ribbed panels cut into the sides.</p>
+        <p class="product-price-note" data-product-price-note hidden>Price will be added once confirmed.</p>
 
         <form class="product-form" data-product-form>
           <div class="product-form__label label"><label for="crew-size">Select your size</label><button type="button" data-size-guide>Size guide</button></div>
@@ -77,9 +78,9 @@
         </form>
 
         <div class="product-accordions">
-          <details><summary>Details</summary><p>Round ribbed neckline and wide ribbed cuffs and hem. Tonal diagonal seams frame the textured side panels.</p></details>
+          <details><summary>Details</summary><p data-product-details>Round ribbed neckline and wide ribbed cuffs and hem. Tonal diagonal seams frame the textured side panels.</p></details>
           <details><summary>Composition &amp; care</summary><p>Fiber content and care instructions are pending.</p></details>
-          <details><summary>Size &amp; fit</summary><p>A relaxed, boxy silhouette with room across the shoulders. Sizes XS–XL. Garment measurements are pending.</p></details>
+          <details><summary>Size &amp; fit</summary><p data-product-fit>A relaxed, boxy silhouette with room across the shoulders. Sizes XS–XL. Garment measurements are pending.</p></details>
           <details><summary>Shipping &amp; returns</summary><p>This page saves items to the AFTR styling bag. Orders, payments and shipping are unavailable here.</p></details>
         </div>
       </div>
@@ -116,8 +117,8 @@
   <dialog class="product-size-guide" aria-labelledby="guide-title" data-size-dialog>
     <form method="dialog"><button type="submit" class="product-arrow" aria-label="Close size guide">&times;</button></form>
     <h2 id="guide-title">Size guide</h2>
-    <p>The Heavy Knit Crew is cut for a relaxed fit and shown in sizes XS–XL. Garment measurements are pending.</p>
-    <p>To compare the fit, lay a crewneck you own flat. Measure straight across under the arms and from the top of the shoulder to the hem.</p>
+    <p data-guide-sizes>The Heavy Knit Crew is cut for a relaxed fit and shown in sizes XS–XL. Garment measurements are pending.</p>
+    <p data-guide-tip>To compare the fit, lay a crewneck you own flat. Measure straight across under the arms and from the top of the shoulder to the hem.</p>
   </dialog>
 </body>
 </html>

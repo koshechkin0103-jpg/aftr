@@ -71,6 +71,14 @@ var LOOKS = [
       'oat-canvas-sneakers':SUNDAY_MORNING + 'oat-canvas-sneakers.webp', 'espresso-briefcase':SUNDAY_MORNING + 'espresso-briefcase.webp' },
     pins:[[49,28],[46,60],[51,93],[71,64]] }
 ];
+var FILM_PIECES = [
+  {key:'cutout-tank',name:'Cutout Tank',price:140,img:'cutout-tank-asphalt.webp',category:'Apparel',opt:'Size',sizes:APP},
+  {key:'graphite-blazer',name:'Graphite Blazer',img:'graphite-blazer-wide.webp',category:'Apparel',opt:'Size',sizes:APP},
+  {key:'wash-jeans',name:'Wash Jeans',price:220,img:'wash-jeans-wide.webp',category:'Apparel',opt:'Waist',sizes:WAIST},
+  {key:'clear-shield',name:'Clear Shield',price:90,img:'clear-shield.webp',category:'Accessories',sizes:[]},
+  {key:'clear-tote',name:'Clear Tote',price:180,img:'clear-tote.webp',category:'Accessories',sizes:[]},
+  {key:'bucket-hat',name:'Bucket Hat',price:110,img:'bucket-hat-asphalt.webp',category:'Accessories',sizes:[]}
+];
 var PINS = [[47,28],[48,62],[46,93],[49,6]];   // top · bottoms · shoes · cap, % of the figure box
 var PIECE_TYPES = ['Top', 'Bottoms', 'Shoes'];
 var CROP = { size:'250% auto', pos:'50% 80%' }; // legs crop for bottoms thumbnails
@@ -85,6 +93,9 @@ function modelSrcset(n){
 function money(n){ return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))); }
 function pad2(n){ return (n < 10 ? '0' : '') + n; }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+
+function productHref(key){ return key === 'crew' ? 'product.html' : 'product.html?id=' + encodeURIComponent(key); }
+function lookSlug(look){ return look.name.toLowerCase().replace(/ /g, '-'); }
 
 function piece(look, j){
   var p = look.pieces[j];
@@ -220,8 +231,8 @@ function build(){
       var priced = Number.isFinite(p.price);
       h += '<li class="rw__item" data-rw-card="' + n + '" style="--i:' + n + '" data-title="' + esc(p.name) + '" data-key="' + p.key + '"' + (priced ? ' data-price="' + p.price + '"' : '') + '>';
       if (p.tag) h += '<span class="rw__tag"><span class="rw__tag-text">' + p.tag + '</span></span>';
-      h += '<span class="rw__media" aria-hidden="true">' + thumbHTML(p) + '<span class="rw__num">' + n + '</span></span>';
-      var name = p.key === 'crew' ? '<a class="rw__name rw__name-link" href="product.html">' + esc(p.name) + '</a>' : '<span class="rw__name">' + esc(p.name) + '</span>';
+      h += '<a class="rw__media" href="' + productHref(p.key) + '" aria-label="View product: ' + esc(p.name) + '">' + thumbHTML(p) + '<span class="rw__num" aria-hidden="true">' + n + '</span></a>';
+      var name = '<a class="rw__name rw__name-link" href="' + productHref(p.key) + '">' + esc(p.name) + '</a>';
       h += '<div class="rw__info"><span class="rw__type rw__mono">' + pad2(n) + '&nbsp;&nbsp;—&nbsp;&nbsp;' + (PIECE_TYPES[j] || 'Accessory') + '</span>' + name +
            (priced ? '<span class="rw__price rw__mono">' + money(p.price) + '</span>' : '') + '</div>';
       if (!priced){ h += '</li>'; continue; }
@@ -337,17 +348,41 @@ var Bag = (function(){
   return { add:add, open:open };
 })();
 window.AFTRBag = Bag;
+function catalogLook(look){
+  var slug = lookSlug(look);
+  var href = './?look=' + slug + '#looks';
+  return {
+    name:look.name, image:m640(look.model), href:href,
+    pieces:look.pieces.map(function(item, index){
+      var p = piece(look,index);
+      return Object.assign({},p,{
+        category:index < 2 ? 'Apparel' : index === 2 ? 'Footwear' : 'Accessories',
+        look:look.name, lookHref:href, model:modelPng(look.model,900), modelThumb:m640(look.model),
+        href:productHref(p.key)
+      });
+    })
+  };
+}
+function catalogFilm(){
+  return FILM_PIECES.map(function(p){
+    return Object.assign({},p,{
+      img:'assets/her/street/' + p.img, look:'Her Things', lookHref:'./#her-' + p.key,
+      model:'assets/collections/crosswalk.webp', modelThumb:'assets/collections/crosswalk.webp',
+      href:productHref(p.key), film:true
+    });
+  });
+}
+function catalogProducts(){
+  return LOOKS.flatMap(function(look){ return catalogLook(look).pieces; }).concat(catalogFilm());
+}
 window.AFTRCatalog = {
   getLook: function(slug){
-    var look = LOOKS.find(function(item){ return item.name.toLowerCase().replace(/ /g, '-') === slug; });
-    if (!look) return null;
-    return {
-      name:look.name,
-      image:m640(look.model),
-      href:'./?look=' + slug + '#looks',
-      pieces:look.pieces.map(function(item, index){ return piece(look, index); })
-    };
-  }
+    var look = LOOKS.find(function(item){ return lookSlug(item) === slug; });
+    return look ? catalogLook(look) : null;
+  },
+  getProducts:catalogProducts,
+  getFilm:catalogFilm,
+  getProduct:function(key){ return catalogProducts().find(function(p){ return p.key === key; }); }
 };
 
 /* ── the element ──────────────────────────────────────────────── */
@@ -460,7 +495,7 @@ class LookRunway extends HTMLElement {
     });
 
     var requestedLook = new URLSearchParams(location.search).get('look');
-    var initialLook = LOOKS.findIndex(function(look){ return look.name.toLowerCase().replace(/ /g, '-') === requestedLook; });
+    var initialLook = LOOKS.findIndex(function(look){ return lookSlug(look) === requestedLook; });
     if (initialLook >= 0) this.go(initialLook);
     else if (this.getAttribute('data-autoplay') === 'true' && !this.reduced) this.play(true);
     this.kick();

@@ -6,34 +6,13 @@
     'after-hours':{name:'After Hours', cover:'after-hours.webp', looks:['afterparty','blue-hour']},
     'off-duty':{name:'Off Duty', cover:'off-duty.webp', looks:['neon-laundry','sunday-morning']}
   };
-  const filmPieces = [
-    {name:'Cutout Tank', price:140, img:'cutout-tank-asphalt.webp', category:'Apparel', key:'cutout-tank'},
-    {name:'Graphite Blazer', img:'graphite-blazer-wide.webp', category:'Apparel', key:'graphite-blazer'},
-    {name:'Wash Jeans', price:220, img:'wash-jeans-wide.webp', category:'Apparel', key:'wash-jeans'},
-    {name:'Clear Shield', price:90, img:'clear-shield.webp', category:'Accessories', key:'clear-shield'},
-    {name:'Clear Tote', price:180, img:'clear-tote.webp', category:'Accessories', key:'clear-tote'},
-    {name:'Bucket Hat', price:110, img:'bucket-hat-asphalt.webp', category:'Accessories', key:'bucket-hat'}
-  ];
   const slug = document.body.dataset.collection;
   const chapter = chapters[slug];
   const looks = chapter.looks.map(window.AFTRCatalog.getLook);
-  const products = looks.flatMap(look => look.pieces.map((piece,index) => ({
-    ...piece,
-    category:index < 2 ? 'Apparel' : index === 2 ? 'Footwear' : 'Accessories',
-    look:look.name,
-    href:piece.key === 'crew' ? 'product.html' : look.href,
-    action:piece.key === 'crew' ? 'View product' : 'View look'
-  })));
+  const products = looks.flatMap(look => look.pieces);
 
   if (slug === 'crosswalk'){
-    products.unshift(...filmPieces.map(piece => ({
-      ...piece,
-      img:'assets/her/street/' + piece.img,
-      look:'Her Things',
-      href:'./#her-' + piece.key,
-      action:'View piece',
-      film:true
-    })));
+    products.unshift(...window.AFTRCatalog.getFilm());
   }
 
   function escapeHtml(value){
@@ -46,7 +25,7 @@
       <a href="${escapeHtml(piece.href)}">
         <span class="collection-product__photo"><img src="${escapeHtml(piece.img)}" alt="${escapeHtml(piece.name)}" loading="lazy" decoding="async"></span>
         <span class="collection-product__meta"><span>${escapeHtml(piece.name)}</span>${Number.isFinite(piece.price) ? `<span class="collection-product__price">$${piece.price}</span>` : ''}</span>
-        <span class="label collection-product__sub"><span>${escapeHtml(piece.look)}</span><span>${piece.action} &rarr;</span></span>
+        <span class="label collection-product__sub"><span>${escapeHtml(piece.look)}</span><span>View product &rarr;</span></span>
       </a>
     </li>`).join('');
 
