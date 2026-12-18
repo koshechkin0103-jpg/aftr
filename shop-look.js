@@ -34,14 +34,14 @@ var LOOKS = [
   { name:'Last Train', model:1, pieces:['crew', { key:'denim-1', name:'Wide Leg Denim', price:210 }, 'r01'],
     photos: { crew:LAST_TRAIN + 'heavy-knit-crew.webp', 'denim-1':LAST_TRAIN + 'wide-leg-denim.webp', r01:LAST_TRAIN + 'runner-01.webp' } },
   { name:'Neon Laundry', model:5,
-    pieces:['tee', { key:'silk-02', name:'Silk Wide-Leg Trousers', price:210 }, 'c02', { key:'sage-cap', name:'Sage Five-Panel Cap' }],
+    pieces:['tee', { key:'silk-02', name:'Silk Wide-Leg Trousers', price:210 }, 'c02', { key:'sage-cap', name:'Sage Five-Panel Cap', price:90, opt:'Size', sizes:['One size'] }],
     photos: { tee:NEON_LAUNDRY + 'reign-tee.webp', 'silk-02':NEON_LAUNDRY + 'silk-trousers.webp',
       c02:NEON_LAUNDRY + 'court-02.webp', 'sage-cap':NEON_LAUNDRY + 'sage-cap.webp' } },
   { name:'Rooftop', model:4,
     pieces:[{ key:'rib-tank', name:'Contoured Rib Tank', price:210, opt:'Size', sizes:APP },
       { key:'wrap-midi-skirt', name:'Wrap Midi Skirt', price:190 },
       { key:'slate-runner', name:'Slate Runner', price:240, opt:'Shoe size', sizes:SHOE },
-      { key:'oxblood-bag', name:'Oxblood Curve Bag' }],
+      { key:'oxblood-bag', name:'Oxblood Curve Bag', price:200, opt:'Size', sizes:['One size'] }],
     photos:{ 'rib-tank':ROOFTOP + 'rib-tank.webp', 'wrap-midi-skirt':ROOFTOP + 'wrap-midi-skirt.webp',
       'slate-runner':ROOFTOP + 'slate-runner.webp', 'oxblood-bag':ROOFTOP + 'oxblood-bag.webp' },
     pins:[[49,28],[43,53],[49,91],[70,67]] },
@@ -56,8 +56,8 @@ var LOOKS = [
     pieces:[{ key:'slate-wool-jacket', name:'Slate Wool Jacket', price:180, opt:'Size', sizes:APP },
       { key:'dove-wool-trousers', name:'Dove Wool Trousers', price:210 },
       { key:'espresso-loafers', name:'Espresso Penny Loafers', price:240, opt:'Shoe size', sizes:SHOE },
-      { key:'midnight-handle-bag', name:'Midnight Handle Bag' },
-      { key:'brushed-silver-cuff', name:'Brushed Silver Cuff' }],
+      { key:'midnight-handle-bag', name:'Midnight Handle Bag', price:220, opt:'Size', sizes:['One size'] },
+      { key:'brushed-silver-cuff', name:'Brushed Silver Cuff', price:120, opt:'Size', sizes:['One size'] }],
     photos:{ 'slate-wool-jacket':BLUE_HOUR + 'slate-wool-jacket.webp', 'dove-wool-trousers':BLUE_HOUR + 'dove-wool-trousers.webp',
       'espresso-loafers':BLUE_HOUR + 'espresso-loafers.webp', 'midnight-handle-bag':BLUE_HOUR + 'midnight-handle-bag.webp',
       'brushed-silver-cuff':BLUE_HOUR + 'brushed-silver-cuff.webp' },
@@ -66,14 +66,14 @@ var LOOKS = [
     pieces:[{ key:'fog-cotton-tee', name:'Fog Cotton Tee', price:190, opt:'Size', sizes:APP },
       { key:'raisin-silk-trousers', name:'Raisin Silk Trousers', price:210 },
       { key:'oat-canvas-sneakers', name:'Oat Canvas Sneakers', price:220, opt:'Shoe size', sizes:SHOE },
-      { key:'espresso-briefcase', name:'Espresso Leather Briefcase' }],
+      { key:'espresso-briefcase', name:'Espresso Leather Briefcase', price:280, opt:'Size', sizes:['One size'] }],
     photos:{ 'fog-cotton-tee':SUNDAY_MORNING + 'fog-cotton-tee.webp', 'raisin-silk-trousers':SUNDAY_MORNING + 'raisin-silk-trousers.webp',
       'oat-canvas-sneakers':SUNDAY_MORNING + 'oat-canvas-sneakers.webp', 'espresso-briefcase':SUNDAY_MORNING + 'espresso-briefcase.webp' },
     pins:[[49,28],[46,60],[51,93],[71,64]] }
 ];
 var FILM_PIECES = [
   {key:'cutout-tank',name:'Cutout Tank',price:140,img:'cutout-tank-asphalt.webp',category:'Apparel',opt:'Size',sizes:APP},
-  {key:'graphite-blazer',name:'Graphite Blazer',img:'graphite-blazer-wide.webp',category:'Apparel',opt:'Size',sizes:APP},
+  {key:'graphite-blazer',name:'Graphite Blazer',price:260,img:'graphite-blazer-wide.webp',category:'Apparel',opt:'Size',sizes:APP},
   {key:'wash-jeans',name:'Wash Jeans',price:220,img:'wash-jeans-wide.webp',category:'Apparel',opt:'Waist',sizes:WAIST},
   {key:'clear-shield',name:'Clear Shield',price:90,img:'clear-shield.webp',category:'Accessories',sizes:[]},
   {key:'clear-tote',name:'Clear Tote',price:180,img:'clear-tote.webp',category:'Accessories',sizes:[]},
@@ -957,7 +957,7 @@ class LookRunway extends HTMLElement {
     if (cta.classList.contains('is-loading')) return;
     msg.textContent = '';
     var cards = [].slice.call(panel.querySelectorAll('[data-rw-card][data-price]:not(.is-added)'));
-    var ready = cards.filter(function(c){ return c.dataset.touched === '1' && self.sizeOf(c); });
+    var ready = cards.filter(function(c){ return (c.dataset.touched === '1' || self.pickerOf(c).querySelectorAll('input[type=radio]').length === 1) && self.sizeOf(c); });
     var pending = cards.filter(function(c){ return ready.indexOf(c) < 0; });
     if (ready.length){
       cta.classList.add('is-loading');
