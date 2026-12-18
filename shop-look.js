@@ -337,6 +337,18 @@ var Bag = (function(){
   return { add:add, open:open };
 })();
 window.AFTRBag = Bag;
+window.AFTRCatalog = {
+  getLook: function(slug){
+    var look = LOOKS.find(function(item){ return item.name.toLowerCase().replace(/ /g, '-') === slug; });
+    if (!look) return null;
+    return {
+      name:look.name,
+      image:m640(look.model),
+      href:'./?look=' + slug + '#looks',
+      pieces:look.pieces.map(function(item, index){ return piece(look, index); })
+    };
+  }
+};
 
 /* ── the element ──────────────────────────────────────────────── */
 var N_LOOKS = LOOKS.length;
