@@ -1,14 +1,13 @@
 (function(){
   'use strict';
 
-  const chapters = {
-    crosswalk:{name:'Crosswalk', cover:'crosswalk.webp', looks:['last-train','rooftop']},
-    'after-hours':{name:'After Hours', cover:'after-hours.webp', looks:['afterparty','blue-hour']},
-    'off-duty':{name:'Off Duty', cover:'off-duty.webp', looks:['neon-laundry','sunday-morning']}
+  const chapterLooks = {
+    crosswalk:['last-train','rooftop'],
+    'after-hours':['afterparty','blue-hour'],
+    'off-duty':['neon-laundry','sunday-morning']
   };
   const slug = document.body.dataset.collection;
-  const chapter = chapters[slug];
-  const looks = chapter.looks.map(window.AFTRCatalog.getLook);
+  const looks = chapterLooks[slug].map(window.AFTRCatalog.getLook);
   const products = looks.flatMap(look => look.pieces);
 
   if (slug === 'crosswalk'){
@@ -50,9 +49,4 @@
       <span class="collection-look__name"><span>${escapeHtml(look.name)}</span><span aria-hidden="true">&nearr;</span></span>
     </a></li>`).join('');
 
-  document.querySelector('[data-collection-explore]').innerHTML = Object.entries(chapters).filter(([key]) => key !== slug).map(([key,data]) => `
-    <li><a href="${key}.html">
-      <span class="collection-explore__frame"><img src="assets/collections/${data.cover}" width="1000" height="1000" alt="${data.name} collection" loading="lazy" decoding="async"></span>
-      <span class="collection-explore__title"><span>${data.name}</span><span aria-hidden="true">&nearr;</span></span>
-    </a></li>`).join('');
 })();
