@@ -221,7 +221,8 @@ function build(){
       h += '<li class="rw__item" data-rw-card="' + n + '" style="--i:' + n + '" data-title="' + esc(p.name) + '" data-key="' + p.key + '"' + (priced ? ' data-price="' + p.price + '"' : '') + '>';
       if (p.tag) h += '<span class="rw__tag"><span class="rw__tag-text">' + p.tag + '</span></span>';
       h += '<span class="rw__media" aria-hidden="true">' + thumbHTML(p) + '<span class="rw__num">' + n + '</span></span>';
-      h += '<div class="rw__info"><span class="rw__type rw__mono">' + pad2(n) + '&nbsp;&nbsp;—&nbsp;&nbsp;' + (PIECE_TYPES[j] || 'Accessory') + '</span><span class="rw__name">' + esc(p.name) + '</span>' +
+      var name = p.key === 'crew' ? '<a class="rw__name rw__name-link" href="product.html">' + esc(p.name) + '</a>' : '<span class="rw__name">' + esc(p.name) + '</span>';
+      h += '<div class="rw__info"><span class="rw__type rw__mono">' + pad2(n) + '&nbsp;&nbsp;—&nbsp;&nbsp;' + (PIECE_TYPES[j] || 'Accessory') + '</span>' + name +
            (priced ? '<span class="rw__price rw__mono">' + money(p.price) + '</span>' : '') + '</div>';
       if (!priced){ h += '</li>'; continue; }
       var mid = Math.floor(p.sizes.length / 2);
@@ -253,12 +254,15 @@ function build(){
 /* ── styling bag (local shortlist) ────────────────────────────── */
 var Bag = (function(){
   var KEY = 'aftr-styling-bag-v1', items = [], dialog, toastEl, toastT;
-  try {
-    var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
-    if (Array.isArray(raw)) items = raw.filter(function(e){
-      return e && typeof e.key === 'string' && typeof e.name === 'string' && isFinite(e.price) && e.qty >= 1 && e.qty <= 20;
-    }).slice(0, 50);
-  } catch(e){}
+  function read(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (Array.isArray(raw)) items = raw.filter(function(e){
+        return e && typeof e.key === 'string' && typeof e.name === 'string' && isFinite(e.price) && e.qty >= 1 && e.qty <= 20;
+      }).slice(0, 50);
+    } catch(e){}
+  }
+  read();
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e){} }
   function count(){
     var n = items.reduce(function(s, e){ return s + e.qty; }, 0);
@@ -270,10 +274,12 @@ var Bag = (function(){
     clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 2500);
   }
   function add(list){
+    read();
     list.forEach(function(it){
+      var qty = Math.min(20, Math.max(1, Math.trunc(Number(it.qty) || 1)));
       var hit = items.find(function(e){ return e.key === it.key && e.size === it.size; });
-      if (hit) hit.qty = Math.min(20, hit.qty + 1);
-      else items.push({ key:it.key, name:it.name, size:it.size, price:it.price, img:it.img || '', crop:it.crop || '', qty:1 });
+      if (hit) hit.qty = Math.min(20, hit.qty + qty);
+      else items.push({ key:it.key, name:it.name, size:it.size, price:it.price, img:it.img || '', crop:it.crop || '', qty:qty });
     });
     if (items.length > 50) items.length = 50;
     save(); count(); render();
@@ -322,11 +328,15 @@ var Bag = (function(){
     dialog.querySelector('.bag__total').textContent = items.length ? 'Subtotal ' + money(total) : '';
     dialog.querySelector('.bag__export').disabled = !items.length;
   }
-  function open(){ ensure(); render(); if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); }
+  function refresh(){ read(); count(); render(); }
+  function open(){ ensure(); refresh(); if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); }
   document.addEventListener('click', function(e){ if (e.target.closest('[data-open-bag]')){ e.preventDefault(); open(); } });
+  window.addEventListener('pageshow', function(e){ if (e.persisted) refresh(); });
+  window.addEventListener('storage', function(e){ if (e.key === KEY || e.key === null) refresh(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', count); else count();
   return { add:add, open:open };
 })();
+window.AFTRBag = Bag;
 
 /* ── the element ──────────────────────────────────────────────── */
 var N_LOOKS = LOOKS.length;
@@ -437,7 +447,10 @@ class LookRunway extends HTMLElement {
       else if (e.key === 'ArrowLeft'){ e.preventDefault(); self.prev(); }
     });
 
-    if (this.getAttribute('data-autoplay') === 'true' && !this.reduced) this.play(true);
+    var requestedLook = new URLSearchParams(location.search).get('look');
+    var initialLook = LOOKS.findIndex(function(look){ return look.name.toLowerCase().replace(/ /g, '-') === requestedLook; });
+    if (initialLook >= 0) this.go(initialLook);
+    else if (this.getAttribute('data-autoplay') === 'true' && !this.reduced) this.play(true);
     this.kick();
   }
 
