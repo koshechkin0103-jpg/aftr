@@ -21,7 +21,6 @@
 .product-photo{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;animation:product-photo-in .3s ease-out}
 .product-photo img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
 .product-photo--worn img{padding:17px 0 14px}
-.product-photo--detail img{object-fit:cover;transform:scale(2.05);transform-origin:66% 64%}
 .product-page .product-arrow{display:grid;place-items:center;width:43px;height:43px;background:transparent;border:1px solid #c8c6c0;font:21px/1 Geist,sans-serif;transition:background .2s,color .2s,border-color .2s}
 .product-page .product-arrow:hover:not(:disabled){background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .product-arrow:disabled{opacity:.32}
@@ -33,7 +32,6 @@
 .product-thumb[aria-current="true"]{border-color:currentColor}
 .product-thumb:hover:not([aria-current="true"]){border-color:#c4c1ba}
 .product-thumb img{display:block;width:40px;height:37px;object-fit:contain;background:#eee;overflow:hidden}
-.product-thumb--detail img{object-fit:cover;object-position:70% 70%;object-view-box:inset(40% 12% 9% 48%)}
 .product-thumb .label{font-size:10px;white-space:nowrap}
 @keyframes product-photo-in{from{opacity:.45}to{opacity:1}}
 
