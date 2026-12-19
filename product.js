@@ -45,9 +45,10 @@
   const isCrew = product.key === 'crew';
   const priced = Number.isFinite(product.price);
   const sizes = product.category === 'Accessories' ? [] : product.sizes;
-  const assetDir = `assets/products/${isCrew ? 'heavy-knit-crew' : product.key}/`;
+  const assetFolder = item => `assets/products/${item.key === 'crew' ? 'heavy-knit-crew' : item.key}/`;
+  const assetDir = assetFolder(product);
   const photosData = [
-    {src:isCrew ? assetDir+'front.webp' : product.img, thumb:product.img, label:'Front', alt:`${productName}, product view`},
+    {src:assetDir+'front-cutout.webp', label:'Front', alt:`${productName}, product view`},
     {src:assetDir+'texture.webp', label:detailOne, alt:`${productName}, close-up of ${detailOne.toLowerCase()}`},
     {src:assetDir+(isCrew ? 'cuff.webp' : 'construction.webp'), label:detailTwo, alt:`${productName}, close-up of ${detailTwo.toLowerCase()}`},
     {src:product.model, thumb:product.modelThumb, label:'On model', alt:`${productName} in the ${product.look} look`}
@@ -169,7 +170,7 @@
     const li = document.createElement('li');
     const a = document.createElement('a');
     const img = document.createElement('img');
-    img.src = item.img;
+    img.src = assetFolder(item)+'front-cutout.webp';
     img.alt = '';
     img.loading = 'lazy';
     img.width = img.height = 640;
