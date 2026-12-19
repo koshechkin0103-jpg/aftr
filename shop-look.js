@@ -368,7 +368,7 @@ function catalogFilm(){
     return Object.assign({},p,{
       img:'assets/products/' + p.key + '/front.webp', editorialImg:'assets/her/street/' + p.img,
       look:'Her Things', lookHref:'./#her-' + p.key,
-      model:'assets/collections/crosswalk.webp', modelThumb:'assets/collections/crosswalk.webp',
+      model:'assets/her/model-900.png', modelThumb:'assets/her/model-640.png',
       href:productHref(p.key), film:true
     });
   });
