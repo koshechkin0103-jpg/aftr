@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Bag: A width, B height, C depth, D handle drop">
+  <title>Bag: A width, B height, C depth, D handle drop</title>
+  <defs><marker id="arrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#a52d26"/></marker></defs>
+  <path d="M82 84H223L232 194Q152 206 73 194Z" fill="#e9e6df" stroke="#282724" stroke-width="1.55" stroke-linejoin="round"/>
+<path d="M110 84V58Q110 28 151 28Q192 28 192 58V84H181V59Q181 40 151 40Q121 40 121 59V84Z" fill="#e9e6df" stroke="#282724" stroke-width="1.55" stroke-linejoin="round"/>
+<path d="M87 92H218 M81 186Q152 198 224 186" fill="none" stroke="#88847d" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 84H304L317 194Q287 202 257 194Z" fill="#e9e6df" stroke="#282724" stroke-width="1.55" stroke-linejoin="round"/>
+<path d="M270 84L287 96 304 84 M287 96V197" fill="none" stroke="#88847d" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="73" y1="213" x2="232" y2="213" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="151" cy="225" r="9" fill="#a52d26"/><text x="151" y="228.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">A</text>
+<path d="M73 194V213 M232 194V213" fill="none" stroke="#a29c92" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="56" y1="84" x2="56" y2="194" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="42" cy="139" r="9" fill="#a52d26"/><text x="42" y="142.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">B</text>
+<path d="M56 84H82 M56 194H73" fill="none" stroke="#a29c92" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="257" y1="213" x2="317" y2="213" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="287" cy="225" r="9" fill="#a52d26"/><text x="287" y="228.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">C</text>
+<path d="M257 194V213 M317 194V213" fill="none" stroke="#a29c92" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="151" y1="40" x2="151" y2="84" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="165" cy="63" r="9" fill="#a52d26"/><text x="165" y="66.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">D</text>
+</svg>

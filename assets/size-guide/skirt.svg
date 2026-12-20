@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Skirt: A waist, B hip, C length, D hem">
+  <title>Skirt: A waist, B hip, C length, D hem</title>
+  <defs><marker id="arrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#a52d26"/></marker></defs>
+  <path d="M134 24H226L240 78 259 216H101L120 78Z" fill="#e9e6df" stroke="#282724" stroke-width="1.55" stroke-linejoin="round"/>
+<path d="M134 34H226 M201 34L170 216 M126 58L121 83 M234 58L239 83 M103 207H257" fill="none" stroke="#88847d" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="134" y1="24" x2="226" y2="24" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="180" cy="11" r="9" fill="#a52d26"/><text x="180" y="14.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">A</text>
+<line x1="120" y1="78" x2="240" y2="78" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="180" cy="65" r="9" fill="#a52d26"/><text x="180" y="68.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">B</text>
+<line x1="134" y1="24" x2="134" y2="216" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="121" cy="150" r="9" fill="#a52d26"/><text x="121" y="153.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">C</text>
+<line x1="101" y1="216" x2="259" y2="216" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="180" cy="229" r="9" fill="#a52d26"/><text x="180" y="232.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">D</text>
+</svg>

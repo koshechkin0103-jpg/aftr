@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Tank top: A chest, B length, C waist, D hem">
+  <title>Tank top: A chest, B length, C waist, D hem</title>
+  <defs><marker id="arrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#a52d26"/></marker></defs>
+  <path d="M133 25L153 25Q154 66 180 67Q206 66 207 25L227 25Q220 62 240 82L231 107Q220 137 232 208H128Q140 137 129 107L120 82Q140 62 133 25Z" fill="#e9e6df" stroke="#282724" stroke-width="1.55" stroke-linejoin="round"/>
+<path d="M145 26Q144 71 180 76Q216 71 215 26 M128 199H232 M131 106Q143 134 137 161 M229 106Q217 134 223 161" fill="none" stroke="#88847d" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="123" y1="87" x2="237" y2="87" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="180" cy="73" r="9" fill="#a52d26"/><text x="180" y="76.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">A</text>
+<line x1="133" y1="25" x2="133" y2="208" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="111" cy="145" r="9" fill="#a52d26"/><text x="111" y="148.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">B</text>
+<line x1="136" y1="145" x2="224" y2="145" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="180" cy="132" r="9" fill="#a52d26"/><text x="180" y="135.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">C</text>
+<line x1="128" y1="208" x2="232" y2="208" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="180" cy="223" r="9" fill="#a52d26"/><text x="180" y="226.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">D</text>
+</svg>

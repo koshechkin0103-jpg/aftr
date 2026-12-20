@@ -77,15 +77,23 @@
     hat:'Remove loose dust with a soft brush and gently spot clean where the care label permits. Air dry in its natural shape and avoid crushing the brim during storage.'
   };
   const measurementGuide = {
-    top:['Chest — lay a similar top flat and measure straight across from underarm to underarm.','Length — measure from the highest shoulder point to the bottom hem.','Shoulder — measure from seam to seam across the back. Sleeve — measure from the shoulder seam to the cuff.'],
-    tank:['Chest — measure straight across a similar tank below the armholes, laid flat.','Length — measure from the highest shoulder point to the hem.','Waist and hem — measure straight across each point with the fabric relaxed.'],
-    bottom:['Waist and hip — lay a similar pair of trousers flat and measure across the waistband and the widest part of the hip.','Inseam — measure from the crotch seam to the bottom hem.','Hem — measure straight across one leg opening.'],
-    skirt:['Waist and hip — lay a similar skirt flat and measure across the waistband and the widest part of the hip.','Length — measure from the top of the waistband to the bottom edge.','Hem — measure straight across the bottom of the skirt.'],
-    shoe:['Stand on a sheet of paper with your heel against a wall and measure from heel to longest toe.','Repeat for both feet and use the longer measurement.','Compare the foot length and insole length with a comfortable pair. EU and US sizes follow the AFTR design grid.'],
-    head:['Wrap a soft tape around your head where the hat sits, above the eyebrows and ears.','Keep the tape comfortable and level. Compare with a favourite cap or hat.'],
-    bag:['Measure the width, height and depth of a bag you already use.','Check the handle drop and the dimensions of what you want to carry.'],
-    wrist:['Measure the wrist where the cuff should rest with a soft tape.','Leave a little comfortable room and compare with an open bracelet you already wear.'],
-    eyewear:['Measure the full width of a comfortable pair of glasses.','Compare the bridge width, temple length and how the lenses sit across the brow.']
+    top:['Chest — measure flat from underarm to underarm.','Length — measure from the highest shoulder point to the hem.','Shoulder — measure across the back, from seam to seam.','Sleeve — measure from the shoulder seam to the cuff.'],
+    tank:['Chest — measure flat just below the armholes.','Length — measure from the highest shoulder point to the hem.','Waist — measure across the narrowest part with the fabric relaxed.','Hem — measure straight across the bottom edge.'],
+    bottom:['Waist — measure straight across the laid-flat waistband.','Hip — measure across the widest part of the hip.','Inseam — measure from the crotch seam to the hem.','Hem — measure across one leg opening.'],
+    skirt:['Waist — measure straight across the laid-flat waistband.','Hip — measure across the widest part of the hip.','Length — measure from the top of the waistband to the hem.','Hem — measure across the bottom edge.'],
+    shoe:['Foot length — stand on paper and measure heel to longest toe. Measure both feet and use the longer length.','Insole length — measure the full length of the removable insole of a shoe that fits.'],
+    head:['Head circumference — wrap a soft tape above the eyebrows and ears, where the hat sits.','Brim length — measure from the crown seam to the outer edge.','Crown height — measure from the base of the crown to its top.'],
+    bag:['Width — measure across the widest part of the bag body.','Height — measure from the base to the top of the body.','Depth — measure the front-to-back width at the base.','Handle drop — measure from the top of the bag to the underside of the handle.'],
+    wrist:['Inner width — measure across the inside of the cuff at its widest point.','Opening — measure the gap between the cuff ends.','Band width — measure across the width of the band.','Wrist circumference — wrap a soft tape around the wrist where the cuff sits.'],
+    eyewear:['Frame width — measure across the full front of the frame.','Lens height — measure vertically at the widest part of the lens.','Temple length — measure from the hinge to the end of the arm.','Bridge — measure across the nose opening.']
+  };
+  const guideDiagrams = {
+    top:'sweater', tank:'tank', bottom:'trousers', skirt:'skirt', shoe:'footwear',
+    head:'cap', bag:'bag', wrist:'cuff', eyewear:'eyewear'
+  };
+  const productDiagrams = {
+    tee:'tee', 'fog-cotton-tee':'tee', 'slate-wool-jacket':'jacket',
+    'graphite-blazer':'blazer', 'bucket-hat':'bucket'
   };
   const catalog = window.AFTRCatalog;
   const requested = new URLSearchParams(location.search).get('id') || 'crew';
@@ -219,17 +227,35 @@
     ? 'Flat measurements describe the garment. Double a flat width to calculate its circumference.'
     : 'Use these target dimensions to compare the fit and proportions with a piece you already own.';
   const guideMeasures = guide.querySelector('[data-guide-measures]');
-  for (const instruction of measurementGuide[guideType]){
+  const diagram = guide.querySelector('[data-guide-diagram]');
+  diagram.src = `assets/size-guide/${productDiagrams[product.key] || guideDiagrams[guideType]}.svg?v=1`;
+  diagram.alt = `${productName} measurement diagram with lettered measurement lines`;
+  const measurements = measurementGuide[guideType];
+  const dimensionLetter = index => String.fromCharCode(65 + index);
+  for (const [index,instruction] of measurements.entries()){
     const li = document.createElement('li');
-    li.textContent = instruction;
+    const badge = document.createElement('span');
+    badge.className = 'product-guide-marker';
+    badge.textContent = dimensionLetter(index);
+    const text = document.createElement('span');
+    text.textContent = instruction;
+    li.append(badge,text);
     guideMeasures.append(li);
   }
   const guideTable = guide.querySelector('[data-guide-table]');
   const headerRow = guideTable.tHead.insertRow();
-  for (const heading of [guideType === 'shoe' ? 'US size' : 'Size', ...specification.columns]){
+  const headings = [guideType === 'shoe' ? 'US size' : 'Size', ...specification.columns];
+  for (const [index,heading] of headings.entries()){
     const th = document.createElement('th');
     th.scope = 'col';
-    th.textContent = heading;
+    const dimensionIndex = index - (guideType === 'shoe' ? 2 : 1);
+    if (dimensionIndex >= 0){
+      const badge = document.createElement('span');
+      badge.className = 'product-guide-marker';
+      badge.textContent = dimensionLetter(dimensionIndex);
+      th.append(badge);
+    }
+    th.append(document.createTextNode(heading));
     headerRow.append(th);
   }
   for (const [size, ...measurements] of specification.rows){
