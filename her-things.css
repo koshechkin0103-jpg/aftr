@@ -76,13 +76,16 @@
    "right": starts showing the photo's right side, ends on its left side. */
 .her-card__frame[data-drift="right"] img{transform:translate3d(calc((var(--drift,0) - 1) * var(--photo-travel,16.6667%)),0,0)}
 .her-card__row{display:grid;justify-items:center;gap:5px;font-size:16px;line-height:1.3}
+.her-card__sub{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:12px}
 .her-card__price{font-size:13px}
+.her-card__action{display:inline-flex;align-items:center;gap:5px;color:#66625c;font-size:10px;white-space:nowrap}
+.her-card__action svg{width:10px;height:10px;flex:none}
 .her-card__cat{margin-top:7px;color:var(--grey);font-size:10px}
 .her-card__name{
   background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;
   transition:background-size .7s var(--ease-expo);
 }
-@media (hover:hover){.her-card__link:hover .her-card__name{background-size:100% 1px}}
+@media (hover:hover){.her-card__link:hover .her-card__name{background-size:100% 1px}.her-card__link:hover .her-card__action{text-decoration:underline;text-underline-offset:3px}}
 .her-card__link:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
 
 /* ── reveal on enter ──────────────────────────────────────────── */
@@ -108,6 +111,8 @@
   .her-card__row{font-size:13px}
   .her-card__price{font-size:12px}
   .her-card__cat{font-size:9px}
+  .her-card__sub{gap:7px}
+  .her-card__action{font-size:9px}
 }
 
 @media (prefers-reduced-motion:reduce){
