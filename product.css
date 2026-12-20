@@ -70,6 +70,8 @@
 .product-specs{list-style:none;margin-top:15px;border-top:1px solid #45443f}
 .product-specs li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #45443f;font-size:12px}
 .product-specs li span:first-child{color:#a39f96}
+.product-materials{margin:0 0 15px}
+.product-materials li span:last-child{text-align:right}
 .product-page .product-guide-link{display:inline-flex;align-items:center;gap:5px;margin-top:14px;border:1px solid #817d76;background:none;color:inherit;padding:11px 14px;font:12px 'Geist Mono',monospace;text-transform:uppercase}
 .product-page .product-guide-link:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .product-accordion-body .product-muted{color:#a39f96}
@@ -91,17 +93,23 @@
 .product-footer__legal{border-top:1px solid #41413e;margin-top:34px;padding-top:17px}
 
 .product-page .bag,.product-size-guide{margin:auto}
-.product-size-guide{width:min(540px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;padding:25px;border:1px solid #c8c6c0;background:#f4f3f0;color:var(--ink)}
+.product-size-guide{width:min(720px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;padding:25px;border:1px solid #c8c6c0;background:#f4f3f0;color:var(--ink)}
 .product-size-guide::backdrop{background:#0008}
 .product-size-guide form{float:right}
 .product-size-guide h2{font:400 36px Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:14px}
 .product-size-guide p{margin-top:12px;line-height:1.5}
 .product-size-guide .product-guide-name{color:#77736a;margin-top:0}
-.product-guide-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 22px}
-.product-guide-options[data-size-count="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}
-.product-page .product-guide-options button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:42px;padding:7px;border:1px solid #b6b3ab;background:transparent;font:13px 'Geist Mono',monospace}
-.product-page .product-guide-options button:hover,.product-page .product-guide-options button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.product-guide-options small{font-size:10px}
+.product-guide-table-wrap{margin-top:18px;overflow-x:auto}
+.product-guide-table{width:100%;border-collapse:collapse;table-layout:fixed;font:13px/1.35 'Geist Mono',monospace;text-align:center}
+.product-guide-table th,.product-guide-table td{border-bottom:1px solid #c8c6c0;padding:11px 7px;overflow-wrap:normal}
+.product-guide-table thead th{background:#e7e5e0;text-transform:uppercase;font-size:11px;font-weight:400;overflow-wrap:break-word}
+.product-guide-table th:first-child{width:20%}
+.product-guide-table tbody th{font-weight:400}
+.product-guide-table tbody tr.product-guide-selectable{cursor:pointer}
+.product-guide-table tbody tr.product-guide-selectable:hover,.product-guide-table tbody tr.product-guide-selectable:focus-within,.product-guide-table tbody tr.is-selected{background:#161615;color:#f3f2ee}
+.product-guide-table tbody tr.product-guide-selectable th{padding:0}
+.product-page .product-guide-table button{width:100%;min-height:44px;border:0;background:none;font:inherit;padding:7px;color:inherit}
+.product-guide-hint{font-size:12px;color:#706c64}
 .product-size-guide h3{font:16px Anton,Impact,sans-serif;text-transform:uppercase;margin-top:22px}
 .product-guide-measures{padding-left:18px;margin:10px 0;line-height:1.5;font-size:14px}
 .product-guide-measures li+li{margin-top:7px}
@@ -121,7 +129,10 @@
   .product-gallery__stage .product-arrow{display:none}
   .product-info{padding:30px var(--pad) 36px}
   .product-info h1{font-size:clamp(49px,13vw,72px)}
-  .product-guide-options[data-size-count="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .product-size-guide{width:calc(100% - 24px);padding:16px}
+  .product-guide-table{font-size:12px;min-width:280px}
+  .product-guide-table th,.product-guide-table td{padding:9px 4px}
+  .product-guide-table thead th{font-size:10px}
   .product-related__track{grid-auto-columns:62%;gap:10px}
   .product-related__controls .product-arrow{width:38px;height:38px}
   .product-footer__main,.product-footer__legal{flex-wrap:wrap}
