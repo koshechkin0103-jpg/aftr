@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Shop all AFTR pieces. Explore unisex clothing, footwear and accessories by collection and category.">
+  <meta name="theme-color" content="#141414">
+  <title>Shop All — AFTR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026111619453">
+  <link rel="stylesheet" href="shop-look.css?v=20261220-checkout">
+  <link rel="stylesheet" href="product.css?v=14">
+  <link rel="stylesheet" href="collection.css?v=8">
+  <script src="shop-look.js?v=20261220-demo-order" defer></script>
+  <script src="collection.js?v=9" defer></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://koshechkin0103-jpg.github.io/aftr/shop.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AFTR">
+  <meta property="og:title" content="Shop All — AFTR">
+  <meta property="og:description" content="Shop all AFTR pieces. Explore unisex clothing, footwear and accessories by collection and category.">
+  <meta property="og:url" content="https://koshechkin0103-jpg.github.io/aftr/shop.html">
+  <meta property="og:image" content="https://koshechkin0103-jpg.github.io/aftr/assets/social/aftr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AFTR clothing for the after-hours.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shop All — AFTR">
+  <meta name="twitter:description" content="Explore all AFTR clothing, footwear and accessories.">
+  <meta name="twitter:image" content="https://koshechkin0103-jpg.github.io/aftr/assets/social/aftr.jpg">
+</head>
+<body class="product-page collection-page shop-page" id="top">
+  <header class="product-header">
+    <a class="product-wordmark" href="./" aria-label="AFTR home">A<span>f</span>TR<sup>®</sup></a>
+    <nav class="product-nav label" aria-label="Primary">
+      <a href="shop.html" aria-current="page">Shop</a><a href="./#looks">Looks</a><a href="./#her-things">Her Things</a><a href="./#collections">Collections</a>
+    </nav>
+    <div class="product-actions">
+      <a class="product-account label" href="account.html">Account</a>
+      <button class="product-bag label" type="button" data-open-bag aria-label="Open your bag">Bag (<span data-cart-count>0</span>)</button>
+    </div>
+  </header>
+  <main>
+    <section class="collection-shop" aria-labelledby="shop-title">
+      <header class="collection-heading">
+        <h1 id="shop-title">Shop all.</h1>
+        <p>Clothing, footwear and accessories from all three AFTR collections.</p>
+      </header>
+      <div class="shop-filters" aria-label="Filter products">
+        <div class="shop-filters__fields">
+          <label class="shop-filter">
+            <span>Collection</span>
+            <select data-shop-collection aria-label="Collection">
+              <option value="all">All collections</option>
+              <option value="crosswalk">Crosswalk</option>
+              <option value="after-hours">After Hours</option>
+              <option value="off-duty">Off Duty</option>
+            </select>
+          </label>
+          <label class="shop-filter">
+            <span>Category</span>
+            <select data-shop-category aria-label="Category">
+              <option value="all">All categories</option>
+              <optgroup label="Clothing">
+                <option value="apparel">All clothing</option>
+                <option value="tops">Tops</option>
+                <option value="knitwear">Knitwear</option>
+                <option value="outerwear">Outerwear</option>
+                <option value="trousers">Trousers &amp; denim</option>
+                <option value="skirts">Skirts</option>
+              </optgroup>
+              <option value="footwear">Footwear</option>
+              <optgroup label="Accessories">
+                <option value="accessories">All accessories</option>
+                <option value="bags">Bags</option>
+                <option value="headwear">Headwear</option>
+                <option value="eyewear">Eyewear</option>
+                <option value="jewellery">Jewellery</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
+        <div class="shop-filters__summary label">
+          <span class="shop-count" data-shop-count aria-live="polite"></span>
+          <button class="shop-reset" type="button" data-shop-reset>Clear filters</button>
+        </div>
+      </div>
+      <ul class="collection-products" data-collection-products aria-labelledby="shop-title"></ul>
+      <div class="shop-empty" data-shop-empty hidden>
+        <h2>No pieces found.</h2>
+        <p>Try another collection or category.</p>
+        <button class="shop-reset" type="button" data-shop-reset>Clear filters</button>
+      </div>
+      <noscript><p>Enable JavaScript to browse all pieces, or <a href="./#collections">explore the collections</a>.</p></noscript>
+    </section>
+  </main>
+  <footer class="product-footer">
+    <div class="product-footer__main">
+      <div>
+        <p class="product-footer__tagline">Clothing for the after-hours.</p>
+        <p class="product-footer__note">Unisex. Small runs. Made by hand.</p>
+        <a class="product-footer__cta" href="./#next-drop">Join the list <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <nav class="product-footer__nav" aria-label="Footer">
+        <div class="product-footer__column"><p class="label product-footer__heading">Explore</p><a href="./">Home</a><a href="shop.html">Shop all</a><a href="./#looks">Shop the look</a><a href="./#her-things">Her Things</a><a href="./#collections">All collections</a></div>
+        <div class="product-footer__column"><p class="label product-footer__heading">Collections</p><a href="crosswalk.html">Crosswalk</a><a href="after-hours.html">After Hours</a><a href="off-duty.html">Off Duty</a></div>
+      </nav>
+    </div>
+    <div class="product-footer__legal label"><span>&copy; 2026 AFTR</span><span>Made after dark</span><a href="#top">Back to top &uarr;</a></div>
+  </footer>
+</body>
+</html>
