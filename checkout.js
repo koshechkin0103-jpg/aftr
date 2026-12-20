@@ -2,6 +2,7 @@
   'use strict';
   const bag = window.AFTRBag;
   const catalog = window.AFTRCatalog;
+  const orders = window.AFTRDemoOrders;
   const receiptKey = 'aftr-demo-order-v1';
   const currency = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
   const shippingMethods = {
@@ -120,17 +121,24 @@
         createdAt:new Date().toISOString()
       });
       let previousReceipt;
+      let historySaved = false;
       try {
         previousReceipt = sessionStorage.getItem(receiptKey);
+        orders.record(order);
+        historySaved = true;
         // Store only the cart and demo methods, never contact or address fields.
         sessionStorage.setItem(receiptKey,JSON.stringify(order));
       } catch (error){
+        if (historySaved){
+          try { orders.remove(order.id); } catch (rollbackError){}
+        }
         reviewError.textContent = 'The demo confirmation could not be saved. Your bag is intact.';
         reviewError.hidden = false;
         confirm.disabled = false;
         return;
       }
       if (!bag.clearIfUnchanged(order.items)){
+        try { orders.remove(order.id); } catch (error){}
         try {
           if (previousReceipt === null) sessionStorage.removeItem(receiptKey);
           else sessionStorage.setItem(receiptKey,previousReceipt);
@@ -152,16 +160,11 @@
   function initConfirmation(){
     const content = document.querySelector('[data-confirmation-order]');
     const empty = document.querySelector('[data-confirmation-empty]');
-    let order;
-    try { order = JSON.parse(sessionStorage.getItem(receiptKey) || 'null'); }
-    catch (error){ order = null; }
-    const valid = order && typeof order.id === 'string' && Number.isFinite(order.subtotal) && Number.isFinite(order.total)
-      && order.shipping && Number.isFinite(order.shipping.price) && typeof order.shipping.label === 'string'
-      && typeof order.payment === 'string' && Array.isArray(order.items) && order.items.length
-      && order.items.every(item => item && typeof item.key === 'string' && typeof item.name === 'string' && Number.isFinite(item.price) && Number.isFinite(item.qty));
-    content.hidden = !valid;
-    empty.hidden = Boolean(valid);
-    if (!valid) return;
+    const requested = new URLSearchParams(location.search).get('order');
+    const order = requested ? orders.get(requested) : orders.latest();
+    content.hidden = !order;
+    empty.hidden = Boolean(order);
+    if (!order) return;
     document.querySelector('[data-confirmation-id]').textContent = order.id;
     const date = new Date(order.createdAt);
     document.querySelector('[data-confirmation-date]').textContent = Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('en-US',{dateStyle:'medium'}).format(date) : '—';

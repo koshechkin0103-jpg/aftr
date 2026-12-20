@@ -11,10 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=2026111619453">
   <link rel="stylesheet" href="shop-look.css?v=20261220-checkout">
-  <link rel="stylesheet" href="product.css?v=13">
-  <link rel="stylesheet" href="checkout.css?v=2">
+  <link rel="stylesheet" href="product.css?v=14">
+  <link rel="stylesheet" href="checkout.css?v=3">
   <script src="shop-look.js?v=20261220-demo-order" defer></script>
-  <script src="checkout.js?v=2" defer></script>
+  <script src="demo-orders.js?v=1" defer></script>
+  <script src="checkout.js?v=3" defer></script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <meta name="robots" content="noindex, follow">
@@ -25,7 +26,10 @@
     <nav class="product-nav label" aria-label="Primary">
       <a href="./#looks">Looks</a><a href="./#her-things">Her Things</a><a href="./#collections">Collections</a>
     </nav>
-    <button class="product-bag label" type="button" data-open-bag aria-label="Open your bag">Bag (<span data-cart-count>0</span>)</button>
+    <div class="product-actions">
+      <a class="product-account label" href="account.html">Account</a>
+      <button class="product-bag label" type="button" data-open-bag aria-label="Open your bag">Bag (<span data-cart-count>0</span>)</button>
+    </div>
   </header>
 
   <main class="confirmation-main">
@@ -41,6 +45,7 @@
           <div><dt>Shipping method</dt><dd><span data-confirmation-shipping></span><small data-confirmation-estimate></small></dd></div>
           <div><dt>Status</dt><dd>Demo confirmed</dd></div>
         </dl>
+        <a class="confirmation-account label" href="account.html">View order history <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         <a class="checkout-action" href="./#collections">Continue shopping <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
       <aside class="checkout-summary confirmation-summary" aria-labelledby="confirmation-summary-title">

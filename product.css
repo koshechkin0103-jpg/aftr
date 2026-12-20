@@ -15,7 +15,10 @@
 .product-wordmark sup{font:12px Geist,sans-serif;margin-left:3px;vertical-align:top}
 .product-nav{display:flex;align-items:center;gap:clamp(18px,3.2vw,50px)}
 .product-nav a:hover,.product-footer a:hover,.product-gallery__bar a:hover{text-decoration:underline;text-underline-offset:4px}
-.product-page .product-bag{justify-self:end;border:0;background:none;padding:13px 0 13px 13px;font:12px 'Geist Mono',monospace;text-transform:uppercase}
+.product-actions{display:flex;align-items:center;justify-content:flex-end;gap:22px;justify-self:end;white-space:nowrap}
+.product-account{font:12px 'Geist Mono',monospace;text-transform:uppercase}
+.product-account:hover,.product-account[aria-current="page"]{color:#a52d26}
+.product-page .product-bag{justify-self:end;border:0;background:none;padding:13px 0;font:12px 'Geist Mono',monospace;text-transform:uppercase}
 
 .product-grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);min-height:calc(100svh - 68px)}
 .product-gallery{display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-self:start;position:sticky;top:0;height:max(440px,calc(100svh - 68px));padding:22px var(--pad) 25px;min-width:0}
@@ -136,7 +139,10 @@
   .product-page .product-thumb{grid-template-columns:1fr;justify-items:center;gap:3px;padding:3px}
 }
 @media(max-width:760px){
-  .product-header{min-height:59px}
+  .product-header{min-height:59px;grid-template-columns:auto 1fr auto}
+  .product-nav{justify-self:center}
+  .product-actions{gap:12px}
+  .product-account,.product-page .product-bag{font-size:11px}
   .product-nav{gap:0}
   .product-nav a:not(:first-child){display:none}
   .product-grid{display:block;min-height:0}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Sign in to your AFTR demo account and view your order history.">
+  <meta name="theme-color" content="#141414">
+  <title>My account — AFTR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026111619453">
+  <link rel="stylesheet" href="shop-look.css?v=20261220-checkout">
+  <link rel="stylesheet" href="product.css?v=14">
+  <link rel="stylesheet" href="checkout.css?v=3">
+  <link rel="stylesheet" href="account.css?v=1">
+  <script src="shop-look.js?v=20261220-demo-order" defer></script>
+  <script src="demo-orders.js?v=1" defer></script>
+  <script src="account.js?v=1" defer></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="robots" content="noindex, follow">
+</head>
+<body class="product-page checkout-page account-page" id="top">
+  <header class="product-header">
+    <a class="product-wordmark" href="./" aria-label="AFTR home">A<span>f</span>TR<sup>®</sup></a>
+    <nav class="product-nav label" aria-label="Primary">
+      <a href="./#looks">Looks</a><a href="./#her-things">Her Things</a><a href="./#collections">Collections</a>
+    </nav>
+    <div class="product-actions">
+      <a class="product-account label" href="account.html" aria-current="page">Account</a>
+      <button class="product-bag label" type="button" data-open-bag aria-label="Open your bag">Bag (<span data-cart-count>0</span>)</button>
+    </div>
+  </header>
+
+  <main class="account-main">
+    <section class="account-login" data-account-login hidden aria-labelledby="login-title">
+      <div class="account-login__panel">
+        <p class="label account-red">AFTR / Demo account</p>
+        <h1 id="login-title">Sign in.</h1>
+        <p class="account-login__intro">Access your demo orders and keep track of the pieces you've selected.</p>
+        <div class="account-demo-id">
+          <span class="label">Demo profile</span>
+          <span>demo@aftr.example</span>
+        </div>
+        <button class="checkout-action" type="button" data-account-sign-in>Sign in to demo account <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <p class="account-login__note">This demo uses local browser access. No password or real account is required.</p>
+      </div>
+      <div class="account-login__image"><img src="assets/collections/crosswalk.webp" alt="AFTR Crosswalk editorial look on a city crossing" width="1000" height="1000"></div>
+    </section>
+    <section class="account-dashboard" data-account-dashboard hidden aria-labelledby="account-title">
+      <div class="account-title">
+        <div><p class="label account-red">AFTR / Demo account</p><h1 id="account-title" tabindex="-1">My account.</h1></div>
+        <button class="account-sign-out label" type="button" data-account-sign-out>Sign out <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+      <div class="account-grid">
+        <aside class="account-profile">
+          <p class="label account-red">Profile</p>
+          <h2>Demo member</h2>
+          <p>demo@aftr.example</p>
+          <div class="account-profile__count"><span class="label">Demo orders</span><strong data-account-count>0</strong></div>
+          <p class="account-profile__note">Your demo order history is saved in this browser. Contact details and payment credentials are never stored.</p>
+          <a class="checkout-action" href="./#collections">Shop collections <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </aside>
+        <section class="account-history" aria-labelledby="history-title">
+          <header class="account-history__heading"><h2 id="history-title">Order history</h2><p class="label account-red" data-account-history-count></p></header>
+          <div class="account-history__empty" data-account-empty hidden>
+            <h3>No orders yet.</h3>
+            <p>Complete a demo checkout and your orders will appear here.</p>
+            <a href="./#looks" class="label account-link">Shop the looks <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+          <ul class="account-orders" data-account-orders></ul>
+        </section>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to access the local demo account.</p></noscript>
+  </main>
+
+  <footer class="product-footer">
+    <div class="product-footer__main">
+      <div>
+        <p class="product-footer__tagline">Clothing for the after-hours.</p>
+        <p class="product-footer__note">Unisex. Small runs. Made by hand.</p>
+        <a class="product-footer__cta" href="./#next-drop">Join the list <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <nav class="product-footer__nav" aria-label="Footer">
+        <div class="product-footer__column"><p class="label product-footer__heading">Explore</p><a href="./">Home</a><a href="./#looks">Shop the look</a><a href="./#her-things">Her Things</a><a href="./#collections">All collections</a></div>
+        <div class="product-footer__column"><p class="label product-footer__heading">Collections</p><a href="crosswalk.html">Crosswalk</a><a href="after-hours.html">After Hours</a><a href="off-duty.html">Off Duty</a></div>
+      </nav>
+    </div>
+    <div class="product-footer__legal label"><span>&copy; 2026 AFTR</span><span>Made after dark</span><a href="#top">Back to top &uarr;</a></div>
+  </footer>
+</body>
+</html>
