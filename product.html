@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=2026111619453">
   <link rel="stylesheet" href="shop-look.css?v=20261216-product">
-  <link rel="stylesheet" href="product.css?v=5">
-  <script src="shop-look.js?v=20261218-her-model" defer></script>
-  <script src="product.js?v=3" defer></script>
+  <link rel="stylesheet" href="product.css?v=6">
+  <script src="shop-look.js?v=20261218-product-refine" defer></script>
+  <script src="product.js?v=4" defer></script>
 </head>
 <body class="product-page" id="top">
   <header class="product-header">
@@ -42,7 +42,7 @@
             <img src="assets/products/heavy-knit-crew/cuff.webp" width="1100" height="1100" alt="Close-up of the graphite ribbed cuff, stitching and lower hem" loading="lazy">
           </figure>
           <figure class="product-photo product-photo--worn" data-gallery-photo hidden>
-            <img src="assets/shop-look/last-train/model-900.png?v=2" width="900" height="1599" alt="The Heavy Knit Crew worn with wide-leg jeans in the Last Train look" loading="lazy">
+            <img src="assets/products/heavy-knit-crew/on-model.webp" width="1100" height="1100" alt="Heavy Knit Crew worn by the model" loading="lazy">
           </figure>
           <button class="product-arrow product-gallery__prev" type="button" aria-label="Previous photo" data-gallery-prev>&larr;</button>
           <button class="product-arrow product-gallery__next" type="button" aria-label="Next photo" data-gallery-next>&rarr;</button>
@@ -51,7 +51,7 @@
           <button type="button" class="product-thumb" data-gallery-tab aria-current="true"><img src="assets/products/heavy-knit-crew/front-cutout.webp" width="1100" height="1100" alt=""><span class="label">Front</span></button>
           <button type="button" class="product-thumb" data-gallery-tab><img src="assets/products/heavy-knit-crew/texture.webp" width="1100" height="1100" alt=""><span class="label">Texture</span></button>
           <button type="button" class="product-thumb" data-gallery-tab><img src="assets/products/heavy-knit-crew/cuff.webp" width="1100" height="1100" alt=""><span class="label">Cuff</span></button>
-          <button type="button" class="product-thumb" data-gallery-tab><img src="assets/shop-look/last-train/model-640.png?v=2" width="640" height="1137" alt=""><span class="label">On model</span></button>
+          <button type="button" class="product-thumb" data-gallery-tab><img src="assets/products/heavy-knit-crew/on-model.webp" width="1100" height="1100" alt=""><span class="label">On model</span></button>
         </div>
         <p class="product-sr" aria-live="polite" data-gallery-status></p>
       </section>
@@ -64,7 +64,7 @@
         <p class="product-price-note" data-product-price-note hidden>Price will be added once confirmed.</p>
 
         <form class="product-form" data-product-form>
-          <div class="product-form__label label"><label for="crew-size">Select your size</label><button type="button" data-size-guide>Size guide</button></div>
+          <div class="product-form__label label"><label for="crew-size">Select your size</label><button type="button" data-size-guide aria-haspopup="dialog" aria-controls="size-guide">Size guide</button></div>
           <div class="product-select"><select id="crew-size" name="size" required>
             <option value="" disabled selected>Select size</option>
             <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option>
@@ -74,14 +74,14 @@
             <output for="crew-size" aria-label="Quantity" data-product-quantity>1</output>
             <button type="button" aria-label="Increase quantity" data-quantity-step="1">+</button>
           </div>
-          <button class="product-add" type="submit"><span>Add to bag</span><span aria-hidden="true">&nearr;</span></button>
+          <button class="product-add" type="submit"><span>Add to bag</span><svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         </form>
 
         <div class="product-accordions">
-          <details><summary>Details</summary><p data-product-details>Round ribbed neckline and wide ribbed cuffs and hem. Tonal diagonal seams frame the textured side panels.</p></details>
-          <details><summary>Composition &amp; care</summary><p>Fiber content and care instructions are pending.</p></details>
-          <details><summary>Size &amp; fit</summary><p data-product-fit>A relaxed, boxy silhouette with room across the shoulders. Sizes XS–XL. Garment measurements are pending.</p></details>
-          <details><summary>Shipping &amp; returns</summary><p>This page saves items to the AFTR styling bag. Orders, payments and shipping are unavailable here.</p></details>
+          <details><summary>Details</summary><div class="product-accordion-body"><p data-product-details>Round ribbed neckline and wide ribbed cuffs and hem. Tonal diagonal seams frame the textured side panels.</p><p data-product-style></p><ul class="product-specs"><li><span>Colour</span><span data-detail-color>Graphite</span></li><li><span>Look</span><span data-detail-look>Last Train</span></li></ul></div></details>
+          <details><summary>Composition &amp; care</summary><div class="product-accordion-body"><p data-product-care></p><p class="product-muted">Fiber content and the care label will be confirmed before orders open.</p></div></details>
+          <details><summary>Size &amp; fit</summary><div class="product-accordion-body"><p data-product-fit>A relaxed, boxy silhouette with room across the shoulders.</p><p data-product-sizes></p><button class="product-guide-link label" type="button" data-size-guide aria-haspopup="dialog" aria-controls="size-guide">Open size guide <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></details>
+          <details><summary>Shipping &amp; returns</summary><div class="product-accordion-body"><p>Build your styling shortlist by choosing a size and quantity, then adding the piece to your bag. You can review, update or download the list at any time.</p><p>Online ordering, payment and dispatch are currently unavailable. Delivery destinations, shipping rates, estimated dispatch times and return conditions will be confirmed when ordering opens.</p></div></details>
         </div>
       </div>
     </section>
@@ -114,11 +114,15 @@
     <div class="product-footer__legal label"><span>&copy; 2026 AFTR</span><span>Made after dark</span><a href="#top">Back to top &uarr;</a></div>
   </footer>
 
-  <dialog class="product-size-guide" aria-labelledby="guide-title" data-size-dialog>
+  <dialog class="product-size-guide" id="size-guide" aria-labelledby="guide-title" data-size-dialog>
     <form method="dialog"><button type="submit" class="product-arrow" aria-label="Close size guide">&times;</button></form>
     <h2 id="guide-title">Size guide</h2>
-    <p data-guide-sizes>The Heavy Knit Crew is cut for a relaxed fit and shown in sizes XS–XL. Garment measurements are pending.</p>
-    <p data-guide-tip>To compare the fit, lay a crewneck you own flat. Measure straight across under the arms and from the top of the shoulder to the hem.</p>
+    <p class="label product-guide-name" data-guide-product></p>
+    <p data-guide-sizes></p>
+    <div class="product-guide-options" data-guide-options aria-label="Choose a size"></div>
+    <h3>How to measure</h3>
+    <ul class="product-guide-measures" data-guide-measures></ul>
+    <p class="product-muted" data-guide-tip></p>
   </dialog>
 </body>
 </html>

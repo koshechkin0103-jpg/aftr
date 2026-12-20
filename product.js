@@ -32,6 +32,59 @@
     'clear-tote':['Translucent blue','A translucent blue tote with a defined rectangular body and rounded handles.','Clear body, rounded handles and neatly joined edges.','Handle','Corner'],
     'bucket-hat':['Silver grey','A silver-grey bucket hat with a softly structured crown and wide brim.','Panelled crown, tonal stitching and a flexible brim.','Crown','Brim']
   };
+  const notes = {
+    crew:['The shoulder line drops naturally into generous sleeves. The diagonal panels give the front a subtle change of texture.','A boxy cut with room at the chest and upper arms. The ribbed hem sits closer to the body.','knit','top'],
+    'denim-1':['The deep indigo wash highlights the seam lines and gives the jeans a versatile, understated finish.','A relaxed leg from thigh to hem. Compare the waistband and inseam with a pair that already fits comfortably.','denim','bottom'],
+    r01:['The tonal upper contrasts with the sculpted midsole, making the shoe easy to pair with wide-leg denim.','A low-cut profile with adjustable lacing. Allow comfortable room around the toes.','shoe','shoe'],
+    tee:['The diagonal seam crosses the front of the ivory body for a distinctive detail, while the wide sleeve keeps the silhouette relaxed.','An oversized cut with dropped shoulders and a straight hem. Compare chest width for your preferred amount of room.','cotton','top'],
+    'silk-02':['The front folds open into a fluid leg, catching light softly as the fabric moves.','A defined waist with a generous cut through the hip and leg. Check your waist, hip and inseam before choosing a size.','silk','bottom'],
+    c02:['The sage toe and heel panels frame the light upper, with a subtle contrast along the sole.','A low-profile lace-up sneaker. Compare foot length and the size of shoes you already wear.','shoe','shoe'],
+    'sage-cap':['The stitched brim and panel seams give the muted green cap a subtle utilitarian texture.','The five-panel crown sits close to the head. The rear fastening allows adjustment within its range.','hat','head'],
+    'rib-tank':['The contoured side seams follow the shape of the torso, and the ribbed surface adds a quiet tactile detail.','A close, shaped silhouette with a short body and wide straps. Compare chest and body length for a comfortable fit.','cotton','top'],
+    'wrap-midi-skirt':['The overlapping front creates a clean vertical line and opens as the wearer moves.','A defined waist with an easy midi length. Compare waist, hip and desired hem position.','tailoring','bottom'],
+    'slate-runner':['The contrast between the blue-grey upper and light sole adds definition to the streamlined silhouette.','A low-top lace-up profile. Check foot length and width against a similar everyday sneaker.','shoe','shoe'],
+    'oxblood-bag':['A compact curved silhouette with tonal diagonal stitching and a single strap that carries close to the body.','Designed to sit under the shoulder with the body tucked alongside the hip. Compare the strap drop with a favourite shoulder bag.','bag','bag'],
+    'midnight-merino':['Soft ribbing at the neck, cuffs and hem frames the smooth navy knit, making it suitable for layering.','A relaxed classic crewneck with an easy shoulder line. Compare chest width and sleeve length with your own knitwear.','knit','top'],
+    'pleated-wool-trousers':['Front pleats create volume at the waist and continue into the straight tailored leg. The muted taupe works well with dark knitwear.','A tailored waist with space through the hip. Compare waistband, hip and inseam for the desired break above your shoes.','tailoring','bottom'],
+    'black-lace-up-boots':['A compact ankle shaft, tonal laces and a defined heel give the boot a versatile understated profile.','Adjustable laces allow the upper to be secured at the ankle. Allow toe room and consider the thickness of your socks.','shoe','shoe'],
+    'slate-wool-jacket':['The standing collar and shaped front seams emphasize the waist, with clean long sleeves and discreet pockets.','A fitted silhouette with a defined waist. Compare chest, shoulder and waist measurements and allow room for a light layer.','tailoring','top'],
+    'dove-wool-trousers':['The light dove grey and pressed single crease create a refined, softly contrasting look.','A tailored waist and straight leg. Compare waist, hip and inseam with your preferred tailored trousers.','tailoring','bottom'],
+    'espresso-loafers':['The stitched vamp and penny strap are balanced by a low heel and smooth brown finish.','A slip-on profile with a structured vamp. Compare foot length and width and allow a comfortable fit over the instep.','shoe','shoe'],
+    'midnight-handle-bag':['The curved top handle and structured body create a clean architectural silhouette with subtle stitched edges.','A compact hand-carried shape. Compare the handle opening and body proportions with a similar everyday bag.','bag','bag'],
+    'brushed-silver-cuff':['A subtle twist catches the light along the brushed surface, giving the open band a sculptural profile.','An open cuff worn at the wrist. Compare the wrist circumference and opening of a comfortable bracelet.','metal','wrist'],
+    'fog-cotton-tee':['A discreet panel seam across the upper body gives the simple grey tee a subtle structural detail.','A roomy, boxy cut with broad shoulders and wide sleeves. Compare chest width and body length.','cotton','top'],
+    'raisin-silk-trousers':['The deep raisin tone changes subtly in the light, with flowing folds that emphasize the generous leg.','A defined waist and relaxed, wide leg. Compare waist, hip and inseam to achieve your preferred drape.','silk','bottom'],
+    'oat-canvas-sneakers':['The textured canvas and warm gum sole bring a relaxed vintage note to the neutral upper.','A low-top lace-up shoe with adjustable fastening. Check foot length and width against a pair that fits well.','shoe','shoe'],
+    'espresso-briefcase':['The slim rectangular body is balanced by a compact top handle and a discreet front zip pocket.','A hand-carried briefcase designed to sit close to the body. Check the required capacity and handle clearance for your everyday use.','bag','bag'],
+    'cutout-tank':['The asymmetric opening is framed by ribbed fabric and a clean seam that travels across the front.','A fitted tank designed to sit close to the torso. Compare chest width and overall body length for your preferred fit.','cotton','top'],
+    'graphite-blazer':['A relaxed tailored structure, classic notched lapels and two-button front balance the softer layers beneath.','An easy, straight tailoring silhouette with room for a top underneath. Compare shoulder, chest and sleeve length.','tailoring','top'],
+    'wash-jeans':['The soft blue-grey wash and wide legs create a relaxed line with contrasting tonal seams.','A relaxed fit from hip through hem. Compare waist and inseam against your favourite wide-leg denim.','denim','bottom'],
+    'clear-shield':['The continuous smoke-tinted shield is framed by thin silver-tone temples and a compact bridge.','A wide shield profile that sits across the brow. Compare lens width, bridge comfort and temple length with your eyewear.','eyewear','eyewear'],
+    'clear-tote':['The blue translucent body reveals a matte insert, with rounded handles and visible edge stitching.','A rectangular hand-carried tote with two rounded handles. Check the proportions against the items you plan to carry.','transparent','bag'],
+    'bucket-hat':['Concentric brim seams and small side eyelets give the silver-grey surface a practical, understated finish.','A softly structured bucket shape that sits low around the head. Measure your head circumference at the intended position.','hat','head']
+  };
+  const careAdvice = {
+    knit:'Air out the knit between wears and store it folded to help maintain its shape. Avoid pulling or wringing the fabric, and protect ribbed areas from snagging.',
+    denim:'Wash denim only as needed and turn it inside out to protect the wash. Wash with similar colours, avoid prolonged direct sunlight and let it air dry.',
+    cotton:'Turn the garment inside out before cleaning, use a gentle cycle when permitted by the care label and keep it away from excessive heat. Let it dry naturally to maintain the silhouette.',
+    silk:'Handle the delicate, fluid fabric gently. Avoid friction, soaking or high heat and use the cleaning method specified on the care label. Store loosely or hang without crushing.',
+    tailoring:'Hang the garment on a suitable hanger and air it between wears. Remove surface dust with a soft clothing brush and protect pressed seams and drape from excessive heat.',
+    shoe:'After wearing, remove loose dust with a soft brush and wipe the sole gently. Allow the shoes to air and dry naturally away from direct heat. Use a cleaning method suited to the upper material.',
+    bag:'Wipe the exterior gently with a soft dry cloth and store the bag away from direct heat and sunlight. Avoid overloading it to protect seams, handles and hardware.',
+    metal:'Use a soft non-abrasive cloth to clean the surface and preserve the brushed finish. Store separately from other jewellery to reduce scratches and avoid harsh chemicals.',
+    eyewear:'Clean lenses with a clean microfibre cloth and suitable eyewear cleaner. Store in a protective case and avoid leaving sunglasses in direct heat or placing the lenses face down.',
+    transparent:'Wipe the translucent surface with a soft, slightly damp cloth. Allow it to dry naturally and avoid abrasive cleaners, prolonged direct heat and sharp items that could mark the finish.',
+    hat:'Remove loose dust with a soft brush and gently spot clean where the care label permits. Air dry in its natural shape and avoid crushing the brim during storage.'
+  };
+  const measurementGuide = {
+    top:['Chest — lay a similar top flat and measure straight across from underarm to underarm.','Length — measure from the highest shoulder point to the bottom hem.','Shoulder and sleeve — measure across the shoulder seams and down the sleeve.'],
+    bottom:['Waist — measure around your waist where the garment should sit.','Hip — measure around the fullest part of the hips.','Inseam — measure from the crotch seam to the desired hem on a similar garment.'],
+    shoe:['Stand on a sheet of paper with your heel against a wall and measure from heel to longest toe.','Repeat for both feet and use the longer measurement.','Compare with the US size shown on a similar pair of shoes that fits you comfortably.'],
+    head:['Wrap a soft tape around your head where the hat sits, above the eyebrows and ears.','Keep the tape comfortable and level. Compare with a favourite cap or hat.'],
+    bag:['Measure the width, height and depth of a bag you already use.','Check the handle drop and the dimensions of what you want to carry.'],
+    wrist:['Measure the wrist where the cuff should rest with a soft tape.','Leave a little comfortable room and compare with an open bracelet you already wear.'],
+    eyewear:['Measure the full width of a comfortable pair of glasses.','Compare the bridge width, temple length and how the lenses sit across the brow.']
+  };
   const catalog = window.AFTRCatalog;
   const requested = new URLSearchParams(location.search).get('id') || 'crew';
   const product = catalog.getProduct(requested);
@@ -41,6 +94,7 @@
     return;
   }
   const [color,description,details,detailOne,detailTwo] = copy[product.key];
+  const [styling,fitText,careType,measureType] = notes[product.key];
   const productName = product.name;
   const isCrew = product.key === 'crew';
   const priced = Number.isFinite(product.price);
@@ -51,7 +105,7 @@
     {src:assetDir+'front-cutout.webp', label:'Front', alt:`${productName}, product view`},
     {src:assetDir+'texture.webp', label:detailOne, alt:`${productName}, close-up of ${detailOne.toLowerCase()}`},
     {src:assetDir+(isCrew ? 'cuff.webp' : 'construction.webp'), label:detailTwo, alt:`${productName}, close-up of ${detailTwo.toLowerCase()}`},
-    {src:product.model, thumb:product.modelThumb, label:'On model', alt:`${productName} in the ${product.look} look`}
+    {src:assetDir+'on-model.webp', label:'On model', alt:`${productName} worn by the model`}
   ];
   document.title = `${productName} — AFTR`;
   document.querySelector('meta[name="description"]').content = description;
@@ -67,9 +121,13 @@
   document.querySelector('.product-price').textContent = priced ? `$${product.price}` : 'Price pending';
   document.querySelector('.product-description').textContent = description;
   document.querySelector('[data-product-details]').textContent = details;
+  document.querySelector('[data-product-style]').textContent = styling;
+  document.querySelector('[data-detail-color]').textContent = color;
+  document.querySelector('[data-detail-look]').textContent = product.look;
+  document.querySelector('[data-product-care]').textContent = careAdvice[careType];
   document.querySelector('[data-product-price-note]').hidden = priced;
-  const fit = document.querySelector('[data-product-fit]');
-  if (!isCrew) fit.textContent = sizes.length ? `Available styling sizes: ${sizes.join(', ')}. Product measurements are pending.` : 'Product dimensions are pending.';
+  document.querySelector('[data-product-fit]').textContent = fitText;
+  document.querySelector('[data-product-sizes]').textContent = sizes.length ? `Available sizes: ${sizes.join(', ')}. Exact product measurements will be confirmed before orders open.` : 'One-size styling piece. Exact dimensions will be confirmed before orders open.';
 
   const galleryPhotos = [...document.querySelectorAll('[data-gallery-photo] img')];
   const galleryTabs = [...document.querySelectorAll('[data-gallery-tab]')];
@@ -139,12 +197,31 @@
     form.querySelector('.product-form__label').hidden = true;
     form.querySelector('.product-select').hidden = true;
   }
-  if (!isCrew && sizes.length){
-    guide.querySelector('[data-guide-sizes]').textContent = `${productName} is shown in ${sizes.join(', ')}. Product measurements are pending.`;
-    guide.querySelector('[data-guide-tip]').textContent = product.category === 'Footwear' ? 'Compare with the size of a similar pair of shoes you already wear.' : 'Compare the fit with a similar garment from your wardrobe.';
+  guide.querySelector('[data-guide-product]').textContent = productName;
+  guide.querySelector('[data-guide-sizes]').textContent = sizes.length ? 'Select your size below, or use these measurement tips to compare the fit.' : 'One-size styling piece. Use these tips to compare its fit or proportions.';
+  guide.querySelector('[data-guide-tip]').textContent = 'Exact AFTR product measurements will be available before orders open.';
+  const guideMeasures = guide.querySelector('[data-guide-measures]');
+  for (const instruction of measurementGuide[measureType]){
+    const li = document.createElement('li');
+    li.textContent = instruction;
+    guideMeasures.append(li);
   }
-
-  form.querySelector('[data-size-guide]').addEventListener('click', () => guide.showModal());
+  const guideOptions = guide.querySelector('[data-guide-options]');
+  guideOptions.hidden = !sizes.length;
+  guideOptions.dataset.sizeCount = String(sizes.length);
+  for (const size of sizes){
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.guideSize = size;
+    button.setAttribute('aria-pressed','false');
+    button.textContent = size;
+    button.addEventListener('click',() => { select.value = size; guide.close(); });
+    guideOptions.append(button);
+  }
+  document.querySelectorAll('[data-size-guide]').forEach(button => button.addEventListener('click', () => {
+    guideOptions.querySelectorAll('button').forEach(option => option.setAttribute('aria-pressed', String(option.dataset.guideSize === select.value)));
+    guide.showModal();
+  }));
   steps.forEach(step => step.addEventListener('click', () => {
     count = Math.min(20, Math.max(1, count + Number(step.dataset.quantityStep)));
     quantity.value = count;
