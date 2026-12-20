@@ -59,7 +59,7 @@
 .her-card--hat   {left:54.1667cqw;top:73.6111cqw;--h:18.0556cqw}
 .her-card--shield{--photo-width:110%;--photo-travel:9.0909%}
 
-.her-card__link{display:flex;flex-direction:column;gap:12px;color:inherit}
+.her-card__link{display:flex;flex-direction:column;gap:5px;color:inherit;text-align:center}
 .her-card__frame{
   position:relative;display:block;overflow:hidden;
   height:var(--h);
@@ -75,8 +75,9 @@
 /* Left half of the screen drifts →, right half (incl. Clear Tote) drifts ←.
    "right": starts showing the photo's right side, ends on its left side. */
 .her-card__frame[data-drift="right"] img{transform:translate3d(calc((var(--drift,0) - 1) * var(--photo-travel,16.6667%)),0,0)}
-.her-card__row{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.3}
-.her-card__cat{color:var(--grey)}
+.her-card__row{display:grid;justify-items:center;gap:5px;font-size:16px;line-height:1.3}
+.her-card__price{font-size:13px}
+.her-card__cat{margin-top:7px;color:var(--grey);font-size:10px}
 .her-card__name{
   background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;
   transition:background-size .7s var(--ease-expo);
@@ -104,7 +105,9 @@
   .her-card__frame{height:auto;aspect-ratio:var(--ar,1)}
   .her-card--tank{--ar:260 / 386}
   .her-card--tote{--ar:260 / 390}
-  .her-card__row{font-size:14px}
+  .her-card__row{font-size:13px}
+  .her-card__price{font-size:12px}
+  .her-card__cat{font-size:9px}
 }
 
 @media (prefers-reduced-motion:reduce){

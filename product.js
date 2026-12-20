@@ -323,7 +323,7 @@
     const lookName = document.createElement('small');
     lookName.textContent = item.look;
     a.href = item.href;
-    a.append(img,name,price,lookName);
+    a.append(img,lookName,name,price);
     li.append(a);
     return li;
   }));
