@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="styles.css?v=2026111619453">
   <link rel="stylesheet" href="shop-look.css?v=20261220-checkout">
   <link rel="stylesheet" href="product.css?v=13">
-  <link rel="stylesheet" href="checkout.css?v=1">
-  <script src="shop-look.js?v=20261220-checkout" defer></script>
-  <script src="checkout.js?v=1" defer></script>
+  <link rel="stylesheet" href="checkout.css?v=2">
+  <script src="shop-look.js?v=20261220-demo-order" defer></script>
+  <script src="checkout.js?v=2" defer></script>
 </head>
 <body class="product-page checkout-page" id="top">
   <header class="product-header">
@@ -29,7 +29,7 @@
     <div class="checkout-heading">
       <button class="checkout-back label" type="button" data-open-bag>&larr; Back to bag</button>
       <h1>Checkout</h1>
-      <p class="checkout-intro">Checkout preview. No order or payment is processed.</p>
+      <p class="checkout-intro">Demo checkout. No real order or payment is processed.</p>
       <p class="checkout-mobile-total label" data-checkout-mobile-total></p>
     </div>
 
@@ -92,16 +92,38 @@
           </div>
         </section>
         <section class="checkout-section" aria-labelledby="shipping-heading">
-          <h2 id="shipping-heading">Shipping</h2>
-          <div class="checkout-option">
-            <span class="checkout-option__mark" aria-hidden="true"></span>
-            <div><p>Standard delivery</p><small>Delivery options and rates will be confirmed when ordering opens.</small></div>
-            <span class="checkout-option__value">Pending</span>
-          </div>
+          <h2 id="shipping-heading">Shipping method</h2>
+          <fieldset class="checkout-options" aria-labelledby="shipping-heading">
+            <label class="checkout-option">
+              <input type="radio" name="shipping" value="standard" checked>
+              <span><span class="checkout-option__title">Standard delivery</span><small>5–7 business days</small></span>
+              <span class="checkout-option__value">$12</span>
+            </label>
+            <label class="checkout-option">
+              <input type="radio" name="shipping" value="express">
+              <span><span class="checkout-option__title">Express delivery</span><small>2–3 business days</small></span>
+              <span class="checkout-option__value">$25</span>
+            </label>
+          </fieldset>
+          <p class="checkout-message">Illustrative delivery rates and timeframes for this demo.</p>
         </section>
         <section class="checkout-section" aria-labelledby="payment-heading">
-          <h2 id="payment-heading">Payment</h2>
-          <p class="checkout-message">Checkout preview. Payment and order processing are awaiting integration.</p>
+          <h2 id="payment-heading">Payment method</h2>
+          <fieldset class="checkout-options" aria-labelledby="payment-heading">
+            <label class="checkout-option">
+              <input type="radio" name="payment" value="card" checked>
+              <span><span class="checkout-option__title">Credit or debit card</span><small>Visa / Mastercard</small></span>
+            </label>
+            <label class="checkout-option">
+              <input type="radio" name="payment" value="paypal">
+              <span><span class="checkout-option__title">PayPal</span><small>Digital wallet</small></span>
+            </label>
+            <label class="checkout-option">
+              <input type="radio" name="payment" value="apple-pay">
+              <span><span class="checkout-option__title">Apple Pay</span><small>Digital wallet</small></span>
+            </label>
+          </fieldset>
+          <p class="checkout-message">Demo payment only. No payment details are required.</p>
         </section>
       </div>
 
@@ -113,12 +135,13 @@
         <ul class="checkout-items" data-checkout-items></ul>
         <div class="checkout-totals">
           <div><span>Subtotal</span><span data-checkout-subtotal>$0</span></div>
-          <div><span>Shipping</span><span class="checkout-totals__pending">Pending</span></div>
-          <div><span>Taxes</span><span class="checkout-totals__pending">Pending</span></div>
-          <div class="checkout-totals__total"><span>Estimated total <small>USD</small></span><strong data-checkout-total aria-live="polite">$0</strong></div>
+          <div><span>Shipping</span><span data-checkout-shipping>$12</span></div>
+          <div><span>Taxes (demo)</span><span>$0</span></div>
+          <div class="checkout-totals__total"><span>Total <small>USD</small></span><strong data-checkout-total aria-live="polite">$0</strong></div>
         </div>
         <button class="checkout-action" type="submit" data-checkout-submit disabled>Review order <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <p class="checkout-summary__note">This is a checkout preview. Your details stay on this page and no payment is taken.</p>
+        <p class="checkout-summary__note" data-checkout-error role="alert" hidden></p>
+        <p class="checkout-summary__note">Demo prices and delivery rates. No payment will be taken.</p>
       </aside>
     </form>
     <noscript><p>Enable JavaScript to view your bag and preview checkout.</p></noscript>
@@ -152,10 +175,14 @@
     <dl class="checkout-review__details">
       <dt>Contact</dt><dd data-review-contact></dd>
       <dt>Delivery address</dt><dd data-review-address></dd>
-      <dt>Estimated total</dt><dd data-review-total></dd>
+      <dt>Shipping method</dt><dd data-review-shipping></dd>
+      <dt>Payment method</dt><dd data-review-payment></dd>
+      <dt>Total</dt><dd data-review-total></dd>
     </dl>
-    <p class="checkout-review__note">No order has been submitted and no payment has been taken.</p>
-    <button type="button" class="checkout-action" data-review-close>Return to checkout</button>
+    <p class="checkout-review__note">This will create a demo confirmation only. Your bag will be cleared.</p>
+    <p class="checkout-review__error" data-review-error role="alert" hidden></p>
+    <button type="button" class="checkout-action" data-review-confirm>Place demo order <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button type="button" class="checkout-review__back" data-review-close>Return to checkout</button>
   </dialog>
 </body>
 </html>

@@ -331,7 +331,7 @@ var Bag = (function(){
       (control || dialog.querySelector('.bag__continue')).focus({preventScroll:true});
     });
     dialog.querySelector('.bag__checkout').addEventListener('click', function(e){
-      if (document.body.classList.contains('checkout-page')){
+      if (document.querySelector('[data-checkout-form]')){
         e.preventDefault();
         dialog.close();
       }
@@ -372,12 +372,24 @@ var Bag = (function(){
     dialog.querySelector('.bag__checkout').hidden = !items.length;
   }
   function refresh(){ read(); count(); render(); }
+  function clearIfUnchanged(expected){
+    read();
+    var matches = items.length === expected.length && items.every(function(item,index){
+      var previous = expected[index];
+      return item.key === previous.key && item.size === previous.size && item.price === previous.price && item.qty === previous.qty;
+    });
+    if (!matches){ count(); render(); return false; }
+    try { localStorage.setItem(KEY,'[]'); }
+    catch(e){ return false; }
+    items = []; count(); render();
+    return true;
+  }
   function open(){ ensure(); refresh(); if (!dialog.open){ if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); } }
   document.addEventListener('click', function(e){ if (e.target.closest('[data-open-bag]')){ e.preventDefault(); open(); } });
   window.addEventListener('pageshow', function(e){ if (e.persisted) refresh(); });
   window.addEventListener('storage', function(e){ if (e.key === KEY || e.key === null) refresh(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', count); else count();
-  return { add:add, open:open, getItems:function(){ return items.map(function(item){ return Object.assign({},item); }); } };
+  return { add:add, open:open, clearIfUnchanged:clearIfUnchanged, getItems:function(){ return items.map(function(item){ return Object.assign({},item); }); } };
 })();
 window.AFTRBag = Bag;
 function catalogLook(look){
