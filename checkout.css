@@ -1,0 +1,80 @@
+.checkout-main{padding:clamp(28px,4.6vw,72px) var(--pad) clamp(48px,7vw,102px);min-height:65vh}
+.checkout-heading{margin-bottom:32px}
+.checkout-page .checkout-back,.checkout-page .checkout-edit{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;cursor:pointer;text-transform:uppercase}
+.checkout-page .checkout-back{color:#a52d26;font:12px 'Geist Mono',monospace}
+.checkout-page .checkout-back:hover,.checkout-page .checkout-edit:hover{text-decoration:underline;text-underline-offset:4px}
+.checkout-heading h1{font:400 clamp(56px,8vw,115px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:15px}
+.checkout-intro{margin-top:12px;color:#66625c;font-size:13px;line-height:1.45}
+.checkout-mobile-total{display:none}
+.checkout-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:clamp(28px,5.2vw,100px)}
+.checkout-details{display:grid;gap:32px;min-width:0}
+.checkout-section{min-width:0;border-top:1px solid #bcb8af;padding-top:20px}
+.checkout-section h2,.checkout-summary h2,.checkout-review h2{font:400 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.checkout-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:19px}
+.checkout-field{display:grid;gap:7px;min-width:0}
+.checkout-field--wide{grid-column:1/-1}
+.checkout-field>span{font:11px/1.4 'Geist Mono',monospace;text-transform:uppercase}
+.checkout-field small{color:#68645d;font:inherit;text-transform:none}
+.checkout-field input{display:block;width:100%;min-width:0;min-height:49px;background:transparent;border:1px solid #aaa59c;border-radius:0;color:var(--ink);font:15px 'Geist',sans-serif;padding:12px 14px}
+.checkout-field input:focus{outline:1px solid #a52d26;outline-offset:0;border-color:#a52d26}
+.checkout-option{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:12px;align-items:start;padding:16px;border:1px solid #aaa59c;margin-top:16px}
+.checkout-option__mark{width:15px;height:15px;border:1px solid #a52d26;border-radius:50%;box-shadow:inset 0 0 0 3px #f4f3f0;background:#a52d26;margin-top:2px}
+.checkout-option p{font-size:15px}
+.checkout-option small,.checkout-option__value,.checkout-message{font-size:13px;color:#68645d;line-height:1.5}
+.checkout-option small{display:block;margin-top:4px}
+.checkout-option__value{white-space:nowrap}
+.checkout-message{margin-top:13px}
+.checkout-summary{position:sticky;top:24px;min-width:0;background:#161615;color:#f3f2ee;padding:clamp(24px,3.15vw,55px)}
+.checkout-summary__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:20px;border-bottom:1px solid #45443f}
+.checkout-summary__count,.checkout-page .checkout-edit{color:#ff6b60}
+.checkout-summary__count{margin-top:9px;font-size:11px}
+.checkout-page .checkout-edit{font:11px 'Geist Mono',monospace;white-space:nowrap;padding-top:5px}
+.checkout-items{list-style:none;max-height:43vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#69655e transparent}
+.checkout-item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #45443f}
+.checkout-item img{width:76px;height:90px;padding:5px;object-fit:contain;background:#f4f3f0}
+.checkout-item__name{font-size:15px;overflow-wrap:anywhere}
+.checkout-item__name:hover{text-decoration:underline;text-underline-offset:3px}
+.checkout-item__meta{margin-top:7px;color:#bcb8af;font:11px/1.4 'Geist Mono',monospace;overflow-wrap:anywhere}
+.checkout-item__amount{font:14px 'Geist Mono',monospace;white-space:nowrap;color:#ff6b60}
+.checkout-totals{display:grid;gap:11px;margin-top:22px;font:14px 'Geist Mono',monospace}
+.checkout-totals>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.checkout-totals__pending{font-size:12px;color:#bcb8af}
+.checkout-totals .checkout-totals__total{border-top:1px solid #45443f;padding-top:17px;margin-top:3px;text-transform:uppercase}
+.checkout-totals__total small{font:10px 'Geist Mono',monospace;color:#bcb8af}
+.checkout-totals__total strong{color:#ff6b60;font:400 24px 'Geist Mono',monospace;white-space:nowrap}
+.checkout-page .checkout-action{display:flex;justify-content:center;align-items:center;gap:5px;width:100%;min-height:52px;margin-top:20px;border:1px solid var(--red);background:var(--red);color:#090909;font:400 17px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.checkout-page .checkout-action:hover:not(:disabled){background:#161615;color:#ff6b60}
+.checkout-page .checkout-action:disabled{opacity:.5;cursor:default}
+.checkout-summary__note{color:#bcb8af;font-size:12px;line-height:1.5;margin-top:13px}
+.checkout-empty{display:grid;justify-items:start;gap:16px;max-width:430px;margin:52px auto;text-align:left}
+.checkout-empty h2{font:400 36px Anton,Impact,sans-serif;text-transform:uppercase}
+.checkout-empty p{font-size:15px;color:#66625c}
+.checkout-review{margin:auto;width:min(510px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:25px;background:#f4f3f0;color:var(--ink);border:1px solid #c8c6c0}
+.checkout-review::backdrop{background:#0008}
+.checkout-review form{float:right}
+.checkout-review p{margin-top:14px;font-size:14px;line-height:1.5}
+.checkout-review__details{display:grid;gap:9px;margin-top:18px}
+.checkout-review__details dt{font:11px 'Geist Mono',monospace;text-transform:uppercase;color:#66625c}
+.checkout-review__details dd{margin:0 0 8px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.checkout-review__details dd:last-child{color:#a52d26;font:20px 'Geist Mono',monospace}
+.checkout-review__note{color:#66625c}
+@media(max-width:900px){
+  .checkout-grid{grid-template-columns:1fr;gap:32px}
+  .checkout-summary{position:static}
+  .checkout-mobile-total{display:block;margin-top:14px;color:#a52d26}
+  .checkout-items{max-height:50vh}
+}
+@media(max-width:480px){
+  .checkout-main{padding:26px var(--pad) 38px}
+  .checkout-heading{margin-bottom:26px}
+  .checkout-details{gap:27px}
+  .checkout-section h2,.checkout-summary h2{font-size:26px}
+  .checkout-fields{gap:14px 10px}
+  .checkout-field input{font-size:16px;padding:10px}
+  .checkout-summary{margin-inline:calc(-1 * var(--pad));padding:26px var(--pad)}
+  .checkout-item{grid-template-columns:68px minmax(0,1fr) auto;gap:9px}
+  .checkout-item img{width:68px;height:80px}
+  .checkout-item__name{font-size:14px}
+  .checkout-item__amount{font-size:13px}
+  .checkout-option{gap:9px;padding:13px}
+}

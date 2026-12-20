@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Review your AFTR selection and prepare your delivery details.">
+  <meta name="theme-color" content="#141414">
+  <title>Checkout — AFTR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026111619453">
+  <link rel="stylesheet" href="shop-look.css?v=20261220-checkout">
+  <link rel="stylesheet" href="product.css?v=13">
+  <link rel="stylesheet" href="checkout.css?v=1">
+  <script src="shop-look.js?v=20261220-checkout" defer></script>
+  <script src="checkout.js?v=1" defer></script>
+</head>
+<body class="product-page checkout-page" id="top">
+  <header class="product-header">
+    <a class="product-wordmark" href="./" aria-label="AFTR home">A<span>f</span>TR<sup>®</sup></a>
+    <nav class="product-nav label" aria-label="Primary">
+      <a href="./#looks">Looks</a><a href="./#her-things">Her Things</a><a href="./#collections">Collections</a>
+    </nav>
+    <button class="product-bag label" type="button" data-open-bag aria-label="Open your bag">Bag (<span data-cart-count>0</span>)</button>
+  </header>
+
+  <main class="checkout-main">
+    <div class="checkout-heading">
+      <button class="checkout-back label" type="button" data-open-bag>&larr; Back to bag</button>
+      <h1>Checkout</h1>
+      <p class="checkout-intro">Checkout preview. No order or payment is processed.</p>
+      <p class="checkout-mobile-total label" data-checkout-mobile-total></p>
+    </div>
+
+    <div class="checkout-empty" data-checkout-empty hidden>
+      <h2>Your bag is empty.</h2>
+      <p>Choose your pieces before continuing to checkout.</p>
+      <a class="checkout-action" href="./#looks">Continue shopping <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+
+    <form class="checkout-grid" data-checkout-form hidden>
+      <div class="checkout-details">
+        <section class="checkout-section" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact</h2>
+          <div class="checkout-fields">
+            <label class="checkout-field checkout-field--wide">
+              <span>Email address</span>
+              <input type="email" id="checkout-email" autocomplete="email" placeholder="you@example.com" required>
+            </label>
+          </div>
+        </section>
+        <section class="checkout-section" aria-labelledby="delivery-heading">
+          <h2 id="delivery-heading">Delivery address</h2>
+          <div class="checkout-fields">
+            <label class="checkout-field">
+              <span>First name</span>
+              <input type="text" id="checkout-first-name" autocomplete="given-name" required>
+            </label>
+            <label class="checkout-field">
+              <span>Last name</span>
+              <input type="text" id="checkout-last-name" autocomplete="family-name" required>
+            </label>
+            <label class="checkout-field checkout-field--wide">
+              <span>Country / region</span>
+              <input type="text" id="checkout-country" autocomplete="country-name" required>
+            </label>
+            <label class="checkout-field checkout-field--wide">
+              <span>Street address</span>
+              <input type="text" id="checkout-address" autocomplete="address-line1" required>
+            </label>
+            <label class="checkout-field checkout-field--wide">
+              <span>Apartment, suite, etc. <small>(optional)</small></span>
+              <input type="text" id="checkout-apartment" autocomplete="address-line2">
+            </label>
+            <label class="checkout-field">
+              <span>City</span>
+              <input type="text" id="checkout-city" autocomplete="address-level2" required>
+            </label>
+            <label class="checkout-field">
+              <span>Postal code <small>(if applicable)</small></span>
+              <input type="text" id="checkout-postal" autocomplete="postal-code">
+            </label>
+            <label class="checkout-field checkout-field--wide">
+              <span>State / province <small>(optional)</small></span>
+              <input type="text" id="checkout-region" autocomplete="address-level1">
+            </label>
+            <label class="checkout-field checkout-field--wide">
+              <span>Phone <small>(optional)</small></span>
+              <input type="tel" id="checkout-phone" autocomplete="tel">
+            </label>
+          </div>
+        </section>
+        <section class="checkout-section" aria-labelledby="shipping-heading">
+          <h2 id="shipping-heading">Shipping</h2>
+          <div class="checkout-option">
+            <span class="checkout-option__mark" aria-hidden="true"></span>
+            <div><p>Standard delivery</p><small>Delivery options and rates will be confirmed when ordering opens.</small></div>
+            <span class="checkout-option__value">Pending</span>
+          </div>
+        </section>
+        <section class="checkout-section" aria-labelledby="payment-heading">
+          <h2 id="payment-heading">Payment</h2>
+          <p class="checkout-message">Checkout preview. Payment and order processing are awaiting integration.</p>
+        </section>
+      </div>
+
+      <aside class="checkout-summary" aria-labelledby="summary-heading">
+        <div class="checkout-summary__head">
+          <div><h2 id="summary-heading">Order summary</h2><p class="label checkout-summary__count" data-checkout-count></p></div>
+          <button class="label checkout-edit" type="button" data-open-bag>Edit bag <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+        <ul class="checkout-items" data-checkout-items></ul>
+        <div class="checkout-totals">
+          <div><span>Subtotal</span><span data-checkout-subtotal>$0</span></div>
+          <div><span>Shipping</span><span class="checkout-totals__pending">Pending</span></div>
+          <div><span>Taxes</span><span class="checkout-totals__pending">Pending</span></div>
+          <div class="checkout-totals__total"><span>Estimated total <small>USD</small></span><strong data-checkout-total aria-live="polite">$0</strong></div>
+        </div>
+        <button class="checkout-action" type="submit" data-checkout-submit disabled>Review order <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <p class="checkout-summary__note">This is a checkout preview. Your details stay on this page and no payment is taken.</p>
+      </aside>
+    </form>
+    <noscript><p>Enable JavaScript to view your bag and preview checkout.</p></noscript>
+  </main>
+
+  <footer class="product-footer">
+    <div class="product-footer__main">
+      <div>
+        <p class="product-footer__tagline">Clothing for the after-hours.</p>
+        <p class="product-footer__note">Unisex. Small runs. Made by hand.</p>
+        <a class="product-footer__cta" href="./#next-drop">Join the list <svg class="aftr-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.2 10.8 10.4 1.6M2.6 1.2h8.2v8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+      <nav class="product-footer__nav" aria-label="Footer">
+        <div class="product-footer__column">
+          <p class="label product-footer__heading">Explore</p>
+          <a href="./">Home</a><a href="./#looks">Shop the look</a><a href="./#her-things">Her Things</a><a href="./#collections">All collections</a>
+        </div>
+        <div class="product-footer__column">
+          <p class="label product-footer__heading">Collections</p>
+          <a href="crosswalk.html">Crosswalk</a><a href="after-hours.html">After Hours</a><a href="off-duty.html">Off Duty</a>
+        </div>
+      </nav>
+    </div>
+    <div class="product-footer__legal label"><span>&copy; 2026 AFTR</span><span>Made after dark</span><a href="#top">Back to top &uarr;</a></div>
+  </footer>
+
+  <dialog class="checkout-review" id="checkout-review" aria-labelledby="review-heading">
+    <form method="dialog"><button type="submit" class="product-arrow" aria-label="Close order review">&times;</button></form>
+    <h2 id="review-heading">Order preview</h2>
+    <p>Your details and selection are ready for review.</p>
+    <dl class="checkout-review__details">
+      <dt>Contact</dt><dd data-review-contact></dd>
+      <dt>Delivery address</dt><dd data-review-address></dd>
+      <dt>Estimated total</dt><dd data-review-total></dd>
+    </dl>
+    <p class="checkout-review__note">No order has been submitted and no payment has been taken.</p>
+    <button type="button" class="checkout-action" data-review-close>Return to checkout</button>
+  </dialog>
+</body>
+</html>

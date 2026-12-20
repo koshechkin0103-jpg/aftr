@@ -280,6 +280,7 @@ var Bag = (function(){
   function count(){
     var n = items.reduce(function(s, e){ return s + e.qty; }, 0);
     [].forEach.call(document.querySelectorAll('[data-cart-count]'), function(el){ el.textContent = n; });
+    window.dispatchEvent(new Event('aftr:bag-change'));
   }
   function toast(msg){
     if (!toastEl){ toastEl = document.createElement('div'); toastEl.className = 'bag-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite'); document.body.appendChild(toastEl); }
@@ -308,8 +309,8 @@ var Bag = (function(){
       '<div class="bag__head"><div><h2 class="bag__title" id="bag-title">Your bag</h2><p class="bag__count" aria-live="polite"></p></div><button class="bag__close" type="button" aria-label="Close bag" autofocus>&times;</button></div>' +
       '<div class="bag__items"></div>' +
       '<div class="bag__footer"><div class="bag__total"><span>Subtotal</span><strong aria-live="polite"></strong></div>' +
-      '<p class="bag__note" id="bag-note">Styling shortlist. No order or payment is collected here.</p>' +
-      '<button class="bag__export" type="button">Download shortlist ' + SVG.arrow + '</button>' +
+      '<p class="bag__note" id="bag-note">Review your selection and delivery details at checkout.</p>' +
+      '<a class="bag__checkout" href="checkout.html">Checkout ' + SVG.arrow + '</a>' +
       '<button class="bag__continue" type="button">Continue shopping</button></div>';
     document.body.appendChild(dialog);
     dialog.querySelector('.bag__close').addEventListener('click', function(){ dialog.close(); });
@@ -329,12 +330,11 @@ var Bag = (function(){
       var control = row && (rm ? row.querySelector('[data-remove]') : row.querySelector('[data-bag-step="' + step.dataset.bagStep + '"]:not(:disabled)') || row.querySelector('[data-bag-step]:not(:disabled)'));
       (control || dialog.querySelector('.bag__continue')).focus({preventScroll:true});
     });
-    dialog.querySelector('.bag__export').addEventListener('click', function(){
-      var lines = ['AFTR — STYLING SHORTLIST', 'Reference prices; no order or payment has been placed.', ''];
-      items.forEach(function(e){ lines.push(e.name + ' · ' + e.size + ' · Quantity ' + e.qty + ' · ' + money(e.price * e.qty)); });
-      var url = URL.createObjectURL(new Blob([lines.join('\n\n')], { type:'text/plain;charset=utf-8' }));
-      var a = document.createElement('a'); a.href = url; a.download = 'aftr-shortlist.txt'; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    dialog.querySelector('.bag__checkout').addEventListener('click', function(e){
+      if (document.body.classList.contains('checkout-page')){
+        e.preventDefault();
+        dialog.close();
+      }
     });
   }
   function render(){
@@ -369,8 +369,7 @@ var Bag = (function(){
     var total = items.reduce(function(s, e){ return s + e.price * e.qty; }, 0);
     dialog.querySelector('.bag__count').textContent = quantity + (quantity === 1 ? ' piece' : ' pieces');
     dialog.querySelector('.bag__total strong').textContent = money(total);
-    dialog.querySelector('.bag__export').hidden = !items.length;
-    dialog.querySelector('.bag__export').disabled = !items.length;
+    dialog.querySelector('.bag__checkout').hidden = !items.length;
   }
   function refresh(){ read(); count(); render(); }
   function open(){ ensure(); refresh(); if (!dialog.open){ if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); } }
@@ -378,7 +377,7 @@ var Bag = (function(){
   window.addEventListener('pageshow', function(e){ if (e.persisted) refresh(); });
   window.addEventListener('storage', function(e){ if (e.key === KEY || e.key === null) refresh(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', count); else count();
-  return { add:add, open:open };
+  return { add:add, open:open, getItems:function(){ return items.map(function(item){ return Object.assign({},item); }); } };
 })();
 window.AFTRBag = Bag;
 function catalogLook(look){
