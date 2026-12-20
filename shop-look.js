@@ -270,7 +270,9 @@ var Bag = (function(){
       var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
       if (Array.isArray(raw)) items = raw.filter(function(e){
         return e && typeof e.key === 'string' && typeof e.name === 'string' && isFinite(e.price) && e.qty >= 1 && e.qty <= 20;
-      }).slice(0, 50);
+      }).slice(0, 50).map(function(e){
+        return Object.assign(e, { price:Number(e.price), qty:Math.trunc(Number(e.qty)) });
+      });
     } catch(e){}
   }
   read();
@@ -300,18 +302,32 @@ var Bag = (function(){
     if (dialog) return;
     dialog = document.createElement('dialog');
     dialog.className = 'bag'; dialog.id = 'bag-dialog';
+    dialog.setAttribute('aria-labelledby','bag-title');
+    dialog.setAttribute('aria-describedby','bag-note');
     dialog.innerHTML =
-      '<div class="bag__head"><h2 class="bag__title">Your bag</h2><button class="bag__close" type="button" aria-label="Close bag">&times;</button></div>' +
-      '<p class="bag__note">A styling shortlist. No payment or order is collected here.</p>' +
-      '<div class="bag__items"></div><p class="bag__total"></p>' +
-      '<button class="bag__export" type="button">Download shortlist</button>';
+      '<div class="bag__head"><div><h2 class="bag__title" id="bag-title">Your bag</h2><p class="bag__count" aria-live="polite"></p></div><button class="bag__close" type="button" aria-label="Close bag" autofocus>&times;</button></div>' +
+      '<div class="bag__items"></div>' +
+      '<div class="bag__footer"><div class="bag__total"><span>Subtotal</span><strong aria-live="polite"></strong></div>' +
+      '<p class="bag__note" id="bag-note">Styling shortlist. No order or payment is collected here.</p>' +
+      '<button class="bag__export" type="button">Download shortlist ' + SVG.arrow + '</button>' +
+      '<button class="bag__continue" type="button">Continue shopping</button></div>';
     document.body.appendChild(dialog);
     dialog.querySelector('.bag__close').addEventListener('click', function(){ dialog.close(); });
+    dialog.querySelector('.bag__continue').addEventListener('click', function(){ dialog.close(); });
     dialog.addEventListener('click', function(e){
       var r = dialog.getBoundingClientRect();
       if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
       var rm = e.target.closest('[data-remove]');
-      if (rm){ items.splice(+rm.dataset.remove, 1); save(); count(); render(); }
+      var step = e.target.closest('[data-bag-step]');
+      if (!rm && !step) return;
+      var index = Number(rm ? rm.dataset.remove : step.dataset.bagIndex);
+      if (!items[index]) return;
+      if (rm) items.splice(index, 1);
+      else items[index].qty = Math.min(20, Math.max(1, items[index].qty + Number(step.dataset.bagStep)));
+      save(); count(); render();
+      var row = dialog.querySelectorAll('.bag__row')[Math.min(index, items.length - 1)];
+      var control = row && (rm ? row.querySelector('[data-remove]') : row.querySelector('[data-bag-step="' + step.dataset.bagStep + '"]:not(:disabled)') || row.querySelector('[data-bag-step]:not(:disabled)'));
+      (control || dialog.querySelector('.bag__continue')).focus({preventScroll:true});
     });
     dialog.querySelector('.bag__export').addEventListener('click', function(){
       var lines = ['AFTR — STYLING SHORTLIST', 'Reference prices; no order or payment has been placed.', ''];
@@ -324,23 +340,40 @@ var Bag = (function(){
   function render(){
     if (!dialog) return;
     var box = dialog.querySelector('.bag__items');
+    var scrollTop = box.scrollTop;
+    dialog.dataset.empty = String(!items.length);
     if (!items.length){
-      box.innerHTML = '<p class="bag__note">Your bag is empty. Choose a size beside a piece to save it.</p>';
+      box.innerHTML = '<div class="bag__empty"><p>Your bag is empty.</p><span>Save the pieces you like to build your shortlist.</span></div>';
     } else {
       box.innerHTML = items.map(function(e, i){
-        var th = e.crop
-          ? '<span class="bag__thumb rw__crop" style="background-image:url(' + e.crop + ');background-size:' + CROP.size + ';background-position:' + CROP.pos + '"></span>'
-          : '<img class="bag__thumb" src="' + e.img + '" alt="' + esc(e.name) + '">';
-        return '<div class="bag__row">' + th + '<div><h3>' + esc(e.name) + '</h3><p class="rw__mono" style="color:#8A8A8A">' + esc(e.size) + ' · Qty ' + e.qty + ' · ' + money(e.price * e.qty) + '</p></div>' +
-               '<button class="bag__remove" type="button" data-remove="' + i + '" aria-label="Remove ' + esc(e.name) + '">&times;</button></div>';
+        var known = window.AFTRCatalog.getProduct(e.key);
+        var image = known ? 'assets/products/' + (e.key === 'crew' ? 'heavy-knit-crew' : e.key) + '/front-cutout.webp' : e.img;
+        var th = !known && e.crop
+          ? '<span class="bag__thumb rw__crop" style="background-image:url(' + esc(e.crop) + ');background-size:' + CROP.size + ';background-position:' + CROP.pos + '"></span>'
+          : '<img class="bag__thumb" src="' + esc(image) + '" alt="">';
+        var name = known ? '<a href="' + productHref(e.key) + '">' + esc(e.name) + '</a>' : esc(e.name);
+        var size = e.size || 'One size';
+        return '<div class="bag__row">' + th +
+          '<div class="bag__details"><div class="bag__row-head"><h3>' + name + '</h3>' +
+          '<button class="bag__remove" type="button" data-remove="' + i + '" aria-label="Remove ' + esc(e.name) + '">&times;</button></div>' +
+          '<p class="bag__item-meta">' + esc(size) + ' <span aria-hidden="true">·</span> ' + money(e.price) + ' / piece</p>' +
+          '<div class="bag__row-bottom"><div class="bag__quantity" role="group" aria-label="Quantity for ' + esc(e.name) + '">' +
+          '<button type="button" data-bag-index="' + i + '" data-bag-step="-1" aria-label="Decrease quantity of ' + esc(e.name) + '"' + (e.qty <= 1 ? ' disabled' : '') + '>&minus;</button>' +
+          '<output aria-label="Quantity">' + e.qty + '</output>' +
+          '<button type="button" data-bag-index="' + i + '" data-bag-step="1" aria-label="Increase quantity of ' + esc(e.name) + '"' + (e.qty >= 20 ? ' disabled' : '') + '>+</button></div>' +
+          '<strong class="bag__line-total">' + money(e.price * e.qty) + '</strong></div></div></div>';
       }).join('');
     }
+    box.scrollTop = scrollTop;
+    var quantity = items.reduce(function(s, e){ return s + e.qty; }, 0);
     var total = items.reduce(function(s, e){ return s + e.price * e.qty; }, 0);
-    dialog.querySelector('.bag__total').textContent = items.length ? 'Subtotal ' + money(total) : '';
+    dialog.querySelector('.bag__count').textContent = quantity + (quantity === 1 ? ' piece' : ' pieces');
+    dialog.querySelector('.bag__total strong').textContent = money(total);
+    dialog.querySelector('.bag__export').hidden = !items.length;
     dialog.querySelector('.bag__export').disabled = !items.length;
   }
   function refresh(){ read(); count(); render(); }
-  function open(){ ensure(); refresh(); if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); }
+  function open(){ ensure(); refresh(); if (!dialog.open){ if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', ''); } }
   document.addEventListener('click', function(e){ if (e.target.closest('[data-open-bag]')){ e.preventDefault(); open(); } });
   window.addEventListener('pageshow', function(e){ if (e.persisted) refresh(); });
   window.addEventListener('storage', function(e){ if (e.key === KEY || e.key === null) refresh(); });

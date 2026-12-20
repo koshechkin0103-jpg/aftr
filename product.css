@@ -102,7 +102,7 @@
 .product-footer__legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid #41413e;margin-top:clamp(38px,5vw,70px);padding-top:20px;color:#c7c3ba}
 .product-footer__legal a{color:#ff6b60}
 
-.product-page .bag,.product-size-guide{margin:auto}
+.product-size-guide{margin:auto}
 .product-size-guide{width:min(720px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;padding:25px;border:1px solid #c8c6c0;background:#f4f3f0;color:var(--ink)}
 .product-size-guide::backdrop{background:#0008}
 .product-size-guide form{float:right}
