@@ -24,8 +24,11 @@
     <li class="collection-product" data-category="${piece.category}">
       <a href="${escapeHtml(piece.href)}">
         <span class="collection-product__photo"><img src="assets/products/${piece.key === 'crew' ? 'heavy-knit-crew' : escapeHtml(piece.key)}/front-cutout.webp" alt="${escapeHtml(piece.name)}" loading="lazy" decoding="async"></span>
-        <span class="collection-product__meta"><span>${escapeHtml(piece.name)}</span>${Number.isFinite(piece.price) ? `<span class="collection-product__price">$${piece.price}</span>` : ''}</span>
-        <span class="label collection-product__sub"><span>${escapeHtml(piece.look)}</span><span class="collection-product__action">View product ${forwardArrow}</span></span>
+        <span class="collection-product__meta">
+          <span class="label collection-product__look">${escapeHtml(piece.look)}</span>
+          <span class="collection-product__name">${escapeHtml(piece.name)}</span>
+          <span class="collection-product__sub">${Number.isFinite(piece.price) ? `<span class="collection-product__price">$${piece.price}</span>` : ''}<span class="label collection-product__action">View product ${forwardArrow}</span></span>
+        </span>
       </a>
     </li>`).join('');
 
