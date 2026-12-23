@@ -97,7 +97,7 @@ var words = [];
 var mobile = innerWidth < 768;
 var cacheLimit = mobile ? 8 : 10;
 var maxCatchupRate = mobile ? 84 : 96;
-var manifestUrl = new URL(mobile ? V.dataset.framesMobile : V.dataset.framesDesktop, document.baseURI);
+var manifestUrl;
 var clip = {
   dur:0, current:0, target:0, bank:[], lru:new Map(), drawnIndex:-1,
   ready:false, reverted:false, manifest:null, packs:new Map(),
@@ -159,7 +159,7 @@ function requestFrame(index){
   var pack = clip.packs.get(frame[0]);
   if (!pack) return;
   clip.decoding.add(index);
-  var blob = new Blob([new Uint8Array(pack, frame[1], frame[2])], { type:'image/webp' });
+  var blob = new Blob([new Uint8Array(pack, frame[1], frame[2])], { type:clip.manifest.type || 'image/webp' });
   createImageBitmap(blob).then(function(bitmap){
     if (clip.reverted){ bitmap.close(); return; }
     clip.lru.set(index, bitmap);
@@ -237,13 +237,30 @@ function render(time, dt){
   }
 }
 
+function supportsAvif(){
+  // Decode a tiny AVIF to check the exact bitmap API used by the frame bank.
+  var sample = 'AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJ21kYXQSAAoIGAA2iAhoNCAyERiHh4YhhhhhhpAAAABIVM/s';
+  var bytes = Uint8Array.from(atob(sample), function(c){ return c.charCodeAt(0); });
+  return createImageBitmap(new Blob([bytes], { type:'image/avif' })).then(function(bitmap){
+    bitmap.close();
+    return true;
+  }, function(){ return false; });
+}
+
 function loadFrames(){
   if (reduced) return;
   if (!ctx || typeof createImageBitmap !== 'function' || (navigator.connection && navigator.connection.saveData)){
     revert();
     return;
   }
-  checkedFetch(manifestUrl)
+  supportsAvif()
+    .then(function(supported){
+      var url = supported
+        ? (mobile ? V.dataset.framesMobile : V.dataset.framesDesktop)
+        : (mobile ? V.dataset.framesWebpMobile : V.dataset.framesWebpDesktop);
+      manifestUrl = new URL(url, document.baseURI);
+      return checkedFetch(manifestUrl);
+    })
     .then(function(response){ return response.json(); })
     .then(function(manifest){
       if (!manifest.fps || !manifest.duration || !manifest.frames.length || !manifest.chunks.length){
@@ -374,7 +391,7 @@ addEventListener('resize', function(){ clearTimeout(measure.t); measure.t = setT
 
 /* read-only diagnostics + a way to sample states without scrolling */
 window.__aftr = {
-  get clip(){ return { ready:clip.ready, frames:clip.bank.length, reverted:clip.reverted, dur:clip.dur, t:clip.current, drawnIndex:clip.drawnIndex, cached:clip.lru.size, loadedPacks:clip.packs.size, variant:mobile ? "mobile" : "desktop" }; },
+  get clip(){ return { ready:clip.ready, frames:clip.bank.length, reverted:clip.reverted, dur:clip.dur, t:clip.current, drawnIndex:clip.drawnIndex, cached:clip.lru.size, loadedPacks:clip.packs.size, variant:mobile ? "mobile" : "desktop", codec:clip.manifest && (clip.manifest.type || "image/webp") }; },
   get fold(){ return fold; },
   drive: function(p){ updateHero(p); updateFold(p); updateManifesto(p); return p; }
 };
