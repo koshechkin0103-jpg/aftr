@@ -95,7 +95,7 @@ var words = [];
 /* Scroll-scrub frames are encoded offline and fetched in small packs.
    Only nearby frames are decoded to bitmaps. The native video is a fallback. */
 var mobile = innerWidth < 768;
-var cacheLimit = mobile ? 10 : 14;
+var cacheLimit = mobile ? 8 : 10;
 var maxCatchupRate = mobile ? 84 : 96;
 var manifestUrl = new URL(mobile ? V.dataset.framesMobile : V.dataset.framesDesktop, document.baseURI);
 var clip = {

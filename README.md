@@ -19,9 +19,9 @@ python -m http.server 5180
 ```
 
 ## Video
-The hero uses offline WebP frames in `assets/hero-frames/desktop/` (1440×810, 20 fps) and `assets/hero-frames/mobile/` (960×540, 18 fps). Each manifest lists the frame rate, duration, pack filenames and a tuple of pack index, byte offset and byte length for every frame. Packs contain concatenated WebP files. The browser loads only the selected resolution and keeps a small decoded bitmap cache.
+The hero uses offline WebP frames in `assets/hero-frames/desktop/` (1920×1080, 20 fps) and `assets/hero-frames/mobile/` (1920×1080, 18 fps). Each manifest lists the frame rate, duration, pack filenames and a tuple of pack index, byte offset and byte length for every frame. Packs contain concatenated WebP files. The browser loads only the selected resolution and keeps a small decoded bitmap cache.
 
-`assets/hero-1080.mp4` and `assets/hero-720.mp4` are silent H.264 fallbacks with keyframes every four frames. `assets/poster.jpg` is the first frame. When replacing the clip, regenerate both frame manifests and packs, both MP4 fallbacks and the poster, then update their version stamps in `index.html`.
+`assets/hero-1080.mp4` and `assets/hero-720.mp4` are silent 1080p and 900p H.264 fallbacks with keyframes every four frames. `assets/poster.jpg` is the first frame. When replacing the clip, regenerate both frame manifests and packs, both MP4 fallbacks and the poster, then update their version stamps in `index.html`.
 
 ## Block 03 — Shop the Look
 `shop-look.js` / `shop-look.css` define the `<look-runway>` element. On desktop the looks stand on a 3D ring; on phones they walk along a diagonal line. Looks change every 5 s, by dragging, with the arrows or with the keys. The front model opens a "View look" popup with numbered pins. The "In this look" panel has size pickers (a bottom sheet on phones), "Add full look to bag" and a local styling bag (localStorage).
