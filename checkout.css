@@ -1,7 +1,7 @@
 .checkout-main{padding:clamp(28px,4.6vw,72px) var(--pad) clamp(48px,7vw,102px);min-height:65vh}
 .checkout-heading{margin-bottom:32px}
 .checkout-page .checkout-back,.checkout-page .checkout-edit{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;cursor:pointer;text-transform:uppercase}
-.checkout-page .checkout-back{color:#a52d26;font:12px 'Geist Mono',monospace}
+.checkout-page .checkout-back{color:var(--accent-deep);font:12px 'Geist Mono',monospace}
 .checkout-page .checkout-back:hover,.checkout-page .checkout-edit:hover{text-decoration:underline;text-underline-offset:4px}
 .checkout-heading h1{font:400 clamp(56px,8vw,115px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;margin-top:15px}
 .checkout-intro{margin-top:12px;color:#66625c;font-size:13px;line-height:1.45}
@@ -16,21 +16,21 @@
 .checkout-field>span{font:11px/1.4 'Geist Mono',monospace;text-transform:uppercase}
 .checkout-field small{color:#68645d;font:inherit;text-transform:none}
 .checkout-field input{display:block;width:100%;min-width:0;min-height:49px;background:transparent;border:1px solid #aaa59c;border-radius:0;color:var(--ink);font:15px 'Geist',sans-serif;padding:12px 14px}
-.checkout-field input:focus{outline:1px solid #a52d26;outline-offset:0;border-color:#a52d26}
+.checkout-field input:focus{outline:1px solid var(--accent-deep);outline-offset:0;border-color:var(--accent-deep)}
 .checkout-options{display:grid;gap:9px;border:0;margin-top:16px;min-width:0}
 .checkout-option{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;border:1px solid #aaa59c;cursor:pointer}
-.checkout-option:has(input:checked){border-color:#a52d26;background:#e3373709}
-.checkout-option:focus-within{outline:1px solid #a52d26;outline-offset:2px}
-.checkout-option input{width:17px;height:17px;accent-color:#a52d26;cursor:pointer}
+.checkout-option:has(input:checked){border-color:var(--accent-deep);background:#adbbff26}
+.checkout-option:focus-within{outline:1px solid var(--accent-deep);outline-offset:2px}
+.checkout-option input{width:17px;height:17px;accent-color:var(--accent-deep);cursor:pointer}
 .checkout-option__title{display:block;font-size:15px}
 .checkout-option small,.checkout-option__value,.checkout-message{font-size:13px;color:#68645d;line-height:1.5}
 .checkout-option small{display:block;margin-top:4px}
 .checkout-option__value{white-space:nowrap}
-.checkout-option:has(input:checked) .checkout-option__value{color:#a52d26}
+.checkout-option:has(input:checked) .checkout-option__value{color:var(--accent-deep)}
 .checkout-message{margin-top:13px}
 .checkout-summary{position:sticky;top:24px;min-width:0;background:#161615;color:#f3f2ee;padding:clamp(24px,3.15vw,55px)}
 .checkout-summary__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:20px;border-bottom:1px solid #45443f}
-.checkout-summary__count,.checkout-page .checkout-edit{color:#ff6b60}
+.checkout-summary__count,.checkout-page .checkout-edit{color:var(--accent)}
 .checkout-summary__count{margin-top:9px;font-size:11px}
 .checkout-page .checkout-edit{font:11px 'Geist Mono',monospace;white-space:nowrap;padding-top:5px}
 .checkout-items{list-style:none;max-height:43vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#69655e transparent}
@@ -39,15 +39,15 @@
 .checkout-item__name{font-size:15px;overflow-wrap:anywhere}
 .checkout-item__name:hover{text-decoration:underline;text-underline-offset:3px}
 .checkout-item__meta{margin-top:7px;color:#bcb8af;font:11px/1.4 'Geist Mono',monospace;overflow-wrap:anywhere}
-.checkout-item__amount{font:14px 'Geist Mono',monospace;white-space:nowrap;color:#ff6b60}
+.checkout-item__amount{font:14px 'Geist Mono',monospace;white-space:nowrap;color:var(--accent)}
 .checkout-totals{display:grid;gap:11px;margin-top:22px;font:14px 'Geist Mono',monospace}
 .checkout-totals>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .checkout-totals__pending{font-size:12px;color:#bcb8af}
 .checkout-totals .checkout-totals__total{border-top:1px solid #45443f;padding-top:17px;margin-top:3px;text-transform:uppercase}
 .checkout-totals__total small{font:10px 'Geist Mono',monospace;color:#bcb8af}
-.checkout-totals__total strong{color:#ff6b60;font:400 24px 'Geist Mono',monospace;white-space:nowrap}
-.checkout-page .checkout-action{display:flex;justify-content:center;align-items:center;gap:5px;width:100%;min-height:52px;margin-top:20px;border:1px solid var(--red);background:var(--red);color:#090909;font:400 17px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
-.checkout-page .checkout-action:hover:not(:disabled){background:#161615;color:#ff6b60}
+.checkout-totals__total strong{color:var(--accent);font:400 24px 'Geist Mono',monospace;white-space:nowrap}
+.checkout-page .checkout-action{display:flex;justify-content:center;align-items:center;gap:5px;width:100%;min-height:52px;margin-top:20px;border:1px solid var(--accent);background:var(--accent);color:#090909;font:400 17px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.checkout-page .checkout-action:hover:not(:disabled){background:#161615;color:var(--accent)}
 .checkout-page .checkout-action:disabled{opacity:.5;cursor:default}
 .checkout-summary__note{color:#bcb8af;font-size:12px;line-height:1.5;margin-top:13px}
 .checkout-empty{display:grid;justify-items:start;gap:16px;max-width:430px;margin:52px auto;text-align:left}
@@ -60,16 +60,16 @@
 .checkout-review__details{display:grid;gap:9px;margin-top:18px}
 .checkout-review__details dt{font:11px 'Geist Mono',monospace;text-transform:uppercase;color:#66625c}
 .checkout-review__details dd{margin:0 0 8px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
-.checkout-review__details dd:last-child{color:#a52d26;font:20px 'Geist Mono',monospace}
+.checkout-review__details dd:last-child{color:var(--accent-deep);font:20px 'Geist Mono',monospace}
 .checkout-review__note{color:#66625c}
-.checkout-review__error{color:#a52d26}
+.checkout-review__error{color:var(--accent-deep)}
 .checkout-page .checkout-review__back{margin-top:9px;min-height:42px;width:100%;border:1px solid #aaa59c;background:none;color:var(--ink);font:12px 'Geist Mono',monospace;text-transform:uppercase}
-.checkout-review__back:hover{border-color:#a52d26;color:#a52d26}
+.checkout-review__back:hover{border-color:var(--accent-deep);color:var(--accent-deep)}
 .confirmation-main{padding:clamp(42px,7vw,105px) var(--pad);min-height:65vh}
 .confirmation-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5.2vw,100px);align-items:start}
 .confirmation-heading{display:grid;justify-items:start;gap:16px;padding:15px 0 0}
-.confirmation-check{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--red);color:#a52d26;border-radius:50%;font-size:32px}
-.confirmation-kicker{color:#a52d26}
+.confirmation-check{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--accent-deep);color:var(--accent-deep);border-radius:50%;font-size:32px}
+.confirmation-kicker{color:var(--accent-deep)}
 .confirmation-heading h1{font:400 clamp(56px,7vw,106px)/.99 Anton,Impact,sans-serif;text-transform:uppercase}
 .confirmation-description{max-width:42ch;line-height:1.5;color:#66625c;font-size:15px}
 .confirmation-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:25px;padding-top:24px;border-top:1px solid #aaa59c;width:100%}
@@ -77,15 +77,15 @@
 .confirmation-facts dd{margin-top:7px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 .confirmation-facts dd small{display:block;font-size:12px;color:#66625c;margin-top:4px}
 .confirmation-heading .checkout-action{max-width:310px;margin-top:18px}
-.confirmation-account{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:#a52d26}
+.confirmation-account{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--accent-deep)}
 .confirmation-account:hover{text-decoration:underline;text-underline-offset:4px}
 .confirmation-summary{position:static}
 .confirmation-summary .checkout-items{max-height:52vh}
-.confirmation-summary__status{color:#ff6b60;font-size:11px;text-align:right;white-space:nowrap}
+.confirmation-summary__status{color:var(--accent);font-size:11px;text-align:right;white-space:nowrap}
 @media(max-width:900px){
   .checkout-grid,.confirmation-grid{grid-template-columns:1fr;gap:32px}
   .checkout-summary{position:static}
-  .checkout-mobile-total{display:block;margin-top:14px;color:#a52d26}
+  .checkout-mobile-total{display:block;margin-top:14px;color:var(--accent-deep)}
   .checkout-items{max-height:50vh}
 }
 @media(max-width:480px){

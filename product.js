@@ -228,7 +228,7 @@
     : 'Use these target dimensions to compare the fit and proportions with a piece you already own.';
   const guideMeasures = guide.querySelector('[data-guide-measures]');
   const diagram = guide.querySelector('[data-guide-diagram]');
-  diagram.src = `assets/size-guide/${productDiagrams[product.key] || guideDiagrams[guideType]}.svg?v=1`;
+  diagram.src = `assets/size-guide/${productDiagrams[product.key] || guideDiagrams[guideType]}.svg?v=2`;
   diagram.alt = `${productName} measurement diagram with lettered measurement lines`;
   const measurements = measurementGuide[guideType];
   const dimensionLetter = index => String.fromCharCode(65 + index);

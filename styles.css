@@ -14,7 +14,8 @@
   --fs-tag:clamp(13px, 1.3889vw, 22px);      /* 20px @1440, Geist Light */
   --fs-logo:27.7778vw;                       /* 400px @1440, Anton */
   --fs-h2:min(6.6667vw, 9.2vh);              /* 96px @1440 wide; shrinks on short (16:9) screens so the window keeps its air */
-  --red:#E33737;
+  --accent:#ADBBFF;                         /* on dark */
+  --accent-deep:#4557C0;                    /* same hue, readable on light */
   --fs-body:clamp(14px, 1.0417vw, 17px);     /* 15px @1440 */
 
   --slot-w:30.5556vw;                        /* 440px @1440 */
@@ -289,7 +290,7 @@ canvas.plate.is-off{opacity:0;transition:none}
   bottom:var(--stmt-b);
   text-align:center;
 }
-/* Figma: "Made to last" — Pinyon Script at 2× the H2, line-height 39%, red.
+/* Figma: "Made to last" — Pinyon Script at 2× the H2, line-height 39%, accent.
    Its own block line, so the tight leading pulls it up over WORN HARD. */
 .m-script{
   display:block;
@@ -297,12 +298,12 @@ canvas.plate.is-off{opacity:0;transition:none}
   font-size:2em;
   line-height:0.39;
   text-transform:none;
-  color:var(--red);
+  color:var(--accent);
   position:relative;
   z-index:1;
   white-space:nowrap;
 }
-.m-drop{color:var(--red)}
+.m-drop{color:var(--accent)}
 
 /* RISE — scroll-driven entrance: --in 0 (below, blurred, hidden) → 1 */
 .rise{

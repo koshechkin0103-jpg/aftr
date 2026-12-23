@@ -3,7 +3,7 @@
    Split reveal after meermohsin.me ("Awards & Recognizations"): the
    pinned closed block is drawn twice, each copy clipped to one half of
    the screen; on scroll the halves slide apart, the dark wash clears,
-   CHAPTERS ghosts to red, and three chapter cards rise behind it.
+   CHAPTERS ghosts to the accent, and three chapter cards rise behind it.
    JS writes --split, --fade, --ghost, --glow on the section and --in
    per card. Transform / opacity only.
    ───────────────────────────────────────────────────────────── */
@@ -20,10 +20,10 @@
 }
 .ch__pin{position:sticky;top:0;height:100vh;overflow:hidden}
 
-/* the red room behind the split */
+/* the blue room behind the split */
 .ch__glow{
   position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 75% at 50% 45%,#8c0a08 0%,#3a0504 45%,#0b0b0b 80%);
+  background:radial-gradient(ellipse 60% 75% at 50% 45%,#2C3778 0%,#11152F 45%,#0b0b0b 80%);
   opacity:var(--glow);
   transform:scale(calc(.75 + .25 * var(--glow)));
 }
@@ -72,7 +72,7 @@
 .ch__three{
   position:absolute;left:0;right:0;top:16.7%;margin:0;
   font-family:'Pinyon Script',cursive;font-size:var(--fs-three);line-height:1;
-  text-align:center;color:var(--red);
+  text-align:center;color:var(--accent);
   z-index:1;
   opacity:calc(1 - var(--fade));
 }
@@ -81,7 +81,7 @@
   font-family:'Anton',Impact,sans-serif;font-weight:400;
   font-size:var(--fs-chap);line-height:.85;text-transform:uppercase;text-align:center;
   white-space:nowrap;
-  color:color-mix(in srgb,#A3120F calc(var(--ghost) * 100%),#fff);
+  color:color-mix(in srgb,#6C7DDB calc(var(--ghost) * 100%),#fff);
   opacity:calc(1 - .5 * var(--ghost));
 }
 .ch__lead{
@@ -119,7 +119,7 @@
 .ch-card.is-anim{filter:blur(calc((1 - var(--in,0)) * 10px))}
 .ch-card--1{left:19.4444%;top:18.9%;background:var(--paper)}
 .ch-card--2{left:50%;top:12.2%;background:#fff}
-.ch-card--3{left:80.5556%;top:18.9%;background:var(--red)}
+.ch-card--3{left:80.5556%;top:18.9%;background:var(--accent)}
 .ch-card__link{
   display:flex;flex-direction:column;gap:3.8cqw;
   padding:5.5556cqw 5.5556cqw 6.6cqw;

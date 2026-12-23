@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Footwear: A foot length, B insole length">
   <title>Footwear: A foot length, B insole length</title>
-  <defs><marker id="arrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#a52d26"/></marker></defs>
+  <defs><marker id="arrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#4557C0"/></marker></defs>
   <path d="M85 204Q61 204 58 183Q57 163 70 134Q83 107 76 85Q62 56 78 34Q83 27 91 32Q97 20 104 26Q110 14 119 20Q129 11 138 22Q153 16 158 33Q170 57 161 86Q151 119 135 144Q121 165 120 184Q118 204 100 204Z" fill="#e9e6df" stroke="#282724" stroke-width="1.55" stroke-linejoin="round"/>
 <path d="M250 210Q223 210 219 188Q215 165 228 133Q239 106 231 80Q217 48 238 27Q253 12 280 20Q311 28 313 57Q317 86 297 121Q281 151 280 184Q279 210 250 210Z" fill="#e9e6df" stroke="#282724" stroke-width="1.55" stroke-linejoin="round"/>
 <path d="M245 31Q278 23 298 45 M231 178Q248 191 270 179" fill="none" stroke="#88847d" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M58 204H39 M119 20H39 M280 210H331 M280 20H331" fill="none" stroke="#a29c92" stroke-width="1" stroke-dasharray="3 3"/>
-<line x1="39" y1="20" x2="39" y2="204" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="39" cy="112" r="9" fill="#a52d26"/><text x="39" y="115.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">A</text>
-<line x1="331" y1="20" x2="331" y2="210" stroke="#a52d26" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="331" cy="115" r="9" fill="#a52d26"/><text x="331" y="118.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">B</text>
+<line x1="39" y1="20" x2="39" y2="204" stroke="#4557C0" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="39" cy="112" r="9" fill="#4557C0"/><text x="39" y="115.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">A</text>
+<line x1="331" y1="20" x2="331" y2="210" stroke="#4557C0" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/><circle cx="331" cy="115" r="9" fill="#4557C0"/><text x="331" y="118.6" font-family="Arial,sans-serif" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#fff">B</text>
 </svg>

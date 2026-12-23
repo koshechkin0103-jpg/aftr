@@ -1,6 +1,6 @@
 /* AFTR — 05 COLLECTIONS, desktop 3D scene.
-   Our own take, kept deliberately light: a dark wet platform with red edge
-   lines running into the distance, dust drifting in the light, red pools
+   Our own take, kept deliberately light: a dark wet platform with blue edge
+   lines running into the distance, dust drifting in the light, blue pools
    under the cards (no arches, no post-processing — those were too heavy).
    The three chapter cards stand in the scene at different
    depths (real DOM via CSS3DRenderer, so text stays crisp and clickable),
@@ -65,8 +65,8 @@ async function boot(){
   const THREE = await import('three');
   const { CSS3DRenderer, CSS3DObject } = await import('three/addons/renderers/CSS3DRenderer.js');
 
-  const RED = new THREE.Color('#E33737');
-  const DEEP = new THREE.Color('#8c0a08');
+  const ACCENT = new THREE.Color('#6F82E6');
+  const DEEP = new THREE.Color('#3E4B92');
   const BG = 0x0b0b0b;
 
   /* WebGL layer: just the floor and the dust — light enough for any laptop */
@@ -94,7 +94,7 @@ async function boot(){
   const floorMat = new THREE.ShaderMaterial({
     uniforms:{
       // the shader writes display (sRGB) values straight to the canvas, so pass sRGB triplets
-      uTime:{ value:0 }, uRed:{ value:RED.clone().convertLinearToSRGB() }, uDeep:{ value:DEEP.clone().convertLinearToSRGB() }, uLift:{ value:0 },
+      uTime:{ value:0 }, uAccent:{ value:ACCENT.clone().convertLinearToSRGB() }, uDeep:{ value:DEEP.clone().convertLinearToSRGB() }, uLift:{ value:0 },
       uC0:{ value:new THREE.Vector2(CARDS[0].pos[0], CARDS[0].pos[2]) },
       uC1:{ value:new THREE.Vector2(CARDS[1].pos[0], CARDS[1].pos[2]) },
       uC2:{ value:new THREE.Vector2(CARDS[2].pos[0], CARDS[2].pos[2]) }
@@ -103,7 +103,7 @@ async function boot(){
       varying vec3 vW;
       void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader:`
-      uniform float uTime, uLift; uniform vec3 uRed, uDeep; uniform vec2 uC0, uC1, uC2;
+      uniform float uTime, uLift; uniform vec3 uAccent, uDeep; uniform vec2 uC0, uC1, uC2;
       varying vec3 vW;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
@@ -114,7 +114,7 @@ async function boot(){
         // soft, slow ripples (two octaves, low contrast — no blocky cells)
         float r = n(p * vec2(0.9, 0.3) + vec2(0.0, uTime * 0.12)) * 0.6 + n(p * vec2(2.2, 0.8) - uTime * 0.08) * 0.4;
         float dist = distance(vW, cameraPosition);
-        // the base: a broad centre lane + two red edge lines running into the distance.
+        // the base: a broad centre lane + two blue edge lines running into the distance.
         // The lines are soft-edged and fade out before they get thinner than a pixel,
         // so they never stair-step or shimmer.
         float lane = exp(-pow(p.x / 2.2, 2.0)) * 0.32;
@@ -122,9 +122,9 @@ async function boot(){
         float feet = exp(-pow((abs(p.x) - 4.6) / edgeW, 2.0)) * 0.8 * (1.0 - smoothstep(14.0, 36.0, dist));
         float streak = (lane + feet) * (0.6 + 0.4 * r);
         float pools = (pool(p, uC0) + pool(p, uC1) + pool(p, uC2)) * uLift;
-        vec3 col = vec3(0.018) + uRed * streak * 0.5 + uDeep * pools * 1.2;
+        vec3 col = vec3(0.018) + uAccent * streak * 0.5 + uDeep * pools * 1.2;
         col = mix(col, vec3(0.043), smoothstep(3.0, 40.0, dist));
-        // ±1/255 dither: removes 8-bit banding in the dark reds
+        // ±1/255 dither: removes 8-bit banding in the dark blues
         col += (h(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0;
         gl_FragColor = vec4(max(col, 0.0), 1.0);
       }`
@@ -146,7 +146,7 @@ async function boot(){
   const dustGeo = new THREE.BufferGeometry();
   dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({
-    color:new THREE.Color('#ff7a6a'), size:0.03, transparent:true, opacity:0.55,
+    color:new THREE.Color('#ADBBFF'), size:0.03, transparent:true, opacity:0.55,
     blending:THREE.AdditiveBlending, depthWrite:false, sizeAttenuation:true, fog:true
   })));
 

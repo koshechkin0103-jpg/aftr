@@ -3,8 +3,8 @@
      0.00 → 0.12  closed block holds
      0.12 → 0.34  dates, "Three" and the lead fade        (--fade)
      0.14 → 0.55  halves slide apart                      (--split)
-     0.18 → 0.58  red room comes up behind, wash clears   (--glow)
-     0.22 → 0.58  CHAPTERS ghosts to half-transparent red (--ghost)
+     0.18 → 0.58  blue room comes up behind, wash clears   (--glow)
+     0.22 → 0.58  CHAPTERS ghosts to half-transparent accent (--ghost)
      0.36 → 0.86  three cards rise, staggered             (--in per card)
      0.86 → 1.00  hold
    Every value is a pure function of scroll, so scrolling back reverses it. */
