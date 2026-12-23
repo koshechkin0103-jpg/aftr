@@ -6,22 +6,6 @@
 'use strict';
 var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var frames = [].slice.call(document.querySelectorAll('[data-drift]'));
-var rises  = [].slice.call(document.querySelectorAll('.ht-rise'));
-
-/* reveal: rise in once when 15% visible, staggered per row */
-if ('IntersectionObserver' in window && !reduced){
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if (!e.isIntersecting) return;
-      var el = e.target, i = rises.indexOf(el);
-      el.style.transitionDelay = ((i % 3) * 90) + 'ms';
-      el.classList.add('is-in');
-      io.unobserve(el);
-    });
-  }, { threshold:0.15 });
-  rises.forEach(function(el){ io.observe(el); });
-} else rises.forEach(function(el){ el.classList.add('is-in'); });
-
 if (reduced || !frames.length) return;
 
 var visible = new Set(), queued = false, last = new Map();

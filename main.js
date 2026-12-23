@@ -63,7 +63,7 @@ function r3(x){ return Math.round(x * 1000) / 1000; }
 /* ── entrance ─────────────────────────────────────────────────── */
 var shown = false;
 function showPage(){
-  if (shown) return; shown = true;
+  if (shown || root.classList.contains('aftr-loading')) return; shown = true;
   requestAnimationFrame(function(){
     root.classList.add('is-ready');
     setTimeout(function(){ root.classList.add('is-settled'); }, 1800);
@@ -71,6 +71,7 @@ function showPage(){
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(showPage);
 setTimeout(showPage, 2500);
+document.addEventListener('aftr:loader-exit', showPage);
 
 /* ── statement: split into words, keep the hand-set <br>s ─────── */
 var words = [];

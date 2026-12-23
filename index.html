@@ -6,7 +6,19 @@
 <title>AFTR — Unisex Streetwear &amp; Contemporary Fashion</title>
 <meta name="description" content="Discover AFTR’s unisex streetwear, contemporary tailoring and after-hours essentials. Explore curated looks, denim, knitwear, footwear and accessories.">
 <meta name="theme-color" content="#0B0B0B">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash &&
+    (performance.getEntriesByType('navigation')[0] || {}).type !== 'back_forward') {
+  document.documentElement.classList.add('aftr-loading');
+  setTimeout(function(){
+    if (document.documentElement.classList.contains('aftr-loading')) {
+      document.documentElement.classList.remove('aftr-loading');
+      document.dispatchEvent(new Event('aftr:loader-exit'));
+    }
+  }, 4500);
+}
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +26,10 @@
 <link rel="preload" as="image" href="assets/poster.jpg?v=20261223-hd">
 <link rel="stylesheet" href="styles.css?v=2026111619453">
 <link rel="stylesheet" href="shop-look.css?v=20261220-checkout">
-<link rel="stylesheet" href="her-things.css?v=20261216-street-v5">
+<link rel="stylesheet" href="her-things.css?v=20261223-motion">
 <link rel="stylesheet" href="chapters.css?v=2026111619453">
 <link rel="stylesheet" href="end.css?v=2026111619453">
+<link rel="stylesheet" href="motion.css?v=20261223-motion">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://koshechkin0103-jpg.github.io/aftr/">
@@ -37,6 +50,21 @@
 <meta name="twitter:image:alt" content="AFTR clothing for the after-hours with a model on a city crosswalk.">
 </head>
 <body>
+<div class="aftr-loader" aria-hidden="true">
+  <div class="aftr-loader__scene">
+    <div class="aftr-loader__cards">
+      <div class="aftr-loader__card" style="--x:-25%;--y:0%;--angle:-14deg;--card-color:#b9b8b3"><img data-src="assets/loader/graphite-blazer.webp" alt=""></div>
+      <div class="aftr-loader__card" style="--x:27%;--y:2%;--angle:13deg;--card-color:#a9a9a3"><img data-src="assets/loader/wash-jeans.webp" alt=""></div>
+      <div class="aftr-loader__card" style="--x:-17%;--y:-8%;--angle:-7deg;--card-color:#f2f1ee"><img data-src="assets/loader/slate-runner.webp" alt=""></div>
+      <div class="aftr-loader__card" style="--x:16%;--y:-6%;--angle:7deg;--card-color:#d4d0c9"><img data-src="assets/loader/cutout-tank.webp" alt=""></div>
+      <div class="aftr-loader__card" style="--x:-9%;--y:5%;--angle:-5deg;--card-color:#c7c5be"><img data-src="assets/loader/midnight-handle-bag.webp" alt=""></div>
+      <div class="aftr-loader__card" style="--x:5%;--y:-2%;--angle:4deg;--card-color:#f2f1ee"><img data-src="assets/loader/bucket-hat.webp" alt=""></div>
+    </div>
+    <div class="aftr-loader__brand">A<span class="logo__f">f</span>TR<span class="logo__reg">&reg;</span></div>
+    <span class="aftr-loader__counter">000</span>
+    <span class="aftr-loader__line"></span>
+  </div>
+</div>
 
 <!-- NAV — stays for the whole page (difference blend: light on video, dark on white) -->
 <header class="nav">
@@ -233,11 +261,12 @@
   <p class="logo foot__logo" aria-hidden="true">A<span class="logo__f">f</span>TR<span class="logo__reg">&reg;</span></p>
 </footer>
 
-<script src="main.js?v=20261223-avif" defer></script>
+<script src="main.js?v=20261223-motion" defer></script>
 <script src="shop-look.js?v=20261220-demo-order" defer></script>
-<script src="her-things.js?v=20261216-street-v3" defer></script>
+<script src="her-things.js?v=20261223-motion" defer></script>
 <script src="chapters.js?v=2026111619453" defer></script>
-<script src="end.js?v=2026111619453" defer></script>
+<script src="end.js?v=20261223-motion" defer></script>
+<script src="motion.js?v=20261223-motion" defer></script>
 <script type="module" src="chapters-3d.js?v=2026111619453"></script>
 </body>
 </html>

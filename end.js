@@ -1,25 +1,10 @@
 /* AFTR — 06 NEXT DROP + 07 FOOTER
    - newsletter form: validates the email and shows the joined state.
      Nothing is sent anywhere yet (no mailing service connected).
-   - reveal on enter for the newsletter (reuses .ht-rise from her-things.js)
    - footer: live local clock, back to top, wordmark rises as it arrives */
 (function(){
 'use strict';
 var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* reveal (her-things.js only observes elements present at its run; re-observe here) */
-var rises = [].slice.call(document.querySelectorAll('.drop .ht-rise'));
-if ('IntersectionObserver' in window && !reduced){
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if (!e.isIntersecting) return;
-      e.target.style.transitionDelay = (rises.indexOf(e.target) * 80) + 'ms';
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
-    });
-  }, { threshold:0.2 });
-  rises.forEach(function(el){ io.observe(el); });
-} else rises.forEach(function(el){ el.classList.add('is-in'); });
 
 /* newsletter */
 var drop = document.getElementById('next-drop');
