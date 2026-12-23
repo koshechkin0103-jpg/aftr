@@ -96,11 +96,12 @@ var words = [];
    Only nearby frames are decoded to bitmaps. The native video is a fallback. */
 var mobile = innerWidth < 768;
 var cacheLimit = mobile ? 10 : 14;
+var maxCatchupRate = mobile ? 84 : 96;
 var manifestUrl = new URL(mobile ? V.dataset.framesMobile : V.dataset.framesDesktop, document.baseURI);
 var clip = {
   dur:0, current:0, target:0, bank:[], lru:new Map(), drawnIndex:-1,
   ready:false, reverted:false, manifest:null, packs:new Map(),
-  fetching:new Set(), decoding:new Set()
+  fetching:new Set(), decoding:new Set(), frameBudget:2
 };
 var ctx = C.getContext('2d', { alpha:false });
 
@@ -170,43 +171,67 @@ function requestFrame(index){
   }).catch(revert).finally(function(){ clip.decoding.delete(index); });
 }
 
-function drawFromBank(time){
-  var index = Math.min(clip.bank.length - 1, Math.max(0, Math.round(time * clip.manifest.fps)));
-  var direction = clip.target < time ? -1 : 1;
-  prefetch(index, direction);
-
-  var best = index;
-  if (!clip.lru.has(index)){
-    var distance = clip.drawnIndex < 0 ? Infinity : Math.abs(clip.drawnIndex - index);
-    clip.lru.forEach(function(bitmap, candidate){
-      if (Math.abs(candidate - index) < distance){
-        best = candidate;
-        distance = Math.abs(candidate - index);
-      }
-    });
+function paintFrame(index){
+  var bitmap = clip.lru.get(index);
+  clip.lru.delete(index);
+  clip.lru.set(index, bitmap);
+  if (C.width !== bitmap.width || C.height !== bitmap.height){
+    C.width = bitmap.width;
+    C.height = bitmap.height;
   }
-  var bitmap = clip.lru.get(best);
-  if (bitmap){
-    clip.lru.delete(best);
-    clip.lru.set(best, bitmap);
-    if (best !== clip.drawnIndex){
-      if (C.width !== bitmap.width || C.height !== bitmap.height){
-        C.width = bitmap.width;
-        C.height = bitmap.height;
+  ctx.drawImage(bitmap, 0, 0);
+  clip.drawnIndex = index;
+  C.classList.add('is-live');
+}
+
+function drawFromBank(time, dt){
+  var goal = Math.min(clip.bank.length - 1, Math.max(0, Math.round(time * clip.manifest.fps)));
+  var shown = clip.drawnIndex;
+  var scrollGoal = Math.min(clip.bank.length - 1, Math.max(0, Math.round(clip.target * clip.manifest.fps)));
+  // A quick reversal should respond to the new scroll direction immediately.
+  if (shown >= 0 && (goal - shown) * (scrollGoal - shown) <= 0) goal = scrollGoal;
+  var direction = goal < shown ? -1 : 1;
+  var remaining = Math.abs(goal - shown);
+  clip.frameBudget = Math.min(2, clip.frameBudget + dt * maxCatchupRate);
+
+  // Catch up through nearby frames, regardless of how far scroll jumped.
+  // Holding the current frame while its successor decodes prevents large jumps.
+  var step = Math.min(remaining, Math.floor(clip.frameBudget));
+  var next = shown < 0 ? 0 : shown + direction * step;
+  prefetch(next, direction);
+
+  if (shown < 0){
+    requestFrame(0);
+    if (clip.lru.has(0)) paintFrame(0);
+    return;
+  }
+
+  if (remaining > 0 && step > 0){
+    // A two-frame stride during a fast fling limits the playback delay.
+    // Prefer a cached adjacent frame if the preferred successor is still decoding.
+    requestFrame(next);
+    for (var offset = step; offset >= 1; offset--){
+      var candidate = shown + direction * offset;
+      if (clip.lru.has(candidate)){
+        paintFrame(candidate);
+        clip.frameBudget -= offset;
+        break;
       }
-      ctx.drawImage(bitmap, 0, 0);
-      clip.drawnIndex = best;
-      C.classList.add('is-live');
     }
   }
 
-  [0, direction, -direction, 2 * direction, -2 * direction, 3 * direction].forEach(function(offset){
-    requestFrame(index + offset);
-  });
+  shown = clip.drawnIndex;
+  var stride = Math.abs(goal - shown) > 6 ? 2 : 1;
+  for (var ahead = 1; ahead <= 3; ahead++){
+    requestFrame(shown + direction * ahead * stride);
+  }
+  requestFrame(shown + direction);
+  requestFrame(shown - direction);
+  requestFrame(shown - direction * 2);
 }
 
-function render(time){
-  if (clip.ready){ drawFromBank(time); return; }
+function render(time, dt){
+  if (clip.ready){ drawFromBank(time, dt); return; }
   if (!V.seeking && V.readyState >= 1 && Math.abs(V.currentTime - time) > 0.01){
     try { V.currentTime = time; } catch(e){}
   }
@@ -324,7 +349,7 @@ function updateVideo(p, dt){
     clip.current += (clip.target - clip.current) * (1 - Math.exp(-dt * LERP_TAU));
     if (Math.abs(clip.target - clip.current) < SNAP) clip.current = clip.target;
   }
-  render(clip.current);
+  render(clip.current, dt);
 }
 
 /* ── loop ─────────────────────────────────────────────────────── */
