@@ -96,9 +96,21 @@ var words = [];
 /* Scroll-scrub frames are encoded offline and fetched in small packs.
    Only nearby frames are decoded to bitmaps. The native video is a fallback. */
 var mobile = innerWidth < 768;
-var cacheLimit = mobile ? 8 : 10;
-var maxCatchupRate = mobile ? 84 : 96;
-var manifestUrl;
+var phoneShape = matchMedia('(max-width: 767px) and (max-aspect-ratio: 3/4)');
+var PHONE_RATIO = 1236 / 1620;
+var maxCatchupRate = 96;
+var variant, cacheLimit, manifestUrl, avif;
+var bankId = 0;                  // a new frame set makes late answers for the old one void
+
+/* phone   1236×1620 centre crop: same pixel count as 1080p, all of it on screen
+   desktop 1920×1080
+   wide    2560×1440, only where the screen can show it and the machine is strong */
+function pickVariant(){
+  if (phoneShape.matches) return 'phone';
+  var shown = Math.max(innerWidth, innerHeight * 16 / 9) * (devicePixelRatio || 1);
+  var strong = (navigator.hardwareConcurrency || 4) >= 8 && (navigator.deviceMemory || 8) >= 8;
+  return !mobile && avif && strong && shown > 2100 ? 'wide' : 'desktop';
+}
 var clip = {
   dur:0, current:0, target:0, bank:[], lru:new Map(), drawnIndex:-1,
   ready:false, reverted:false, manifest:null, packs:new Map(),
@@ -110,14 +122,25 @@ V.addEventListener('loadedmetadata', function(){
   clip.dur = V.duration || clip.dur;
 });
 
-function revert(){
-  if (clip.reverted) return;
-  clip.reverted = true;
+function dropFrames(){
+  bankId++;
   clip.ready = false;
   clip.lru.forEach(function(bitmap){ bitmap.close(); });
   clip.lru.clear();
   clip.packs.clear();
+  clip.fetching.clear();
+  clip.decoding.clear();
+  clip.drawnIndex = -1;
   C.classList.remove('is-live');
+}
+
+function revert(){
+  if (clip.reverted) return;
+  clip.reverted = true;
+  dropFrames();
+  stage.classList.remove('is-phone');      // the fallback video is the full 16:9 frame
+  V.poster = V.dataset.poster;
+  if (last) measure();                     // may run before the geometry below is set up
   V.preload = 'auto';
   V.src = mobile ? V.dataset.srcMobile : V.dataset.srcDesktop;
   V.pause();
@@ -134,13 +157,14 @@ function requestPack(index){
   if (index < 0 || index >= clip.manifest.chunks.length ||
       clip.packs.has(index) || clip.fetching.has(index) || clip.fetching.size >= 2) return;
   clip.fetching.add(index);
+  var id = bankId;
   var url = new URL(clip.manifest.chunks[index], manifestUrl);
   url.search = manifestUrl.search;
   checkedFetch(url)
     .then(function(response){ return response.arrayBuffer(); })
-    .then(function(buffer){ if (!clip.reverted) clip.packs.set(index, buffer); })
-    .catch(revert)
-    .finally(function(){ clip.fetching.delete(index); });
+    .then(function(buffer){ if (id === bankId) clip.packs.set(index, buffer); })
+    .catch(function(){ if (id === bankId) revert(); })
+    .finally(function(){ if (id === bankId) clip.fetching.delete(index); });
 }
 
 function prefetch(index, direction){
@@ -160,16 +184,18 @@ function requestFrame(index){
   var pack = clip.packs.get(frame[0]);
   if (!pack) return;
   clip.decoding.add(index);
+  var id = bankId;
   var blob = new Blob([new Uint8Array(pack, frame[1], frame[2])], { type:clip.manifest.type || 'image/webp' });
   createImageBitmap(blob).then(function(bitmap){
-    if (clip.reverted){ bitmap.close(); return; }
+    if (id !== bankId){ bitmap.close(); return; }
     clip.lru.set(index, bitmap);
     while (clip.lru.size > cacheLimit){
       var oldest = clip.lru.keys().next().value;
       clip.lru.get(oldest).close();
       clip.lru.delete(oldest);
     }
-  }).catch(revert).finally(function(){ clip.decoding.delete(index); });
+  }).catch(function(){ if (id === bankId) revert(); })
+    .finally(function(){ if (id === bankId) clip.decoding.delete(index); });
 }
 
 function paintFrame(index){
@@ -198,12 +224,12 @@ function drawFromBank(time, dt){
   // Catch up through nearby frames, regardless of how far scroll jumped.
   // Holding the current frame while its successor decodes prevents large jumps.
   var step = Math.min(remaining, Math.floor(clip.frameBudget));
-  var next = shown < 0 ? 0 : shown + direction * step;
+  var next = shown < 0 ? goal : shown + direction * step;
   prefetch(next, direction);
 
   if (shown < 0){
-    requestFrame(0);
-    if (clip.lru.has(0)) paintFrame(0);
+    requestFrame(goal);
+    if (clip.lru.has(goal)) paintFrame(goal);
     return;
   }
 
@@ -254,16 +280,21 @@ function loadFrames(){
     revert();
     return;
   }
-  supportsAvif()
+  var id = bankId;
+  (avif === undefined ? supportsAvif() : Promise.resolve(avif))
     .then(function(supported){
-      var url = supported
-        ? (mobile ? V.dataset.framesMobile : V.dataset.framesDesktop)
-        : (mobile ? V.dataset.framesWebpMobile : V.dataset.framesWebpDesktop);
-      manifestUrl = new URL(url, document.baseURI);
+      avif = supported;
+      variant = pickVariant();
+      cacheLimit = variant === 'desktop' && !mobile ? 10 : 8;
+      stage.classList.toggle('is-phone', variant === 'phone');
+      V.poster = variant === 'phone' ? V.dataset.posterPhone : V.dataset.poster;
+      manifestUrl = new URL((avif ? V.dataset.frames : V.dataset.framesWebp) + variant +
+        '/manifest.json?v=' + V.dataset.framesVersion, document.baseURI);
       return checkedFetch(manifestUrl);
     })
     .then(function(response){ return response.json(); })
     .then(function(manifest){
+      if (id !== bankId) return;
       if (!manifest.fps || !manifest.duration || !manifest.frames.length || !manifest.chunks.length){
         throw new Error('Invalid hero frame manifest');
       }
@@ -271,9 +302,18 @@ function loadFrames(){
       clip.bank = manifest.frames;
       clip.dur = manifest.duration;
       clip.ready = true;
-    }).catch(revert);
+    }).catch(function(){ if (id === bankId) revert(); });
 }
 loadFrames();
+
+/* turning a phone swaps the upright crop for the full frame, and back */
+if (phoneShape.addEventListener) phoneShape.addEventListener('change', function(){
+  if (clip.reverted) return;               // the fallback video covers any shape
+  stage.classList.toggle('is-phone', phoneShape.matches);
+  V.poster = phoneShape.matches ? V.dataset.posterPhone : V.dataset.poster;
+  if (!reduced){ dropFrames(); loadFrames(); }
+  measure();
+});
 
 /* ── geometry ─────────────────────────────────────────────────── */
 var span = 0, fold = null, slotR = 28;
@@ -290,7 +330,7 @@ function measure(){
      portrait phone the cover-cropped video would show only a sliver of the
      frame there, so the media zooms out (vz < 1) just enough to still cover
      that region. On desktop vz ≈ 1. */
-  var a = (V.videoWidth && V.videoHeight) ? V.videoWidth / V.videoHeight : 16 / 9;
+  var a = stage.classList.contains('is-phone') ? PHONE_RATIO : (V.videoWidth && V.videoHeight) ? V.videoWidth / V.videoHeight : 16 / 9;
   var coverW = Math.max(vw, vh * a), coverH = coverW / a;
   var vz = Math.min(1, Math.max((vw - 2 * ix) / coverW, (vh - 2 * iy) / coverH));
   fold = { k:k, ix:ix, iy:iy, vz:vz,
@@ -392,7 +432,7 @@ addEventListener('resize', function(){ clearTimeout(measure.t); measure.t = setT
 
 /* read-only diagnostics + a way to sample states without scrolling */
 window.__aftr = {
-  get clip(){ return { ready:clip.ready, frames:clip.bank.length, reverted:clip.reverted, dur:clip.dur, t:clip.current, drawnIndex:clip.drawnIndex, cached:clip.lru.size, loadedPacks:clip.packs.size, variant:mobile ? "mobile" : "desktop", codec:clip.manifest && (clip.manifest.type || "image/webp") }; },
+  get clip(){ return { ready:clip.ready, frames:clip.bank.length, reverted:clip.reverted, dur:clip.dur, t:clip.current, drawnIndex:clip.drawnIndex, cached:clip.lru.size, loadedPacks:clip.packs.size, variant:variant, codec:clip.manifest && (clip.manifest.type || "image/webp") }; },
   get fold(){ return fold; },
   drive: function(p){ updateHero(p); updateFold(p); updateManifesto(p); return p; }
 };

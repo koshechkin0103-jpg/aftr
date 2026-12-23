@@ -83,6 +83,9 @@ a{color:inherit;text-decoration:none}
   display:block;
   transform:translate(-50%,-50%) scale(var(--vz,1));
 }
+/* upright phones: the frames are a 1236×1620 centre crop at the same height */
+.stage.is-phone video,
+.stage.is-phone canvas{width:auto;height:100%;aspect-ratio:1236 / 1620}
 canvas.plate{opacity:0;transition:opacity 240ms linear}
 canvas.plate.is-live{opacity:1}
 canvas.plate.is-off{opacity:0;transition:none}
@@ -398,6 +401,7 @@ canvas.plate.is-off{opacity:0;transition:none}
   .exit-3d.is-exiting{filter:none}
   .rise,.word{translate:none}
   .rise.is-anim,.word.is-anim{filter:none}
-  .js .logo,.js .nav__item,.js .stage video,.js .stage canvas{filter:none;transform:none;scale:1}
+  .js .logo,.js .nav__item{filter:none;transform:none}
+  .js .stage video,.js .stage canvas{filter:none;scale:1}
   .is-ready .logo,.is-ready .nav__item,.is-ready .stage video{transition:opacity 200ms linear}
 }
