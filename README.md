@@ -8,7 +8,7 @@ Concept site for a unisex clothing brand. The whole home page is built: blocks 0
 Everything is driven by scroll position. Scrolling back replays the animation in reverse.
 
 ## Stack
-Static HTML, CSS and JS, with no build step. The video scrub uses a WebCodecs frame bank (mp4box.js) when the browser supports it, and falls back to scrubbing the `<video>` element.
+Static HTML, CSS and JS, with no build step. The video scrub draws pre-encoded WebP frames from binary packs into a canvas, with native video seeking as a fallback.
 
 ## Fonts
 Anton, Geist, Geist Mono and Pinyon Script from Google Fonts. All four are SIL OFL, so they are free for commercial use.
@@ -19,12 +19,9 @@ python -m http.server 5180
 ```
 
 ## Video
-`assets/hero-1080.mp4` (desktop) and `assets/hero-720.mp4` (phones) are a placeholder clip. They are encoded with a keyframe every 4 frames so seeking stays smooth while scrolling:
-```
-ffmpeg -i source.mp4 -an -c:v libx264 -crf 23 -g 4 -keyint_min 4 -bf 0 -movflags +faststart assets/hero-1080.mp4
-ffmpeg -i source.mp4 -an -vf scale=1280:-2 -c:v libx264 -crf 24 -g 4 -keyint_min 4 -bf 0 -movflags +faststart assets/hero-720.mp4
-```
-To replace the video, re-encode the new clip with the same commands and swap the files.
+The hero uses offline WebP frames in `assets/hero-frames/desktop/` (1440×810, 20 fps) and `assets/hero-frames/mobile/` (960×540, 18 fps). Each manifest lists the frame rate, duration, pack filenames and a tuple of pack index, byte offset and byte length for every frame. Packs contain concatenated WebP files. The browser loads only the selected resolution and keeps a small decoded bitmap cache.
+
+`assets/hero-1080.mp4` and `assets/hero-720.mp4` are silent H.264 fallbacks with keyframes every four frames. `assets/poster.jpg` is the first frame. When replacing the clip, regenerate both frame manifests and packs, both MP4 fallbacks and the poster, then update their version stamps in `index.html`.
 
 ## Block 03 — Shop the Look
 `shop-look.js` / `shop-look.css` define the `<look-runway>` element. On desktop the looks stand on a 3D ring; on phones they walk along a diagonal line. Looks change every 5 s, by dragging, with the arrows or with the keys. The front model opens a "View look" popup with numbered pins. The "In this look" panel has size pickers (a bottom sheet on phones), "Add full look to bag" and a local styling bag (localStorage).

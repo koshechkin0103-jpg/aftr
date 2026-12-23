@@ -28,7 +28,7 @@ var NOTE_STEP = 0.05;
 var WORDS     = [0.60, 0.84];
 var WORD_DUR  = 0.07;
 
-var LERP_TAU = 8, SNAP = 0.002, LRU_MAX = 24, LEAD = 24, WATCHDOG = 60000;
+var LERP_TAU = 8, SNAP = 0.002;
 
 var root     = document.documentElement;
 var runway   = document.getElementById('runway');
@@ -59,10 +59,6 @@ function r3(x){ return Math.round(x * 1000) / 1000; }
   paint();
   setTimeout(function(){ paint(); setInterval(paint, 60000); }, 60000 - Date.now() % 60000);
 })();
-
-/* ── video source by viewport (smaller file on phones) ────────── */
-V.src = innerWidth < 768 ? V.dataset.srcMobile : V.dataset.srcDesktop;
-V.pause();
 
 /* ── entrance ─────────────────────────────────────────────────── */
 var shown = false;
@@ -96,168 +92,145 @@ var words = [];
   });
 })(stmt);
 
-/* ── clip: scrubbed <video> + WebCodecs frame bank ────────────────
-   The bank is progressive enhancement: decode the whole clip once into
-   WebP stills, then draw them to a canvas on scroll. Any failure leaves
-   the <video> scrub running as if the bank never existed. */
-var clip = { dur:0, current:0, target:0, bank:[], lru:new Map(), drawnIndex:-1,
-             ready:false, reverted:false, painted:false, building:false };
+/* Scroll-scrub frames are encoded offline and fetched in small packs.
+   Only nearby frames are decoded to bitmaps. The native video is a fallback. */
+var mobile = innerWidth < 768;
+var cacheLimit = mobile ? 10 : 14;
+var manifestUrl = new URL(mobile ? V.dataset.framesMobile : V.dataset.framesDesktop, document.baseURI);
+var clip = {
+  dur:0, current:0, target:0, bank:[], lru:new Map(), drawnIndex:-1,
+  ready:false, reverted:false, manifest:null, packs:new Map(),
+  fetching:new Set(), decoding:new Set()
+};
 var ctx = C.getContext('2d', { alpha:false });
 
-function prime(){ clip.dur = V.duration || 0; try { V.currentTime = 0.001; } catch(e){} }
-if (V.readyState >= 1) prime();
-V.addEventListener('loadedmetadata', prime);
+V.addEventListener('loadedmetadata', function(){
+  clip.dur = V.duration || clip.dur;
+});
 
-function nearestIndex(t){
-  var b = clip.bank, us = t * 1e6, lo = 0, hi = b.length - 1;
-  while (lo < hi){ var m = (lo + hi) >> 1; if (b[m].ts < us) lo = m + 1; else hi = m; }
-  return lo;
+function revert(){
+  if (clip.reverted) return;
+  clip.reverted = true;
+  clip.ready = false;
+  clip.lru.forEach(function(bitmap){ bitmap.close(); });
+  clip.lru.clear();
+  clip.packs.clear();
+  C.classList.remove('is-live');
+  V.preload = 'auto';
+  V.src = mobile ? V.dataset.srcMobile : V.dataset.srcDesktop;
+  V.pause();
 }
-function warm(i){
-  var b = clip.bank, lru = clip.lru;
-  for (var k = -1; k <= 2; k++){
-    var j = i + k;
-    if (j < 0 || j >= b.length || lru.has(j)) continue;
-    lru.set(j, null);
-    (function(idx){
-      createImageBitmap(b[idx].blob).then(function(bm){
-        lru.set(idx, bm);
-        if (lru.size > LRU_MAX){
-          var it = lru.keys();
-          for (var n = 0; n < lru.size - LRU_MAX; n++){
-            var key = it.next().value, old = lru.get(key);
-            if (old && old.close) old.close();
-            lru.delete(key);
-          }
-        }
-      }).catch(function(){ lru.delete(idx); });
-    })(j);
-  }
-}
-function drawFromBank(t){
-  var i = nearestIndex(t), bm = clip.lru.get(i);
-  if (bm && i !== clip.drawnIndex){
-    if (C.width !== bm.width){ C.width = bm.width; C.height = bm.height; }
-    ctx.drawImage(bm, 0, 0, C.width, C.height);
-    clip.drawnIndex = i;
-    if (!clip.painted && !clip.reverted){ clip.painted = true; C.classList.add('is-live'); }
-  }
-  warm(i);
-}
-function render(t){
-  if (clip.ready){ drawFromBank(t); return; }
-  if (!V.seeking && V.readyState >= 1 && Math.abs(V.currentTime - t) > 0.01){
-    try { V.currentTime = t; } catch(e){}
-  }
-}
-function revert(){ clip.reverted = true; clip.ready = false; C.classList.remove('is-live'); }
 
-function build(soft){
-  return new Promise(function(done){
-    if (clip.building || reduced) return done();
-    if (typeof VideoDecoder === 'undefined' || typeof MP4Box === 'undefined' || typeof DataStream === 'undefined') return done();
-    clip.building = true;
-    var settled = false;
-    var watchdog = setTimeout(function(){ revert(); finish(); }, WATCHDOG);
-    function finish(){ if (settled) return; settled = true; clearTimeout(watchdog); done(); }
-    function fail(){ if (settled) return; revert(); finish(); }
-    function failDecode(){
-      if (settled) return;
-      if (!soft){
-        settled = true; clearTimeout(watchdog);
-        try { decoder.close(); } catch(e){}
-        clip.building = false; clip.bank.length = 0; clip.lru.clear(); clip.drawnIndex = -1;
-        build(true).then(done);
-        return;
-      }
-      fail();
-    }
-    var off = document.createElement('canvas'), octx = null;
-    var chain = Promise.resolve(), samples = [], decoder, file;
-    var cnt = 0, waiters = [];
-    function tickDone(){
-      cnt++;
-      for (var i = waiters.length - 1; i >= 0; i--) if (cnt >= waiters[i].n){ waiters[i].res(); waiters.splice(i, 1); }
-    }
-    function until(n){ return cnt >= n ? Promise.resolve() : new Promise(function(res){ waiters.push({ n:n, res:res }); }); }
-
-    try { file = MP4Box.createFile(); } catch(e){ return fail(); }
-    decoder = new VideoDecoder({
-      output: function(vf){
-        var ts = vf.timestamp;
-        chain = chain.then(function(){
-          if (clip.reverted){ vf.close(); tickDone(); return; }
-          if (!octx){ off.width = vf.displayWidth || 1280; off.height = vf.displayHeight || 720; octx = off.getContext('2d', { alpha:false }); }
-          octx.drawImage(vf, 0, 0, off.width, off.height);
-          vf.close();
-          return new Promise(function(res){
-            off.toBlob(function(blob){ if (blob) clip.bank.push({ ts:ts, blob:blob }); tickDone(); res(); }, 'image/webp', 0.85);
-          });
-        });
-      },
-      error: failDecode
-    });
-    function description(track){
-      var entries = file.getTrackById(track.id).mdia.minf.stbl.stsd.entries;
-      for (var i = 0; i < entries.length; i++){
-        var box = entries[i].avcC || entries[i].hvcC || entries[i].vpcC || entries[i].av1C;
-        if (box){ var s = new DataStream(undefined, 0, DataStream.BIG_ENDIAN); box.write(s); return new Uint8Array(s.buffer, 8); }
-      }
-      return null;
-    }
-    file.onError = fail;
-    file.onReady = function(info){
-      var track = info.videoTracks && info.videoTracks[0];
-      if (!track) return fail();
-      var cfg = { codec:track.codec, codedWidth:track.video.width, codedHeight:track.video.height };
-      var desc = description(track); if (desc) cfg.description = desc;
-      if (soft) cfg.hardwareAcceleration = 'prefer-software';
-      try { decoder.configure(cfg); } catch(e){ return failDecode(); }
-      file.setExtractionOptions(track.id, null, { nbSamples:Infinity });
-      file.start();
-    };
-    file.onSamples = function(id, user, list){ for (var i = 0; i < list.length; i++) samples.push(list[i]); };
-    function pump(){
-      var i = 0;
-      function step(){
-        if (clip.reverted) return Promise.resolve();
-        while (i < samples.length){
-          var s = samples[i];
-          try {
-            decoder.decode(new EncodedVideoChunk({ type: s.is_sync ? 'key' : 'delta',
-              timestamp: s.cts * 1e6 / s.timescale, duration: s.duration * 1e6 / s.timescale, data: s.data }));
-          } catch(e){ failDecode(); return Promise.resolve(); }
-          i++;
-          if (i - cnt > LEAD) return until(i - LEAD).then(step);
-        }
-        return Promise.resolve();
-      }
-      return step();
-    }
-    fetch(V.currentSrc || V.src)
-      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
-      .catch(fail)
-      .then(function(buf){
-        if (!buf || clip.reverted) return;
-        try { buf.fileStart = 0; file.appendBuffer(buf); file.flush(); } catch(e){ return fail(); }
-        if (!samples.length) return fail();
-        pump()
-          .then(function(){ return clip.reverted ? null : decoder.flush(); })
-          .then(function(){ return chain; })
-          .then(function(){
-            if (clip.reverted || !clip.bank.length) return finish();
-            clip.bank.sort(function(a, b){ return a.ts - b.ts; });
-            var i0 = nearestIndex(clip.current);
-            return createImageBitmap(clip.bank[i0].blob).then(function(bm){
-              if (clip.reverted) return;
-              clip.lru.set(i0, bm); clip.ready = true; drawFromBank(clip.current);
-            }).then(finish);
-          })
-          .catch(failDecode);
-      });
+function checkedFetch(url){
+  return fetch(url).then(function(response){
+    if (!response.ok) throw new Error('Hero media HTTP ' + response.status);
+    return response;
   });
 }
-if (document.readyState === 'complete') build(); else addEventListener('load', function(){ build(); });
+
+function requestPack(index){
+  if (index < 0 || index >= clip.manifest.chunks.length ||
+      clip.packs.has(index) || clip.fetching.has(index) || clip.fetching.size >= 2) return;
+  clip.fetching.add(index);
+  var url = new URL(clip.manifest.chunks[index], manifestUrl);
+  url.search = manifestUrl.search;
+  checkedFetch(url)
+    .then(function(response){ return response.arrayBuffer(); })
+    .then(function(buffer){ if (!clip.reverted) clip.packs.set(index, buffer); })
+    .catch(revert)
+    .finally(function(){ clip.fetching.delete(index); });
+}
+
+function prefetch(index, direction){
+  var pack = clip.bank[index][0];
+  requestPack(pack);
+  // Load in order of proximity to the scroll position, two requests at a time.
+  for (var distance = 1; distance < clip.manifest.chunks.length && clip.fetching.size < 2; distance++){
+    requestPack(pack + direction * distance);
+    requestPack(pack - direction * distance);
+  }
+}
+
+function requestFrame(index){
+  if (index < 0 || index >= clip.bank.length || clip.lru.has(index) ||
+      clip.decoding.has(index) || clip.decoding.size >= 3) return;
+  var frame = clip.bank[index];
+  var pack = clip.packs.get(frame[0]);
+  if (!pack) return;
+  clip.decoding.add(index);
+  var blob = new Blob([new Uint8Array(pack, frame[1], frame[2])], { type:'image/webp' });
+  createImageBitmap(blob).then(function(bitmap){
+    if (clip.reverted){ bitmap.close(); return; }
+    clip.lru.set(index, bitmap);
+    while (clip.lru.size > cacheLimit){
+      var oldest = clip.lru.keys().next().value;
+      clip.lru.get(oldest).close();
+      clip.lru.delete(oldest);
+    }
+  }).catch(revert).finally(function(){ clip.decoding.delete(index); });
+}
+
+function drawFromBank(time){
+  var index = Math.min(clip.bank.length - 1, Math.max(0, Math.round(time * clip.manifest.fps)));
+  var direction = clip.target < time ? -1 : 1;
+  prefetch(index, direction);
+
+  var best = index;
+  if (!clip.lru.has(index)){
+    var distance = clip.drawnIndex < 0 ? Infinity : Math.abs(clip.drawnIndex - index);
+    clip.lru.forEach(function(bitmap, candidate){
+      if (Math.abs(candidate - index) < distance){
+        best = candidate;
+        distance = Math.abs(candidate - index);
+      }
+    });
+  }
+  var bitmap = clip.lru.get(best);
+  if (bitmap){
+    clip.lru.delete(best);
+    clip.lru.set(best, bitmap);
+    if (best !== clip.drawnIndex){
+      if (C.width !== bitmap.width || C.height !== bitmap.height){
+        C.width = bitmap.width;
+        C.height = bitmap.height;
+      }
+      ctx.drawImage(bitmap, 0, 0);
+      clip.drawnIndex = best;
+      C.classList.add('is-live');
+    }
+  }
+
+  [0, direction, -direction, 2 * direction, -2 * direction, 3 * direction].forEach(function(offset){
+    requestFrame(index + offset);
+  });
+}
+
+function render(time){
+  if (clip.ready){ drawFromBank(time); return; }
+  if (!V.seeking && V.readyState >= 1 && Math.abs(V.currentTime - time) > 0.01){
+    try { V.currentTime = time; } catch(e){}
+  }
+}
+
+function loadFrames(){
+  if (reduced) return;
+  if (!ctx || typeof createImageBitmap !== 'function' || (navigator.connection && navigator.connection.saveData)){
+    revert();
+    return;
+  }
+  checkedFetch(manifestUrl)
+    .then(function(response){ return response.json(); })
+    .then(function(manifest){
+      if (!manifest.fps || !manifest.duration || !manifest.frames.length || !manifest.chunks.length){
+        throw new Error('Invalid hero frame manifest');
+      }
+      clip.manifest = manifest;
+      clip.bank = manifest.frames;
+      clip.dur = manifest.duration;
+      clip.ready = true;
+    }).catch(revert);
+}
+loadFrames();
 
 /* ── geometry ─────────────────────────────────────────────────── */
 var span = 0, fold = null, slotR = 28;
@@ -376,7 +349,7 @@ addEventListener('resize', function(){ clearTimeout(measure.t); measure.t = setT
 
 /* read-only diagnostics + a way to sample states without scrolling */
 window.__aftr = {
-  get clip(){ return { ready:clip.ready, frames:clip.bank.length, reverted:clip.reverted, dur:clip.dur, t:clip.current }; },
+  get clip(){ return { ready:clip.ready, frames:clip.bank.length, reverted:clip.reverted, dur:clip.dur, t:clip.current, drawnIndex:clip.drawnIndex, cached:clip.lru.size, loadedPacks:clip.packs.size, variant:mobile ? "mobile" : "desktop" }; },
   get fold(){ return fold; },
   drive: function(p){ updateHero(p); updateFold(p); updateManifesto(p); return p; }
 };

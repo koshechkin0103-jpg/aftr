@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/poster.jpg">
+<link rel="preload" as="image" href="assets/poster.jpg?v=20261223-hero">
 <link rel="stylesheet" href="styles.css?v=2026111619453">
 <link rel="stylesheet" href="shop-look.css?v=20261220-checkout">
 <link rel="stylesheet" href="her-things.css?v=20261216-street-v5">
@@ -59,8 +59,10 @@
 
     <!-- STAGE — hero video. Scrubbed by scroll, then shrinks into the window of block 02 -->
     <div class="stage" id="stage" aria-hidden="true">
-      <video id="v" muted playsinline preload="auto" poster="assets/poster.jpg" tabindex="-1"
-             data-src-desktop="assets/hero-1080.mp4" data-src-mobile="assets/hero-720.mp4"></video>
+      <video id="v" muted playsinline preload="none" poster="assets/poster.jpg?v=20261223-hero" tabindex="-1"
+             data-src-desktop="assets/hero-1080.mp4?v=20261223-hero" data-src-mobile="assets/hero-720.mp4?v=20261223-hero"
+             data-frames-desktop="assets/hero-frames/desktop/manifest.json?v=20261223-hero"
+             data-frames-mobile="assets/hero-frames/mobile/manifest.json?v=20261223-hero"></video>
       <canvas id="c" class="plate"></canvas>
       <div class="shade" id="shade"></div>
     </div>
@@ -229,8 +231,7 @@
   <p class="logo foot__logo" aria-hidden="true">A<span class="logo__f">f</span>TR<span class="logo__reg">&reg;</span></p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js" defer></script>
-<script src="main.js?v=2026111619453" defer></script>
+<script src="main.js?v=20261223-hero" defer></script>
 <script src="shop-look.js?v=20261220-demo-order" defer></script>
 <script src="her-things.js?v=20261216-street-v3" defer></script>
 <script src="chapters.js?v=2026111619453" defer></script>
