@@ -10,13 +10,13 @@
 document.documentElement.classList.add('js');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash &&
     (performance.getEntriesByType('navigation')[0] || {}).type !== 'back_forward') {
-  document.documentElement.classList.add('aftr-loading');
+  document.documentElement.classList.add('aftr-loading','aftr-boot');
   setTimeout(function(){
     if (document.documentElement.classList.contains('aftr-loading')) {
       document.documentElement.classList.remove('aftr-loading');
       document.dispatchEvent(new Event('aftr:loader-exit'));
     }
-  }, 4500);
+  }, 6500);
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -29,7 +29,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash &&
 <link rel="stylesheet" href="her-things.css?v=20261223-motion">
 <link rel="stylesheet" href="chapters.css?v=2026111619453">
 <link rel="stylesheet" href="end.css?v=2026111619453">
-<link rel="stylesheet" href="motion.css?v=20261223-motion">
+<link rel="stylesheet" href="motion.css?v=20261223-landing">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://koshechkin0103-jpg.github.io/aftr/">
@@ -51,6 +51,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash &&
 </head>
 <body>
 <div class="aftr-loader" aria-hidden="true">
+  <div class="aftr-loader__bg"></div>
+  <div class="aftr-loader__mark"><div class="aftr-loader__brand">A<span class="logo__f">f</span>TR<span class="logo__reg">&reg;</span></div></div>
   <div class="aftr-loader__scene">
     <div class="aftr-loader__cards">
       <div class="aftr-loader__card" style="--x:-25%;--y:0%;--angle:-14deg;--card-color:#b9b8b3"><img data-src="assets/loader/graphite-blazer.webp" alt=""></div>
@@ -60,7 +62,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash &&
       <div class="aftr-loader__card" style="--x:-9%;--y:5%;--angle:-5deg;--card-color:#c7c5be"><img data-src="assets/loader/midnight-handle-bag.webp" alt=""></div>
       <div class="aftr-loader__card" style="--x:5%;--y:-2%;--angle:4deg;--card-color:#f2f1ee"><img data-src="assets/loader/bucket-hat.webp" alt=""></div>
     </div>
-    <div class="aftr-loader__brand">A<span class="logo__f">f</span>TR<span class="logo__reg">&reg;</span></div>
     <span class="aftr-loader__counter">000</span>
     <span class="aftr-loader__line"></span>
   </div>
@@ -266,7 +267,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash &&
 <script src="her-things.js?v=20261223-motion" defer></script>
 <script src="chapters.js?v=2026111619453" defer></script>
 <script src="end.js?v=20261223-motion" defer></script>
-<script src="motion.js?v=20261223-motion" defer></script>
+<script src="motion.js?v=20261223-landing" defer></script>
 <script type="module" src="chapters-3d.js?v=2026111619453"></script>
 </body>
 </html>

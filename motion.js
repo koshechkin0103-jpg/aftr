@@ -9,32 +9,70 @@ if (loader && root.classList.contains('aftr-loading')){
   var images = Array.from(loader.querySelectorAll('img[data-src]'));
   var cards = Array.from(loader.querySelectorAll('.aftr-loader__card'));
   var counter = loader.querySelector('.aftr-loader__counter');
-  var start = performance.now(), progress = 0, finishing = 0;
+  var FIRST_CARD = 600, CARD_STEP = 190, HOLD = 520;
+  var MIN_TIME = FIRST_CARD + CARD_STEP * (cards.length - 1) + HOLD, MAX_TIME = 2700;
+  var brandAt = 0, progress = 0, finishing = 0, placed = 0, lastPlaced = 0;
   images.forEach(function(img){ img.src = img.dataset.src; });
+  cards.forEach(function(card, index){ card.style.setProperty('--out-order', cards.length - 1 - index); });
+
+  // The logo opens only in its own typefaces, never in a fallback.
+  function openBrand(){
+    if (brandAt) return;
+    brandAt = performance.now();
+    loader.classList.add('is-branded');
+  }
+  if (document.fonts && document.fonts.load){
+    Promise.all([document.fonts.load('100px Anton', 'ATR'), document.fonts.load('100px "Pinyon Script"', 'f')])
+      .then(openBrand, openBrand);
+  } else openBrand();
+  setTimeout(openBrand, 2200);
+
+  // Scrolling waits for the logo to land; hiding overflow here would shift the hero.
+  function holdScroll(event){
+    if (event.type !== 'keydown' || /^(Arrow|Page|Home|End| )/.test(event.key)) event.preventDefault();
+  }
+  var scrollEvents = ['wheel', 'touchmove', 'keydown'];
 
   function exitLoader(){
-    loader.classList.add('is-exiting');
-    root.classList.remove('aftr-loading');
-    document.dispatchEvent(new Event('aftr:loader-exit'));
-    setTimeout(function(){ loader.remove(); }, 780);
+    loader.classList.add('is-leaving');           // photos lift off the logo
+    setTimeout(function(){
+      if (scrollY > 4) loader.classList.add('is-scrolled');   // reload mid-page: no hero to land in
+      root.classList.add('aftr-landing');
+      root.classList.remove('aftr-loading');
+      scrollEvents.forEach(function(type){ addEventListener(type, holdScroll, { passive:false }); });
+      loader.style.display = 'block';
+      loader.style.setProperty('--land-x', (root.clientWidth - loader.offsetWidth) / 2 + 'px');
+      loader.classList.add('is-exiting');         // logo travels, film opens
+      document.dispatchEvent(new Event('aftr:loader-exit'));
+      setTimeout(function(){                      // swap for the identical hero logo
+        root.classList.add('aftr-landed');
+        root.classList.remove('aftr-landing');
+        scrollEvents.forEach(function(type){ removeEventListener(type, holdScroll, { passive:false }); });
+        loader.remove();
+      }, 1200);
+    }, 380);
   }
 
   function tickLoader(now){
     if (!root.classList.contains('aftr-loading')) return;
-    var elapsed = now - start;
+    var sinceBrand = brandAt ? now - brandAt : 0;
     var hero = window.__aftr && window.__aftr.clip;
     var heroReady = hero && (hero.drawnIndex >= 0 || hero.reverted);
-    var ready = heroReady && images.every(function(img){ return img.complete; });
-    if (!finishing && ((elapsed >= 1450 && ready) || elapsed >= 2850)) finishing = now;
 
-    var target = finishing ? 100 : Math.min(94, Math.round(elapsed / 1450 * 92));
+    // One photo at a time, and only once it can be drawn whole.
+    if (placed < cards.length && sinceBrand >= FIRST_CARD + placed * CARD_STEP &&
+        now - lastPlaced >= CARD_STEP * .8 && images[placed].complete){
+      cards[placed++].classList.add('is-visible');
+      lastPlaced = now;
+    }
+    var ready = heroReady && placed === cards.length && now - lastPlaced >= HOLD;
+    if (!finishing && (ready || sinceBrand >= MAX_TIME)) finishing = now;
+
+    var target = finishing ? 100 : Math.min(94, Math.round(sinceBrand / MIN_TIME * 94));
     progress += (target - progress) * .22;
     if (target === 100 && progress > 99.35) progress = 100;
     counter.textContent = String(Math.floor(progress)).padStart(3,'0');
     loader.style.setProperty('--load-progress', progress / 100);
-    cards.forEach(function(card,index){
-      if (progress >= index * 15 + 4) card.classList.add('is-visible');
-    });
     if (finishing && progress === 100 && now - finishing >= 180){
       exitLoader();
       return;
